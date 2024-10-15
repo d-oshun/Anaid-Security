@@ -1,3 +1,4 @@
+```
 graph TD
     A[Start] --> B[Scrape Website]
     B --> |Retrieve App ID| C{Was the data retrieved?}
@@ -16,3 +17,4 @@ graph TD
     P --> R[Save to Profile]
     Q --> S[End]
     R --> S
+```
