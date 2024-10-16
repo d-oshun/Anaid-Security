@@ -1,9 +1,10 @@
-
 ```mermaid
 gantt
     title Anaid Security Timeline
     dateFormat  YYYY-MM-DD
     axisFormat  %d-%m-%Y
+    tickInterval 7d  %% This sets a 1-week interval for more divisions
+    excludes weekends  %% Exclude weekends for clearer segmentation
 
     section Deadlines
     Proposal Submission                 :a1, 2024-10-01, 17d
@@ -32,5 +33,4 @@ gantt
     Unit Test                           :after b9, 2d
     Integrate All Components            :b10, 2025-02-16, 3d 
     User Testing                        :after b10, 2d
-
 ```
