@@ -1,0 +1,68 @@
+School of Computing
+CSC1049 Year 3 Project Proposal Form
+
+SECTION A:
+Project Title ___Anaid Security_____________________________ 
+Student 1 Name _Diana Williams Oshun _________     ID Number 23101961 
+Student 2 Name _Diana Eze____________________     ID Number 22418194 
+
+Staff Member Consulted _Harshvardhan J. Pandit ___________ 
+
+
+Mission Statement	2
+Description	2
+Work Division	2
+Implementation	2
+Design	3
+Validation	3
+
+
+Mission Statement
+ Identify (risk/privacy) information that can aid in decision making when installing apps for smartphones.
+Ensure the privacy information provided is transparent and understandable.
+Keep users informed and aware about privacy and security implications before they commit to an app.
+
+Description
+Our project focuses on increasing the visibility of data and privacy information to the customer of apps in order to keep them safe and informed.
+In order to facilitate this we are creating a system for identifying the data being collected, the type of data collected and how much risk it poses to the user, in the case of a data breach or otherwise.
+We decided to focus on the app store so users can be informed before they commit to a download.
+Our system is based on two parts, the privacy information collected and the underlying algorithm that determines the risk factor before clearly and neatly displaying the data to the user in a clear to understand fashion.
+
+
+Work Division
+The work will be assigned in an agile scrum environment. There will be weekly meetings to discuss the work done, issues and new tasks. Additionally there will be two 15 minute check in meetings organised in between the scrum sprints to ensure that the work is progressing smoothly.  We will also be holding weekly meetings with our supervisor for the duration of this project, with impromptu meetings as needed.
+
+We have prepared a timeline for this project to be completed, as seen below.
+
+<insert timeline>
+
+Implementation
+First we will be using python to scrape the website to retrieve the unique identification of the application the user is viewing.
+
+Then we will also collect the information on the type of data the application requires the user to give access to inorder to download the application. This includes how much data, how sensitive the data is and how relevant the data is to the application.
+
+We will translate this data into a machine readable format using the DPV.
+
+Then we will analyse this data to determine the risk factor.
+
+Based on this information the user will receive a risk assessment result for the application so they will be able to quickly understand how safe the application is for their privacy.
+
+
+Users will be able to add this app to a collection of other apps in their profile on the website, they will always have constant and immediate access to the privacy information.
+
+<insert flowchart>
+
+Design
+Languages to be used: python, bootstrap, javascript, react
+
+We will have a simple and clear design, we will focus on the principles of prioritising and visual hierarchy.
+Our goal with this project is to aid users with understanding the privacy information clearly and concisely so it's important that the design of our systems reflects that. We will follow visual and the design guidelines proven to increase reading speed,information retention and make sure that the web site and applications are visually accessible inline with or above the industry standards.
+
+Validation
+We will test the system thoroughly at different stages.
+First we will make a web app as a prototype of the chrome extension, the purpose of this web app is to have a base to test the functions capabilities.
+We will create a web scraper and test its functionality through simple displays on the web app.
+Next we will use this app to test our algorithm. In order to determine the risk factor we will develop an algorithm that will take into account the above specifications. We will test this 
+using static inputs before integration. When we are satisfied with the outputs we will feed it information from the web scraper.
+
+The web app will continue to feature in this project as we intend to use it to help users organise their different groups of privacy information by storing them altogether on the profile. We will test this using sample models of apps to make sure the saving function is working as intended before adding an interface through the web scraper to allow users to add the app they are viewing on the page to their profile.
