@@ -4,12 +4,14 @@ gantt
     title Anaid Security Timeline
     dateFormat  YYYY-MM-DD
     axisFormat  %d-%m-%Y
+    
     section Deadlines
     Proposal Submission                 :a1, 2024-10-01, 17d
     Proposal Presentation               :after a1, 10d
     SRS Document                        :a1, 2024-11-01, 29d
     Submission of Project               :a2, 2024-12-20, 62d
-    Project Demonstration               :a1, 2025-02-24, 4d  
+    Project Demonstration               :a1, 2025-02-24, 4d 
+
     section Tasks
     Ethics Form                         :b1, 2024-11-01, 12d
     Development of Website              :b1, 2024-12-20, 7d
