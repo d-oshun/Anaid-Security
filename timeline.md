@@ -1,3 +1,5 @@
+
+```mermaid
 gantt
     title Anaid Security Timeline
     dateFormat  YYYY-MM-DD
@@ -28,3 +30,4 @@ gantt
     Unit Test                           :after b9, 2d
     Integrate All Components            :b10, 2025-02-16, 3d 
     User Testing                        :after b10, 2d
+```
