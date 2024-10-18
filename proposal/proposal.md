@@ -25,7 +25,7 @@ Keep users informed and aware about privacy and security implications before the
 
 **Description**
 
-Our project focuses on increasing the visibility of data and privacy information to the customer of apps in order to keep them safe and informed. [3]
+Our project focuses on increasing the visibility of data and privacy information to the customer of apps in order to keep them safe and informed. _[3]_
 
 In order to facilitate this we are creating a system for identifying the data being collected, the type of data collected and how much risk it poses to the user, in the case of a data breach or otherwise.
 
@@ -82,11 +82,11 @@ gantt
 
 First we will be using python to scrape the website to retrieve the unique identification of the application the user is viewing.
 
-Then we will also collect the information on the type of data the application requires the user to give access to inorder to download the application. This includes how much data, how sensitive the data is and how relevant the data is to the application. [1] [2]
+Then we will also collect the information on the type of data the application requires the user to give access to inorder to download the application. This includes how much data, how sensitive the data is and how relevant the data is to the application. _[1] [2]_
 
 We will translate this data into a machine readable format using the DPV.
 
-Then we will analyse this data to determine the risk factor.[5]
+Then we will analyse this data to determine the risk factor._[5]_
 
 Based on this information the user will receive a risk assessment result for the application so they will be able to quickly understand how safe the application is for their privacy.
 
@@ -125,7 +125,7 @@ Languages to be used: python, bootstrap, javascript, react.
 
 We will have a simple and clear design, we will focus on the principles of prioritising and visual hierarchy.
 
-Our goal with this project is to aid users with understanding the privacy information clearly and concisely so it's important that the design of our systems reflects that. [4] We will follow visual and the design guidelines proven to increase reading speed,information retention and make sure that the web site and applications are visually accessible inline with or above the industry standards.
+Our goal with this project is to aid users with understanding the privacy information clearly and concisely so it's important that the design of our systems reflects that. _[4]_ We will follow visual and the design guidelines proven to increase reading speed,information retention and make sure that the web site and applications are visually accessible inline with or above the industry standards.
 
 **Validation**
 
@@ -140,13 +140,14 @@ The web app will continue to feature in this project as we intend to use it to h
 
 **References**
 
-[1][1]Apple, “App Privacy Details - App Store,” Apple Developer. https://developer.apple.com/app-store/app-privacy-details/
+_[1]Apple, “App Privacy Details - App Store,” Apple Developer. https://developer.apple.com/app-store/app-privacy-details/
 
-[2] [1]“Provide information for Google Play’s Data safety section - Play Console Help,” support.google.com. https://support.google.com/googleplay/android-developer/answer/10787469?hl=en
+[2]“Provide information for Google Play’s Data safety section - Play Console Help,” support.google.com. https://support.google.com/googleplay/android-developer/answer/10787469?hl=en
 ‌
-[3] [1]P. G. Kelley, L. F. Cranor, and N. Sadeh, “Privacy as part of the app decision-making process,” Proceedings of the SIGCHI Conference on Human Factors in Computing Systems - CHI ’13, 2013, doi: https://doi.org/10.1145/2470654.2466466.
+[3]P. G. Kelley, L. F. Cranor, and N. Sadeh, “Privacy as part of the app decision-making process,” Proceedings of the SIGCHI Conference on Human Factors in Computing Systems - CHI ’13, 2013, doi: https://doi.org/10.1145/2470654.2466466.
 
 [4] S. Zhang and N. Sadeh, “Do Privacy Labels Answer Users’ Privacy Questions?,” Workshop on Usable Security and Privacy, Feb. 2023, https://par.nsf.gov/biblio/10426770
 
-[5] [1]Y. Xiao et al., “Lalaine: Measuring and Characterizing Non-Compliance of Apple Privacy Labels at Scale,” Jun. 2022, doi: https://doi.org/10.48550/arxiv.2206.06274.
+[5]Y. Xiao et al., “Lalaine: Measuring and Characterizing Non-Compliance of Apple Privacy Labels at Scale,” Jun. 2022, doi: https://doi.org/10.48550/arxiv.2206.06274._
+
 ‌
