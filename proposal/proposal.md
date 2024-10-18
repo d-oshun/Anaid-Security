@@ -100,7 +100,7 @@ We will be using a point system to visualise the potential risk/privacy invasion
 
 We will be rating the data on a scale of one to three.
 
-One being non-special personal data [], two being sensitive personal data[
+One being non-special personal data [6], two being sensitive personal data[
 What personal data is considered sensitive? - European Commission]and three being special category personal data[GDPR Art.9] 
 For each category any piece of personal data that is deemed as not relevant or unnecessary for the app to request but must be consented to in order to download the app will have one more point added to it.
 we will keep track of the total number of points and have defined boundaries 
