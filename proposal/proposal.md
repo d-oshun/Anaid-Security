@@ -80,6 +80,14 @@ gantt
 
 **Implementation**
 
+Before we start building our project we will analyse a small sample of apps from different categories to identify what pieces of personal data are necessary for certain applications to function and what data is unnecessary or can pose significant risk to the end user in the event of a third party having access to this data.
+
+Apps in different categories have different requirements for the least amount of data they need to function and we will take this into account in our rating system.
+We will come up with clear and concise ways to explain the potential impacts on the end users highlighting important or overlooked aspects.
+
+We will use our observations to help design our algorithm. 
+
+
 First we will be using python to scrape the website to retrieve the unique identification of the application the user is viewing.
 
 Then we will also collect the information on the type of data the application requires the user to give access to inorder to download the application. This includes how much data, how sensitive the data is and how relevant the data is to the application. _[1] [2]_
@@ -87,6 +95,16 @@ Then we will also collect the information on the type of data the application re
 We will translate this data into a machine readable format using the DPV.
 
 Then we will analyse this data to determine the risk factor._[5]_
+
+We will be using a point system to visualise the potential risk/privacy invasion.
+
+We will be rating the data on a scale of one to three.
+
+One being non-special personal data [], two being sensitive personal data[
+What personal data is considered sensitive? - European Commission]and three being special category personal data[GDPR Art.9] 
+For each category any piece of personal data that is deemed as not relevant or unnecessary for the app to request but must be consented to in order to download the app will have one more point added to it.
+we will keep track of the total number of points and have defined boundaries 
+
 
 Based on this information the user will receive a risk assessment result for the application so they will be able to quickly understand how safe the application is for their privacy.
 
@@ -126,6 +144,14 @@ Languages to be used: python, bootstrap, javascript, react.
 We will have a simple and clear design, we will focus on the principles of prioritising and visual hierarchy.
 
 Our goal with this project is to aid users with understanding the privacy information clearly and concisely so it's important that the design of our systems reflects that. _[4]_ We will follow visual and the design guidelines proven to increase reading speed,information retention and make sure that the web site and applications are visually accessible inline with or above the industry standards.
+The risk assessment can be shown to the user through the web extension or the website.
+We will display the rating using a traffic light colour coding system for the extensions background, the end user will only see one colour which corresponds to our privacy rating for the application.
+Underneath that will be a short overview of the data story of the app
+If the collection of special category personal data is present, that will be displayed first with a short description of how that can affect the user.
+Following that will be any data that is necessary for the app to collect but deemed irrelevant by our algorithm as well as its impacts also.
+Lastly there will be a space for other data items we might want to highlight.
+
+
 
 **Validation**
 
@@ -150,4 +176,5 @@ _[1]Apple, “App Privacy Details - App Store,” Apple Developer. https://devel
 
 [5]Y. Xiao et al., “Lalaine: Measuring and Characterizing Non-Compliance of Apple Privacy Labels at Scale,” Jun. 2022, doi: https://doi.org/10.48550/arxiv.2206.06274._
 
+[6] GDPR Art.4-1
 ‌
