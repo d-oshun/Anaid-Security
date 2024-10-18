@@ -135,6 +135,30 @@ graph TD
 
 ```
 
+**Risk Assessment**
+
+Conduct a Data Privacy Risk Assessment
+
+“personal customer information such as names, addresses, and credit card details should be classified as highly sensitive” _[6]_
+
+The following personal data is considered ‘sensitive’ and is subject to specific processing conditions:
+personal data revealing racial or ethnic origin, political opinions, religious or philosophical beliefs;
+trade-union membership;
+genetic data, biometric data processed solely to identify a human being;
+health-related data;
+data concerning a person’s sex life or sexual orientation. _[7] [8]_
+
+
+We will be using a point system to visualise the potential risk/privacy invasion.
+We are concerned with how sensitive the data is and how relevant the data is to the apps function.
+Apps in different categories have different requirements for the least amount of data they need to function.
+The information on the apps category can be found through web scraping as it is displayed on the app store page.
+
+We will be rating the data on a scale of one to three.
+One being personal data, two being sensitive personal data and three being special category personal data
+For each category any piece of personal data that is deemed as not relevant or unnecessary for app to request but must be consented to in order to download the app will have one more pinot added to it.
+
+
 
 
 **Design**
@@ -166,15 +190,14 @@ The web app will continue to feature in this project as we intend to use it to h
 
 **References**
 
-_[1]Apple, “App Privacy Details - App Store,” Apple Developer. https://developer.apple.com/app-store/app-privacy-details/
+_[1] Apple, “App Privacy Details - App Store,” Apple Developer. https://developer.apple.com/app-store/app-privacy-details/_
 
-[2]“Provide information for Google Play’s Data safety section - Play Console Help,” support.google.com. https://support.google.com/googleplay/android-developer/answer/10787469?hl=en
+_[2] “Provide information for Google Play’s Data safety section - Play Console Help,” support.google.com. https://support.google.com/googleplay/android-developer/answer/10787469?hl=en_
 ‌
-[3]P. G. Kelley, L. F. Cranor, and N. Sadeh, “Privacy as part of the app decision-making process,” Proceedings of the SIGCHI Conference on Human Factors in Computing Systems - CHI ’13, 2013, doi: https://doi.org/10.1145/2470654.2466466.
 
-[4] S. Zhang and N. Sadeh, “Do Privacy Labels Answer Users’ Privacy Questions?,” Workshop on Usable Security and Privacy, Feb. 2023, https://par.nsf.gov/biblio/10426770
+_[3] P. G. Kelley, L. F. Cranor, and N. Sadeh, “Privacy as part of the app decision-making process,” Proceedings of the SIGCHI Conference on Human Factors in Computing Systems - CHI ’13, 2013, doi: https://doi.org/10.1145/2470654.2466466._
 
-[5]Y. Xiao et al., “Lalaine: Measuring and Characterizing Non-Compliance of Apple Privacy Labels at Scale,” Jun. 2022, doi: https://doi.org/10.48550/arxiv.2206.06274._
+_[4] S. Zhang and N. Sadeh, “Do Privacy Labels Answer Users’ Privacy Questions?,” Workshop on Usable Security and Privacy, Feb. 2023, https://par.nsf.gov/biblio/10426770_
 
 [6] GDPR Art.4-1
 ‌
