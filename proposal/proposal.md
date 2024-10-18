@@ -164,17 +164,19 @@ The web app will continue to feature in this project as we intend to use it to h
 
 **References**
 
-_[1]Apple, “App Privacy Details - App Store,” Apple Developer. https://developer.apple.com/app-store/app-privacy-details/_
+_[1] Apple, “App Privacy Details - App Store,” Apple Developer. https://developer.apple.com/app-store/app-privacy-details/_
 
-_[2]“Provide information for Google Play’s Data safety section - Play Console Help,” support.google.com. https://support.google.com/googleplay/android-developer/answer/10787469?hl=en_
+_[2] “Provide information for Google Play’s Data safety section - Play Console Help,” support.google.com. https://support.google.com/googleplay/android-developer/answer/10787469?hl=en_
 ‌
-_[3]P. G. Kelley, L. F. Cranor, and N. Sadeh, “Privacy as part of the app decision-making process,” Proceedings of the SIGCHI Conference on Human Factors in Computing Systems - CHI ’13, 2013, doi: https://doi.org/10.1145/2470654.2466466._
+
+_[3] P. G. Kelley, L. F. Cranor, and N. Sadeh, “Privacy as part of the app decision-making process,” Proceedings of the SIGCHI Conference on Human Factors in Computing Systems - CHI ’13, 2013, doi: https://doi.org/10.1145/2470654.2466466._
 
 _[4] S. Zhang and N. Sadeh, “Do Privacy Labels Answer Users’ Privacy Questions?,” Workshop on Usable Security and Privacy, Feb. 2023, https://par.nsf.gov/biblio/10426770_
 
-_[5]Y. Xiao et al., “Lalaine: Measuring and Characterizing Non-Compliance of Apple Privacy Labels at Scale,” Jun. 2022, doi: https://doi.org/10.48550/arxiv.2206.06274._
+_[5] Y. Xiao et al., “Lalaine: Measuring and Characterizing Non-Compliance of Apple Privacy Labels at Scale,” Jun. 2022, doi: https://doi.org/10.48550/arxiv.2206.06274._
 
-_[6]What personal data is considered sensitive? - European Commission Article 4(13), (14) and (15) andArticle 9 and Recitals (51) to (56) of the GDPR._
+_[6] What personal data is considered sensitive? - European Commission Article 4(13), (14) and (15) andArticle 9 and Recitals (51) to (56) of the GDPR. European Union, “General data protection regulation (GDPR),” General Data Protection Regulation (GDPR), 2018. https://gdpr-info.eu/_
+
 
 _[7] “Data Privacy Vocabulary (DPV),” Github.io, Aug. 2024. https://w3c.github.io/dpv/2.0/dpv/#vocab-personal-data (accessed Oct. 18, 2024)._
 ‌
