@@ -125,10 +125,10 @@ graph TD
     C --> D[Yes] --> F[Format Data]
     C --> E[No] --> G[Error] --> H[End]
     F --> |Collect Data Type, Sensitivity, Relevance| I[Categorize the App]
-    I --> J[Analyze Data for Risk Factor]
-    J --> K[Determine Risk Factor]
-    K --> L[Save Critical Information]
-    L --> |Both Privacy and Risk Score| X[Format Summary of Assessment]
+    I --> J[Analyze Data for Risk Score]
+    J --> K[Determine Risk Score]
+    J --> L[Save Critical Information]
+    K --> X[Format Summary of Assessment]
     X --> AA[Show Summary to the User]
     AA --> O
  
@@ -139,9 +139,10 @@ graph TD
     AE --> AB[End]
     Q --> AB
 
-    I --> T[Analyze Data for Privacy Factor]
-    T --> U[Determine Privacy Factor]
-    U --> L
+    I --> T[Analyze Data for Privacy Ratio]
+    T --> L
+    T --> U[Determine Privacy Ratio]
+    U --> X
 
 ```
 
