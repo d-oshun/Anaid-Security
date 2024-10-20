@@ -131,7 +131,7 @@ graph TD
     K --> M[Low]
     L --> N[Show User Assessment Result]
     M --> N
-    N --> O{Add App to Profile}
+    N --> |Both Privacy and Risk Score| O{Add App to Profile}
     O --> P[Yes]
     O --> Q[No]
     P --> R[Save to Profile]
