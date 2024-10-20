@@ -128,6 +128,7 @@ graph TD
     I --> J[Analyze Data for Risk Score]
     J --> K[Determine Risk Score]
     J --> L[Save Critical Information]
+    L --> X
     K --> X[Format Summary of Assessment]
     X --> AA[Show Summary to the User]
     AA --> O
