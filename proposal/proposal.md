@@ -90,7 +90,7 @@ We will also document the apps reasoning for requests the data and do our own re
 
 Apps in different categories have different requirements for the least amount of data they need to function and we will take this into account.
 
-We will come up with clear and concise ways to explain the potential impacts on the end users highlighting important or overlooked aspects. The algorthim we desgin will be an automated version of a manual analysis process. 
+We will come up with clear and concise ways to explain the potential impacts on the end users highlighting important or overlooked aspects. The algorthim we desgin will be an automated version of our manual analysis process. 
 
 We will be using python to scrape the website to retrieve the unique identification of the application the user is viewing, the tags/description of the app and the personal data it requests.
 
