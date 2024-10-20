@@ -80,30 +80,41 @@ gantt
 
 **Implementation**
 
-Before we start building our project we will analyse a small sample of apps from different categories to identify what pieces of personal data are necessary for certain applications to function and what data is unnecessary or can pose significant risk to the end user in the event of a third party having access to this data.
+Languages to be used: python, bootstrap, javascript, react, html, css
+
+First we will manually analyse 10 apps at random, we will record all the personal data items requested by the app. We will separate this data into three categories, functional data (data that is nessarcy for the app to funtion), optional data (non-essential relevant data), and invasive data (unnecessary and irrelevant data).
+then we will calculate the ratio of the respective data types, apps that have a higher ratio of invasive data will have a lower rating on the privacy score. 
+For the risk assessment, we will record how sensitive this data is to return a data risk score, each data item can be numbered from 1 - 3 One being non-special personal data , two being sensitive personal data and three being special category personal data.
+
+We will also document why the apps reasoning for requests the data and do our own research on the potential risk to the the end user in the event of a data breach, in this way we can create a dictionary that will map the data item to very short pieces of information aimed at educating and informing the end-user.
 
 Apps in different categories have different requirements for the least amount of data they need to function and we will take this into account.
 
-We will come up with clear and concise ways to explain the potential impacts on the end users highlighting important or overlooked aspects.We will use our observations to help design our algorithm. 
+We will come up with clear and concise ways to explain the potential impacts on the end users highlighting important or overlooked aspects. The algorthim we desgin will be an automated version of a manual analysis process. 
 
-First we will be using python to scrape the website to retrieve the unique identification of the application the user is viewing.
-
-Then we will also collect the information on the type of data the application requires the user to give access to inorder to download the application. This includes how much data, how sensitive the data is and how relevant the data is to the application.
+We will be using python to scrape the website to retrieve the unique identification of the application the user is viewing, the tags/description of the app and the personal data it requests.
 
 We will translate this data into a machine readable format using the DPV. _[8] [9]_
 
-Then we will analyse this data to determine the privacy rating.
+The algorithm will use the tags/description to discern the category of the app. We will start with streaming, gaming, social media, ecommerce, health, education, and utility.
 
-We will be using a point system to visualise the potential risk/privacy invasion._[7]_
 
-We will be rating the data on a scale of one to three.
+The information will then be passed through two functions, one for privacy and one for risk; these functions will be an automated version of the manual methods mentioned above.
+
+We will be using a point system to visualise the potential risk and ._[7]_
+
+the first funtion will determine the invasiveness of the data, We will be rating the data on a scale of one to three to repesent the risk it can pose in the event of a third party having access to the data.
 One being non-special personal data _[5]_, two being sensitive personal data _[6]_ and three being special category personal data _[5]_
-For each category any piece of personal data that is deemed as not relevant or unnecessary for the app to request but must be consented to in order to download the app will have one more point added to it.
 we will keep track of the total number of points and have defined boundaries 
 
 Based on this information the user will receive a risk assessment result for the application so they will be able to quickly understand how safe the application is for their privacy.
 
-Users will be able to add this app to a collection of other apps in their profile on the website, they will always have constant and immediate access to the privacy information.
+The the second functionn will highlight the general relevance of the data. the ratio of functional, optional, and invasive data will be calculated to be returned to the user. 
+
+The final output will be short text highlighting areas of concerns, this to us means the request of sensitive personal data and irrelevant data. The name of the data item will map to a prewritten description. Names and descriptions will be displayed to the end user in bullet points. 
+
+Users will also be able to add this app to a collection of other apps in their profile on the website, they will always have constant and immediate access to the privacy information.
+
 
 Below is a flowchart to better visualise the process.
 
@@ -131,21 +142,16 @@ graph TD
 
 **Design**
 
-Languages to be used: python, bootstrap, javascript, react
+
 
 We will have a simple and clear design, we will focus on the principles of prioritising and visual hierarchy.
 
 Our goal with this project is to aid users with understanding the privacy information clearly and concisely so it's important that the design of our systems reflects that. _[3]_ We will follow visual and the design guidelines proven to increase reading speed,information retention and make sure that the web site and applications are visually accessible inline with or above the industry standards.
 
-The risk assessment can be shown to the user through the web extension or the website.
-We will display the rating using a traffic light colour coding system for the extensions background, the end user will only see one colour which corresponds to our privacy rating for the application.
+We will work to avoid using heavy legal or technical jargon, the information displayed to the end-user will be written in layman’s terms. Will also incorporate visual aids/icons/i
 
-Underneath that will be a short overview of the data story of the app
-If the collection of special category personal data is present, that will be displayed first with a short description of how that can affect the user.
-
-Following that will be any data that is necessary for the app to collect but deemed irrelevant by our algorithm as well as its impacts also.
-
-Lastly there will be a space for other data items we might want to highlight.
+The assessment can be shown to the user through the web extension or the website.
+We will display the information using a traffic light colour coding system for the extensions background, the end user will see the colour which corresponds to our rating for the application.
 
 
 **Validation**
