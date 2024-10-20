@@ -130,7 +130,8 @@ graph TD
     K --> L[Save Critical Information]
     L --> |Both Privacy and Risk Score| X[Format Summary of Assessment]
     X --> AA[Show Summary to the User]
-    AA --> AD[End]
+    AA --> O
+ 
     
     O{Add App to Profile?} --> P[Yes]
     O --> Q[No]
