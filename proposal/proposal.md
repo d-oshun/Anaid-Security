@@ -129,7 +129,7 @@ graph TD
     J --> K{Determine Risk Factor}
     K --> L[High]
     K --> M[Low]
-    L --> N[Show User Risk Assessment Result]
+    L --> N[Show User Assessment Result]
     M --> N
     N --> O{Add App to Profile}
     O --> P[Yes]
@@ -137,6 +137,12 @@ graph TD
     P --> R[Save to Profile]
     Q --> S[End]
     R --> S
+    I --> T[Analyze Data for Privacy Factor]
+    T --> U{Determine Privacy Factor}
+    U --> V[High]
+    U --> W[Low]
+    V --> N
+    W --> N
 
 ```
 
