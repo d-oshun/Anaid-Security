@@ -101,19 +101,19 @@ The algorithm will use the tags/description to discern the category of the app. 
 
 The information will then be passed through two functions, one for privacy and one for risk; these functions will be an automated version of the manual methods mentioned above.
 
-We will be using a point system to visualise the potential risk and ._[7]_
 
-the first funtion will determine the invasiveness of the data, We will be rating the data on a scale of one to three to repesent the risk it can pose in the event of a third party having access to the data.
+
+the first funtion will determine the invasiveness of the data. We will be using a point system to visualise the potential risk _[7]_. We will be rating the data on a scale of one to three to repesent the risk it can pose in the event of a third party having access to the data.
 One being non-special personal data _[5]_, two being sensitive personal data _[6]_ and three being special category personal data _[5]_
 we will keep track of the total number of points and have defined boundaries 
 
-Based on this information the user will receive a risk assessment result for the application so they will be able to quickly understand how safe the application is for their privacy.
+Based on this information the user will receive a risk assessment score for the application so they will be able to quickly understand how much of a risk they are taking by authorising access to certain data.
 
 The the second functionn will highlight the general relevance of the data. the ratio of functional, optional, and invasive data will be calculated to be returned to the user. 
 
-The final output will be short text highlighting areas of concerns, this to us means the request of sensitive personal data and irrelevant data. The name of the data item will map to a prewritten description. Names and descriptions will be displayed to the end user in bullet points. 
+The final output will be text highlighting areas of concerns, this to us means the request of sensitive personal data and irrelevant data. The name of the data item will map to a prewritten description. Names and descriptions will be displayed to the end user in bullet points. 
 
-Users will also be able to add this app to a collection of other apps in their profile on the website, they will always have constant and immediate access to the privacy information.
+Users will also be able to add this app to a collection of other apps in their profile on the website, they will always have constant and immediate access to the privacy risk information.
 
 
 Below is a flowchart to better visualise the process.
