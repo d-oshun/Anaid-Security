@@ -120,29 +120,27 @@ Below is a flowchart to better visualise the process.
 
 ```mermaid
 graph TD
-    A[Start] --> B[Scrape Website]
-    B --> |Retrieve App ID| C{Was the data retrieved?}
-    C --> D[Yes] --> F[Collect App Data]
-    C --> E[No] -->G[Error] -->H[End]
-    F--> |Collect Data Type, Sensitivity, Relevance|I[Translate Data to DPV Format]
+    A[Request Analysis] --> B[Scrape Website]
+    B --> |Retrieve App information| C{Was the data retrieved?}
+    C --> D[Yes] --> F[Format Data]
+    C --> E[No] --> G[Error] --> H[End]
+    F --> |Collect Data Type, Sensitivity, Relevance| I[Categorize the App]
     I --> J[Analyze Data for Risk Factor]
-    J --> K{Determine Risk Factor}
-    K --> L[High]
-    K --> M[Low]
-    L --> N[Show User Assessment Result]
-    M --> N
-    N --> |Both Privacy and Risk Score| O{Add App to Profile}
-    O --> P[Yes]
+    J --> K[Determine Risk Factor]
+    K --> L[Save Critical Information]
+    L --> |Both Privacy and Risk Score| X[Format Summary of Assessment]
+    X --> AA[Show Summary to the User]
+    AA --> AD[End]
+    
+    O{Add App to Profile?} --> P[Yes]
     O --> Q[No]
-    P --> R[Save to Profile]
-    Q --> S[End]
-    R --> S
+    P --> AE[App is added to Profile]
+    AE --> AB[End]
+    Q --> AB
+
     I --> T[Analyze Data for Privacy Factor]
-    T --> U{Determine Privacy Factor}
-    U --> V[High]
-    U --> W[Low]
-    V --> N
-    W --> N
+    T --> U[Determine Privacy Factor]
+    U --> L
 
 ```
 
