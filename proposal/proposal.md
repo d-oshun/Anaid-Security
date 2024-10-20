@@ -154,7 +154,7 @@ We will have a simple and clear design, we will focus on the principles of prior
 
 Our goal with this project is to aid users with understanding the privacy information clearly and concisely so it's important that the design of our systems reflects that. _[3]_ We will follow visual and the design guidelines proven to increase reading speed,information retention and make sure that the web site and applications are visually accessible inline with or above the industry standards.
 
-We will work to avoid using heavy legal or technical jargon, the information displayed to the end-user will be written in layman’s terms. Will also incorporate visual aids/icons/i
+We will work to avoid using heavy legal or technical jargon, the information displayed to the end-user will be written in layman’s terms. Will also incorporate visual aids/icons/images in our design to aid in the users understanding.
 
 The assessment can be shown to the user through the web extension or the website.
 We will display the information using a traffic light colour coding system for the extensions background, the end user will see the colour which corresponds to our rating for the application.
