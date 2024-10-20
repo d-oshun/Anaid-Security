@@ -86,7 +86,7 @@ First we will manually analyse 10 apps at random, we will record all the persona
 then we will calculate the ratio of the respective data types, apps that have a higher ratio of invasive data will have a lower rating on the privacy score. 
 For the risk assessment, we will record how sensitive this data is to return a data risk score, each data item can be numbered from 1 - 3 One being non-special personal data , two being sensitive personal data and three being special category personal data.
 
-We will also document why the apps reasoning for requests the data and do our own research on the potential risk to the the end user in the event of a data breach, in this way we can create a dictionary that will map the data item to very short pieces of information aimed at educating and informing the end-user.
+We will also document the apps reasoning for requests the data and do our own research on the potential risk to the the end user in the event of a data breach, in this way we can create a dictionary that will map the data item to very short pieces of information aimed at educating and informing the end-user.
 
 Apps in different categories have different requirements for the least amount of data they need to function and we will take this into account.
 
