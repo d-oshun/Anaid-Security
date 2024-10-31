@@ -36,7 +36,7 @@ Our system is based on two parts, the privacy information collected and the unde
 
 **Work Division**
 
-The work will be assigned in an agile scrum environment. _[4]_ There will be weekly meetings to discuss the work done, issues and new tasks. Additionally there will be two 15 minute check in meetings organised in between the scrum sprints to ensure that the work is progressing smoothly.  We will also be holding weekly meetings with our supervisor for the duration of this project, with impromptu meetings as needed.
+The work will be assigned in an agile scrum environment. _[4]_ There will be weekly meetings to discuss the work done, issues and new tasks. Additionally there will be two 15 minute check in meetings organised in between the scrum sprints to ensure that the work is progressing smoothly.  We will also be holding weekly meetings with our supervisor for the duration of this project, with impromptu meetings as needed. We will be employing paired programming throughout the development.
 
 We have prepared a timeline for this project to be completed, as seen below.
 
@@ -52,35 +52,22 @@ gantt
     Proposal Submission                 :a1, 2024-10-01, 17d
     Proposal Presentation               :after a1, 10d
     SRS Document                        :a2, 2024-11-01, 29d
-    Submission of Project               :a3, 2024-12-20, 62d
+    Submission of Project               :a3, 2024-12-20, 48d
     Project Demonstration               :a4, 2025-02-24, 4d  
 
     section Tasks
     Ethics Form                         :b1, 2024-11-01, 12d
-    Development of Website              :b2, 2024-12-20, 7d
-    Unit Test                           :after b2, 2d
-    Development of Webscraper           :b3, 2024-12-29, 5d
-    Unit Test                           :after b3, 3d
-    Translating Data with the DPV       :b4, 2025-01-06, 4d
-    Unit Test                           :after b4, 2d
-    Creating Algorithm                  :b5, 2025-01-12, 10d 
-    Unit Test                           :after b5, 4d
-    Frontend                            :b6, 2025-01-26, 2d
-    Unit Test                           :after b6, 2d
-    User Login Interface                :b7, 2025-01-30, 3d
-    Unit Test                           :after b7, 2d
-    Develop the Application Model       :b8, 2025-02-04, 5d 
-    Unit Test                           :after b8, 3d
-    Create Chrome Extension             :b9, 2025-02-12, 4d
-    Unit Test                           :after b9, 2d
-    Integrate All Components            :b10, 2025-02-16, 3d 
-    User Testing                        :after b10, 2d
+    Learning                            :b13, 2024-11-07, 54d
+    Development Process                 :b11, 2024-11-13, 70d
+    Integration Testing                 :b3, after b2, 10d 
+    Unit Testing                        :b2, 2024-11-26, 40d
+    User Group Testing                  :after b3, 13d
 ```
 
 
 **Implementation**
 
-Languages to be used: python, bootstrap, javascript, react, html, css
+Languages to be used: the webscapper and algorithm will be developted in python, website will utilise django for framework and bootstrap and javascript for stylisation, finally the crome extention will employ html, css and javascript.
 
 First we will manually analyse 10 apps at random, we will record all the personal data items requested by the app. We will separate this data into three categories, functional data (data that is nessarcy for the app to funtion), optional data (non-essential relevant data), and invasive data (unnecessary and irrelevant data).
 then we will calculate the ratio of the respective data types, apps that have a higher ratio of invasive data will have a lower rating on the privacy score. 
@@ -123,7 +110,7 @@ graph TD
     A[Request Analysis] --> B[Scrape Website]
     B --> |Retrieve App information| C{Was the data retrieved?}
     C --> D[Yes] --> F[Format Data]
-    C --> E[No] --> G[Error] --> H[End]
+    C --> E[No] -->B
     F --> |Collect Data Type, Sensitivity, Relevance| I[Categorize the App]
     I --> J[Analyze Data for Risk Score]
     J --> K[Determine Risk Score]
@@ -172,6 +159,14 @@ We will create a web scraper and test its functionality through simple displays 
 Next we will use this app to test our algorithm. In order to determine the risk factor we will develop an algorithm that will take into account the above specifications. We will test this using static inputs before integration. When we are satisfied with the outputs we will feed it information from the web scraper.
 
 The web app will continue to feature in this project as we intend to use it to help users organise their different groups of privacy information by storing them altogether on the profile. We will test this using sample models of apps to make sure the saving function is working as intended before adding an interface through the web scraper to allow users to add the app they are viewing on the page to their profile.
+
+Testing used:
+
+-Unit Testing
+
+-Intergration Testing
+
+-User Group Testing
 
 **References**
 
