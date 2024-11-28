@@ -1,105 +1,106 @@
 
 
-**CSC1049**
+# **CSC1049**
 
-**Anaid Security**
+# **Anaid Security**
 
-**[Diana Williams Oshun](mailto:diana.williams26@mail.dcu.ie), 23101961**  
-**[Diana Eze](mailto:diana.eze2@mail.dcu.ie), 22418194**
+## **[Diana Williams Oshun](mailto:diana.williams26@mail.dcu.ie), 23101961**  
+## **[Diana Eze](mailto:diana.eze2@mail.dcu.ie), 22418194**
 
-**Software Requirements Specification**
+### **Software Requirements Specification**
 
-**Document**
+### **Document**
 
 **Version: 1**	**Date: 11/29/2024**
 
-**Table of Contents**
+## **Table of Contents**
 
-**[*1\.  Introduction	*](#heading=)**
+**[*1\.  Introduction*](#heading=)**
 
-[***1.1  Purpose	***](#heading=)
+[***1.1  Purpose***](#heading=)
 
-[***1.2  Scope	***](#heading=)
+[***1.2  Scope***](#heading=)
 
-[***1.3  Definitions, Acronyms, and Abbreviations.	***](#heading=)
+[***1.3  Definitions, Acronyms, and Abbreviations.***](#heading=)
 
-[***1.4  References	***](#heading=)
+[***1.4  References***](#heading=)
 
-[***1.5  Overview	***](#heading=)
+[***1.5  Overview***](#heading=)
 
-[**1.6 Preliminary Schedule	**](#1.6-preliminary-schedule)
+[**1.6 Preliminary Schedule**](#1.6-preliminary-schedule)
 
-[***2\.  The Overall Description	***](#heading=)
+[***2\.  The Overall Description***](#heading=)
 
-[***2.1  Product Perspective	***](#heading=)
+[***2.1  Product Perspective***](#heading=)
 
-[***2.1.1 System Interfaces	***](#heading=)
+[***2.1.1 System Interfaces***](#heading=)
 
-[***2.1.2 Interface Mockups	***](#heading=)
+[***2.1.2 Interface Mockups***](#heading=)
 
-[***2.1.2.1 Risk Score	***](#2.1.2.1-risk-score)
+[***2.1.2.1 Risk Score***](#2.1.2.1-risk-score)
 
-[***2.1.2.2 Website Homepage	***](#2.1.2.2-website-homepage)
+[***2.1.2.2 Website Homepage***](#2.1.2.2-website-homepage)
 
-[***2.1.2.3 Sign up Page	***](#2.1.2.3-sign-up-page)
+[***2.1.2.3 Sign up Page***](#2.1.2.3-sign-up-page)
 
-[***2.1.2.4 Login Page	***](#2.1.2.4-login-page)
+[***2.1.2.4 Login Page***](#2.1.2.4-login-page)
 
-[***2.1.3 Hardware Interfaces	***](#heading=)
+[***2.1.3 Hardware Interfaces***](#heading=)
 
-[***2.1.4 Software Interfaces	***](#heading=)
+[***2.1.4 Software Interfaces***](#heading=)
 
-[***2.1.5 Communications Interfaces	***](#heading=)
+[***2.1.5 Communications Interfaces***](#heading=)
 
-[***2.1.6 Memory Constraints	***](#heading=)
+[***2.1.6 Memory Constraints***](#heading=)
 
-[***2.1.7  Concept of Operations	***](#heading=)
+[***2.1.7  Concept of Operations***](#heading=)
 
-[**2.1.7.1 Sub State Diagram	**](#2.1.7.1-sub-state-diagram)
+[**2.1.7.1 Sub State Diagram**](#2.1.7.1-sub-state-diagram)
 
-[**2.1.7.2 Chrome Extension State Machine	**](#2.1.7.2-chrome-extension-state-machine)
+[**2.1.7.2 Chrome Extension State Machine**](#2.1.7.2-chrome-extension-state-machine)
 
-[***2.1.8 Site Adaptation Requirements	***](#heading=)
+[***2.1.8 Site Adaptation Requirements***](#heading=)
 
-[***2.2  Product Functions	***](#heading=)
+[***2.2  Product Functions***](#heading=)
 
-[***2.3  User Characteristics and Objectives	***](#heading=)
+[***2.3  User Characteristics and Objectives***](#heading=)
 
-[***2.4  Operational Scenarios	***](#2.4-operational-scenarios)
+[***2.4  Operational Scenarios***](#2.4-operational-scenarios)
 
-[**2.5  Flowchart	**](#2.5-flowchart)
+[**2.5  Flowchart**](#2.5-flowchart)
 
-[***2.6  Communication Diagrams	***](#heading=)
+[***2.6  Communication Diagrams***](#heading=)
 
-[**2.7  Sequence Diagrams	**](#2.7-sequence-diagrams)
+[**2.7  Sequence Diagrams**](#2.7-sequence-diagrams)
 
-[**2.8  Constraints	**](#2.8-constraints)
+[**2.8  Constraints**](#2.8-constraints)
 
-[***2.9 Assumptions and Dependencies	***](#heading=)
+[***2.9 Assumptions and Dependencies***](#heading=)
 
-[***2.10 Apportioning of Requirements.	***](#heading=)
+[***2.10 Apportioning of Requirements.***](#heading=)
 
-[***3\.  Specific Requirements	***](#heading=)
+[***3\.  Specific Requirements***](#heading=)
 
-[***3.1 Use Case Diagrams	***](#heading=)
+[***3.1 Use Case Diagrams***](#heading=)
 
-[***3.1.1 Figures For Use Case Diagrams	***](#heading=)
+[***3.1.1 Figures For Use Case Diagrams***](#heading=)
 
-[***3.2 Software System Attributes	***](#heading=)
+[***3.2 Software System Attributes***](#heading=)
 
-[***3.2.1 Reliability	***](#heading=)
+[***3.2.1 Reliability***](#heading=)
 
-[***3.2.2 Availability	***](#heading=)
+[***3.2.2 Availability***](#heading=)
 
-[***3.2.3 Security	***](#heading=)
+[***3.2.3 Security***](#heading=)
 
-[***3.2.4 Maintainability	***](#heading=)
+[***3.2.4 Maintainability***](#heading=)
 
-[***3.2.5 Portability	***](#heading=)
+[***3.2.5 Portability***](#heading=)
 
-[***4\. System Architecture	***](#heading=)
+[***4\. System Architecture***](#heading=)
 
-[***5\. Supporting Information	***](#heading=)
+[***5\. Supporting Information***](#heading=)
+
 
 # **1\.  Introduction**
 
@@ -134,9 +135,6 @@ Anaid Security is a privacy and security assessment tool designed to enhance use
 
 Anaid Security will integrate a Chrome browser extension for real time app assessment and then a web platform for managing app collections and detailed insights. Both of these systems work together to enhance user access to ap privacy information, ensuring accessibility and transparency.
 
-## 
-
-## 
 
 ## **1.6 Preliminary Schedule** {#1.6-preliminary-schedule}
 
@@ -173,7 +171,6 @@ gantt
 
 ```
 *Figure 1.6.1 Anaid Security preliminary Timeline*  
-*(see supporting information \[a\] for code)*
 
 # **2\.  The Overall Description**
 
@@ -184,7 +181,7 @@ Anaid Security is an independent tool, however it interacts with various externa
 
 While there are existing privacy tools, Anaid focuses solely on app data collection practices and their alignment with user privacy. This targeted approach differentiates it from broader cybersecurity products.
 
-![][image2]  
+![BlockDiagram](https://drive.google.com/file/d/11TGUIZGIcf556AfR3BpwOZw-UJSejh1P/view?usp=drive_link)  
 Figure 2.1 Block Diagram
 
 ### **2.1.1 System Interfaces**
@@ -199,18 +196,18 @@ It also has to interact with the Chrome web browser, as this is where the extens
 
 ### **2.1.2 Interface Mockups**
 
-### **2.1.2.1 Risk Score** {#2.1.2.1-risk-score}
+### **2.1.2.1 Risk Score** <a name ="#2.1.2.1-risk-score"></a>
 
 Anaid Security will display this type of notification as seen in Figure 2.1.2.1 to the user after the Chrome extension has analysed the application the user wished to download. It will display either a red, orange or green icon to indicate to the user the level of risk to the user if such an application was downloaded. It will also display some information that it gathered during the analysis. The user will additionally have the option to read a more in dept analysis of the application if they wish by pressing the  more info button.
 
-*![][image3]*  
+*![RiskMessageMockup](https://drive.google.com/file/d/1f8SxtYMTbf1hKGKXuX3woKJW1alnyOsj/view?usp=drive_link)*  
 *Figure 2.1.2.1 Risk pop up for medium risk*
 
-### **2.1.2.2 Website Homepage** {#2.1.2.2-website-homepage}
+### **2.1.2.2 Website Homepage** <a name ="#2.1.2.2-website-homepage"></a>
 
 When the user goes to our website they will be shown a page that looks similar to Figure 2.1.2.2 . The user will be able to access their account profile,  the sign up page, login page as well as info about our tool.
 
-*![][image4]*  
+*![HomepageMockup](https://drive.google.com/file/d/1kzMyAS5TnkRJCI7WrKG1l-lxrOaZWpQn/view?usp=drive_link)*  
 *Figure 2.1.2.2 Home Page*
 
 ### 
@@ -221,18 +218,19 @@ When the user goes to our website they will be shown a page that looks similar t
 
 ### 
 
-### **2.1.2.3 Sign up Page** {#2.1.2.3-sign-up-page}
+### **2.1.2.3 Sign up Page** <a name ="#2.1.2.3-sign-up-page"></a>
 
 When the sign up button is pressed the user is brought to the sign in page like seen in Figure 2.1.2.3. Here the user is expected to create a new account. They can do so by entering their full name, email and password. Additionally the user also has the option to sign up with their Google or Facebook account. In the event that the user already has an account they can click the blue highlighted login word at the bottom of the page and they will be brought to the login page instead.
 
-![sign up page](https://drive.google.com/file/d/1sNXBsTN7yoERe32Ay2G-qZvPmK8iraXs/view?usp=drive_link) 
+*![SignUpPageMockup](https://drive.google.com/file/d/1sNXBsTN7yoERe32Ay2G-qZvPmK8iraXs/view?usp=drive_link)*
+
 *Figure 2.1.2.3 Sign up page*
 
-### **2.1.2.4 Login Page** {#2.1.2.4-login-page}
+### **2.1.2.4 Login Page** <a name ="#2.1.2.4-login-page"></a>
 
 Upon pressing the login button on the home page the user is brought to a screen that looks similar to Figure 2.1.2.4. The user is required to enter in their login details to access their account, which is an email and password.  They also have the option to sign up to a new account if they don't actually have an account already, they can do this by pressing the blue highlighted signup here at the bottom of the page.
 
-*![][image6]*  
+*![LoginPageMockup](https://drive.google.com/file/d/1KKIauCo8Bd7DMK4bgE9REeOQKvjp9LTl/view?usp=drive_link)*  
 *Figure 2.1.2.4 Login Page*
 
 ### 
@@ -268,21 +266,22 @@ The tool is designed to operate on devices with the minimum constraints of:
 
 ### **2.1.7  Concept of Operations**
 
-### **2.1.7.1 Sub State Diagram** {#2.1.7.1-sub-state-diagram}
+### **2.1.7.1 Sub State Diagram** <a name ="#2.1.7.1-sub-state-diagram"></a>
 
 The authentication process is given by the Sub-State Diagram seen in Figure 2.1.7.1. It starts in the idle state, where the user has the option to log in to an existing account or create a new one. In the Sign-Up flow, the user enters their account information at the Input Sign-Up Details sub-state. The system checks their credentials in the Verify sub-state after submission. The user completes the registration and returns to the Idle state for login if the credentials are valid, moving them to the Sign-Up Success state. If the details they entered aren’t correct it moves to the Error sub-state, and the user is asked to input their information again.
 
-After the user is brought to the Login flow where they proceed to enter their credentials in the Input Login Details sub-state. The system checks their information in the Verify sub-state after submission. The user enters the Login Success state, gains access to the system, and advances to the following stage if the credentials are legitimate. If they enter incorrect information they're brought to the Error sub-state and are subsequently asked to re enter their credentials.  
-*![][image7]*  
+After the user is brought to the Login flow where they proceed to enter their credentials in the Input Login Details sub-state. The system checks their information in the Verify sub-state after submission. The user enters the Login Success state, gains access to the system, and advances to the following stage if the credentials are legitimate. If they enter incorrect information they're brought to the Error sub-state and are subsequently asked to re enter their credentials. 
+ 
+*![subStateDiagram](https://drive.google.com/file/d/117lZHIbJg_iU9Ngm8GLGrHFDQ66qj8Ve/view?usp=drive_link)*  
 *Figure 2.1.7.1 Sub State Diagram for the Login and Sign Up*
 
-### **2.1.7.2 Chrome Extension State Machine** {#2.1.7.2-chrome-extension-state-machine}
+### **2.1.7.2 Chrome Extension State Machine** <a name ="#2.1.7.2-chrome-extension-state-machine"></a>
 
 The use of the Chrome extension is given by the Sub-State Diagram seen in Figure 2.1.7.2. The procedure starts at the idle state, where the user has a variety of options.
 
 The system gathers and assesses the required data in the Perform Risk Analysis state when the user chooses to examine an app for privacy and data risks. They then go to the View Risk Report state, which displays a thorough risk assessment.  After being pleased, users can log off of the system or go back to the idle state to carry out further tasks. When a user logs out, the system enters the Exit state, which closes the session safely.
 
-*![][image8]*  
+*![stateMachineDiagram](https://drive.google.com/file/d/1zre_u5M5vt_KqW7mNsTBwK4l2-FwnYY1/view?usp=drive_link)*  
 *Figure 2.1.7.2 State Machine diagram for using the Extension*
 
 ### **2.1.8 Site Adaptation Requirements**
@@ -308,7 +307,7 @@ The intended users of Anaid Security exhibit the following characteristics. They
 
 In regards to the User Objectives, users aim to be able to quickly identify risks related to future applications they may download so that they can proactively address future vulnerabilities. For non technical users, they would prioritise an intuitive interface with clear instructions and straightforward outputs. The transparency of the results with detailed, easy to understand explanations of the risk levels and recommended advice is desired by users. 
 
-## **2.4  Operational Scenarios** {#2.4-operational-scenarios}
+## **2.4  Operational Scenarios** <a name ="#2.4-operational-scenarios"></a>
 
 **Scenario 1: Chrome Extension**
 
@@ -328,7 +327,7 @@ She logs into her profile and views a saved list of apps, each with privacy and 
 
 Madi selects an app with a "Green" privacy score and limited invasive data.
 
-## **2.5  Flowchart** {#2.5-flowchart}
+## **2.5  Flowchart** <a name ="#2.5-flowchart"></a>
 
 ```mermaid
 graph TD
@@ -359,7 +358,6 @@ graph TD
     U --> X
 ```
 *Figure 2.5.1 Flowchart*   
-*(see Supporting information \[b\] for code)*
 
 ## 
 
@@ -367,21 +365,21 @@ graph TD
 
 ## **2.6  Communication Diagrams** 
 
-![][image10]  
+![SignUpCommunicationDiagram](https://drive.google.com/file/d/14B04JO1_Uzw-WyDt9MVSATcNpx2Vchj1/view?usp=drive_link)  
 Figure 2.6.1 Sign up Communications
 
-![][image11]  
+![LoginCommunicationDiagram](https://drive.google.com/file/d/17_MCsSOKmFE3448hOv80QDL_Xs7RH1k5/view?usp=drive_link)  
 Figure 2.6.2 Login Communications
 
-## **2.7  Sequence Diagrams**  {#2.7-sequence-diagrams}
+## **2.7  Sequence Diagrams**  <a name ="#2.7-sequence-diagrams"></a>
 
-*![][image12]*  
+*![SignUpSequenceDiagram](https://drive.google.com/file/d/1nHnSqqEj5wXp6PDK_LoyyXQ-oC3szyVc/view?usp=drive_link)*  
 *Figure 2.7.1 Sign Up Sequence*
 
-*![][image13]*  
+*![LoginSequenceDiagram](https://drive.google.com/file/d/1qeQc3E6W-tpaO-FQ6DjqHgSboa1NjPfa/view?usp=drive_link)*  
 *Figure 2.7.2 Login Sequence*
 
-## **2.8  Constraints**  {#2.8-constraints}
+## **2.8  Constraints**  <a name ="#2.8-constraints"></a>
 
 For the Anaid Security system there are some constraints that need to be taken into consideration when developing the system. There are regulatory policies like the GDPR for data collections dn user data protection that we must comply with. Especially when adhering to the app store terms of service for web scraping. In respect to Hardware limitations, Anaid Security is designed for devices with at least 4BG RAM for optimal performance. Additionally, it also requires compatibility with Chrome Extensions.
 
@@ -405,7 +403,7 @@ In future versions we plan to include advanced filtering and comparative analysi
 
 ## **3.1 Use Case Diagrams**
 
-*![][image14]*  
+*![UseCaseDiagram](https://drive.google.com/file/d/1cEShrOXCzsejkfak31b0X7-wCZw2btuE/view?usp=drive_link)*  
 *Figure 3.1 Use Case Diagram*  
 *(See supporting information \[a\] for plant uml code)*
 
@@ -626,7 +624,7 @@ The final output will be text highlighting areas of concerns, this to us means t
 
 Users will also be able to add this app to a collection of other apps in their profile on the website, they will always have constant and immediate access to the privacy risk information.
 
-*![][image15]*  
+*![DataFlowDiagram](https://drive.google.com/file/d/1RiqwpyDiesM9pEIsi4NB4i5W7O36pN8r/view?usp=drive_link)*  
 *Figure 4.1 Data Flow Diagram*
 
 5. # **Supporting Information**
