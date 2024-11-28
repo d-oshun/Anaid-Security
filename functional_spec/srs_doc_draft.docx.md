@@ -15,91 +15,91 @@
 
 **Table of Contents**
 
-**[*1\.  Introduction	2*](#heading=)**
+**[*1\.  Introduction	*](#heading=)**
 
-[***1.1  Purpose	3***](#heading=)
+[***1.1  Purpose	***](#heading=)
 
-[***1.2  Scope	3***](#heading=)
+[***1.2  Scope	***](#heading=)
 
-[***1.3  Definitions, Acronyms, and Abbreviations.	3***](#heading=)
+[***1.3  Definitions, Acronyms, and Abbreviations.	***](#heading=)
 
-[***1.4  References	4***](#heading=)
+[***1.4  References	***](#heading=)
 
-[***1.5  Overview	4***](#heading=)
+[***1.5  Overview	***](#heading=)
 
-[**1.6 Preliminary Schedule	4**](#1.6-preliminary-schedule)
+[**1.6 Preliminary Schedule	**](#1.6-preliminary-schedule)
 
-[***2\.  The Overall Description	5***](#heading=)
+[***2\.  The Overall Description	***](#heading=)
 
-[***2.1  Product Perspective	5***](#heading=)
+[***2.1  Product Perspective	***](#heading=)
 
-[***2.1.1 System Interfaces	6***](#heading=)
+[***2.1.1 System Interfaces	***](#heading=)
 
-[***2.1.2 Interface Mockups	6***](#heading=)
+[***2.1.2 Interface Mockups	***](#heading=)
 
-[***2.1.2.1 Risk Score	6***](#2.1.2.1-risk-score)
+[***2.1.2.1 Risk Score	***](#2.1.2.1-risk-score)
 
-[***2.1.2.2 Website Homepage	7***](#2.1.2.2-website-homepage)
+[***2.1.2.2 Website Homepage	***](#2.1.2.2-website-homepage)
 
-[***2.1.2.3 Sign up Page	8***](#2.1.2.3-sign-up-page)
+[***2.1.2.3 Sign up Page	***](#2.1.2.3-sign-up-page)
 
-[***2.1.2.4 Login Page	9***](#2.1.2.4-login-page)
+[***2.1.2.4 Login Page	***](#2.1.2.4-login-page)
 
-[***2.1.3 Hardware Interfaces	10***](#heading=)
+[***2.1.3 Hardware Interfaces	***](#heading=)
 
-[***2.1.4 Software Interfaces	10***](#heading=)
+[***2.1.4 Software Interfaces	***](#heading=)
 
-[***2.1.5 Communications Interfaces	10***](#heading=)
+[***2.1.5 Communications Interfaces	***](#heading=)
 
-[***2.1.6 Memory Constraints	10***](#heading=)
+[***2.1.6 Memory Constraints	***](#heading=)
 
-[***2.1.7  Concept of Operations	10***](#heading=)
+[***2.1.7  Concept of Operations	***](#heading=)
 
-[**2.1.7.1 Sub State Diagram	10**](#2.1.7.1-sub-state-diagram)
+[**2.1.7.1 Sub State Diagram	**](#2.1.7.1-sub-state-diagram)
 
-[**2.1.7.2 Chrome Extension State Machine	11**](#2.1.7.2-chrome-extension-state-machine)
+[**2.1.7.2 Chrome Extension State Machine	**](#2.1.7.2-chrome-extension-state-machine)
 
-[***2.1.8 Site Adaptation Requirements	12***](#heading=)
+[***2.1.8 Site Adaptation Requirements	***](#heading=)
 
-[***2.2  Product Functions	12***](#heading=)
+[***2.2  Product Functions	***](#heading=)
 
-[***2.3  User Characteristics and Objectives	13***](#heading=)
+[***2.3  User Characteristics and Objectives	***](#heading=)
 
-[***2.4  Operational Scenarios	13***](#2.4-operational-scenarios)
+[***2.4  Operational Scenarios	***](#2.4-operational-scenarios)
 
-[**2.5  Flowchart	13**](#2.5-flowchart)
+[**2.5  Flowchart	**](#2.5-flowchart)
 
-[***2.6  Communication Diagrams	15***](#heading=)
+[***2.6  Communication Diagrams	***](#heading=)
 
-[**2.7  Sequence Diagrams	15**](#2.7-sequence-diagrams)
+[**2.7  Sequence Diagrams	**](#2.7-sequence-diagrams)
 
-[**2.8  Constraints	17**](#2.8-constraints)
+[**2.8  Constraints	**](#2.8-constraints)
 
-[***2.9 Assumptions and Dependencies	17***](#heading=)
+[***2.9 Assumptions and Dependencies	***](#heading=)
 
-[***2.10 Apportioning of Requirements.	17***](#heading=)
+[***2.10 Apportioning of Requirements.	***](#heading=)
 
-[***3\.  Specific Requirements	17***](#heading=)
+[***3\.  Specific Requirements	***](#heading=)
 
-[***3.1 Use Case Diagrams	17***](#heading=)
+[***3.1 Use Case Diagrams	***](#heading=)
 
-[***3.1.1 Figures For Use Case Diagrams	18***](#heading=)
+[***3.1.1 Figures For Use Case Diagrams	***](#heading=)
 
-[***3.2 Software System Attributes	23***](#heading=)
+[***3.2 Software System Attributes	***](#heading=)
 
-[***3.2.1 Reliability	23***](#heading=)
+[***3.2.1 Reliability	***](#heading=)
 
-[***3.2.2 Availability	24***](#heading=)
+[***3.2.2 Availability	***](#heading=)
 
-[***3.2.3 Security	24***](#heading=)
+[***3.2.3 Security	***](#heading=)
 
-[***3.2.4 Maintainability	25***](#heading=)
+[***3.2.4 Maintainability	***](#heading=)
 
-[***3.2.5 Portability	25***](#heading=)
+[***3.2.5 Portability	***](#heading=)
 
-[***4\. System Architecture	26***](#heading=)
+[***4\. System Architecture	***](#heading=)
 
-[***5\. Supporting Information	26***](#heading=)
+[***5\. Supporting Information	***](#heading=)
 
 # **1\.  Introduction**
 
@@ -148,7 +148,30 @@ Testing phases are scheduled to follow development in stages. **Unit Testing** b
 
 This plan ensures all tasks are interdependent and aligned with project goals, supporting a seamless workflow from conception to delivery.
 
-*![][image1]*  
+```mermaid
+gantt
+    title Anaid Security Timeline
+    dateFormat  YYYY-MM-DD
+    axisFormat  %d-%m-%Y
+    tickInterval 7d  %% This sets a 1-week interval for more divisions
+    excludes weekends  %% Exclude weekends for clearer segmentation
+
+    section Deadlines
+    Proposal Submission                 :a1, 2024-10-01, 17d
+    Proposal Presentation               :after a1, 10d
+    SRS Document                        :a2, 2024-11-01, 29d
+    Submission of Project               :a3, 2024-12-20, 48d
+    Project Demonstration               :a4, 2025-02-24, 4d  
+
+    section Tasks
+    Ethics Form                         :b1, 2024-11-01, 12d
+    Learning                            :b13, 2024-11-07, 54d
+    Development Process                 :b11, 2024-11-13, 70d
+    Integration Testing                 :b3, after b2, 10d 
+    Unit Testing                        :b2, 2024-11-26, 40d
+    User Group Testing                  :after b3, 13d
+
+```
 *Figure 1.6.1 Anaid Security preliminary Timeline*  
 *(see supporting information \[a\] for code)*
 
@@ -307,7 +330,34 @@ Madi selects an app with a "Green" privacy score and limited invasive data.
 
 ## **2.5  Flowchart** {#2.5-flowchart}
 
-*![][image9]*  
+```mermaid
+graph TD
+    A[Request Analysis] --> B[Scrape Website]
+    B --> |Retrieve App information| C{Was the data retrieved?}
+    C --> D[Yes] --> F[Format Data]
+    C --> E[No] -->B
+    F --> |Collect Data Type, Sensitivity, Relevance| I[Categorize the App]
+    I --> J[Analyze Data for Risk Score]
+    J --> K[Determine Risk Score]
+    J --> L[Save Critical Information]
+    L --> AF[Retrieve Description]
+    AF --> X
+    K --> X[Format Summary of Assessment]
+    X --> AA[Show Summary to the User]
+    AA --> O
+ 
+    
+    O{Add App to Profile?} --> P[Yes]
+    O --> Q[No]
+    P --> AE[App is added to Profile]
+    AE --> AB[End]
+    Q --> AB
+
+    I --> T[Analyze Data for Privacy Ratio]
+    T --> L
+    T --> U[Determine Privacy Ratio]
+    U --> X
+```
 *Figure 2.5.1 Flowchart*   
 *(see Supporting information \[b\] for code)*
 
