@@ -652,7 +652,7 @@ In future versions we plan to include advanced filtering and comparative analysi
 | Satisfaction Criteria | The system must perform consistently on the Chrome web browser and adapt seamlessly to different screen sizes and resolutions. |
 | Measurement | Testing will be conducted on devices with varying operating systems and resolutions to ensure functionality. Compatibility will be validated through browser testing tools and user feedback sessions. |
 
-4. # **System Architecture** 
+# **4. System Architecture** 
 
 Python library BeautifulSoup will be used to scrape the app store for the necessary information.  
 Django will be used as the framework for the website.  
@@ -677,7 +677,7 @@ Users will also be able to add this app to a collection of other apps in their p
 *![DataFlowDiagram](https://drive.google.com/file/d/1RiqwpyDiesM9pEIsi4NB4i5W7O36pN8r/view?usp=drive_link)*  
 *Figure 4.1 Data Flow Diagram [14]*
 
-5. # **Supporting Information**
+# **5. Supporting Information**
 
 *\[a\] plant uml code for the Use Case diagram*  
 *@startuml*  
