@@ -372,10 +372,10 @@ Figure 2.6.1 Sign up Communications
 Figure 2.6.2 Login Communications
 
 ![RiskAnalysisCommunicationDiagram](https://drive.google.com/file/d/1IuJ4mOZYk0Miaf2H7tKO7jv8SWZEFS1e/view?usp=drive_link)  
-Figure 2.6.2 Risk Analysis Communications
+Figure 2.6.3 Risk Analysis Communications
 
 ![SaveAppCommunicationDiagram](https://drive.google.com/file/d/1WOy7J7LzHKJv1hEU55LcnSHgwX4vU5Sk/view?usp=drive_link)  
-Figure 2.6.2 Save App to Profile Communications
+Figure 2.6.4 Save App to Profile Communications
 
 ## **2.7  Sequence Diagrams**  <a name ="#2.7-sequence-diagrams"></a>
 
