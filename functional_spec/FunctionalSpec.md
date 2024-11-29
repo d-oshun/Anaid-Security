@@ -659,6 +659,8 @@ Django will be used as the framework for the website.
 DBSqlLite will be used as the database for storing the analysed apps and their respective data.
 A web API will be used to facilite communicsation between the chrome extension and the webapp for requsting information from the Chrome extension and sending the information back to the Chrome extension.
 
+
+
 The algorithm will use the tags/description to discern the category of the app. We will start with streaming, gaming, social media, ecommerce, health, education, and utility.
 
 The information will then be passed through two functions, one for privacy and one for risk; these functions will be an automated version of the manual methods mentioned above.
@@ -674,6 +676,8 @@ The second function will highlight the general relevance of the data. the ratio 
 The final output will be text highlighting areas of concerns, this to us means the request of sensitive personal data and irrelevant data. The name of the data item will map to a prewritten description. Names and descriptions will be displayed to the end user in bullet points. 
 
 Users will also be able to add this app to a collection of other apps in their profile on the website, they will always have constant and immediate access to the privacy risk information.
+
+The user will have three options for accessing this privacy and risk assessment information, the first being via the Chrome extension while the user is browsing the app store alternatively the user can enter the url to the page on the appstore into the web app and have the the assessment be analysed there and finally the user can view previously assessed apps that they have saved to their account. 
 
 *![DataFlowDiagram](https://drive.google.com/file/d/1RiqwpyDiesM9pEIsi4NB4i5W7O36pN8r/view?usp=drive_link)*  
 *Figure 4.1 Data Flow Diagram [14]*
@@ -707,3 +711,73 @@ Users will also be able to add this app to a collection of other apps in their p
 *UC3 \--\> AppStore : "Scrape App Data"*
 
 *@enduml*
+
+*\[a\] Plant UML code for the Deployment Diagram *Scenrio 1*
+
+*@startuml*
+*!define DATABASE <&database>*
+*!define SERVER <&server>*
+
+*actor "User" as User*
+
+*node "Browser" {*
+    *[Chrome Extension]*
+    *node "App Store Website" {*
+        *[App Store]*
+    *}*
+*}*
+
+*node "Web Application" {*
+    *[Django Framework]*
+    *database "SQLite" as Database*
+    *[Web API]*
+*}*
+
+*User --> [App Store] : Browse apps*
+*[Chrome Extension] --> [App Store] : Scrapes app data*
+*[Chrome Extension] --> [Web API] : Sends scraped data*
+
+[*Web API] --> [Django Framework] : Processes data*
+*[Django Framework] --> Database : Store analysis results*
+*Database --> [Django Framework] : Retrieve stored data (if needed)*
+
+*[Django Framework] --> [Web API] : Return assessment results*
+*[Web API] --> [Chrome Extension] : Sends analysis results*
+*[Chrome Extension] --> User : Display assessment results*
+*@enduml*
+
+
+*\[a\] Plant UML code for the Deployment Diagram *Scenrio 2*
+
+*@startuml*
+*!define DATABASE <&database>*
+*!define SERVER <&server>*
+
+*actor "User" as User*
+
+*node "Web Browser" {*
+    *[Web Application Frontend]*
+*}*
+*node "Web Application Backend" {*
+    *[Django Framework]*
+    *database "SQLite" as Database*
+    *[Scraper (BeautifulSoup)]*
+}
+
+*node "App Store Website" {*
+    *[App Store]*
+*}*
+
+*User --> [Web Application Frontend] : Enter URL*
+*[Web Application Frontend] --> [Django Framework] : Submit URL*
+*[Django Framework] --> [Scraper (BeautifulSoup)] : Scrape data from URL*
+*[Scraper (BeautifulSoup)] --> [App Store] : Request app details
+*
+*[Scraper (BeautifulSoup)] --> [Django Framework] : Return scraped data*
+*[Django Framework] --> Database : Store analysis results*
+*Database --> [Django Framework] : Retrieve stored data (if needed)*
+
+*[Django Framework] --> [Web Application Frontend] : Display assessment results*
+*[Web Application Frontend] --> User : Show analysis and risk score*
+*@enduml*
+
