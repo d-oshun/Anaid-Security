@@ -176,7 +176,7 @@ The tool to be produced is Anaid Security. It is a tool to provide transparency 
 
 Anaid Security is a privacy and security assessment tool designed to enhance user awareness about the risks involved with downloading apps. The system will assess apps by analysing their data collection practices and categorising the data into functional, optional, or invasive types. The tool will provide a privacy and security score and present this information to the user in an easy to understand format i.e using traffic light coloured coded system.
 
-Anaid Security will integrate a Chrome browser extension for real time app assessment and then a web platform for managing app collections and detailed insights. Both of these systems work together to enhance user access to ap privacy information, ensuring accessibility and transparency.
+Anaid Security will integrate a Chrome browser extension for real time app assessment and then a web platform for managing app collections and detailed insights. Both of these systems work together to enhance user access to apP privacy information, ensuring accessibility and transparency.
 
 
 ## **1.6 Preliminary Schedule [2][3]** <a name ="#1.6-preliminary-schedule"></a>
@@ -657,6 +657,7 @@ In future versions we plan to include advanced filtering and comparative analysi
 Python library BeautifulSoup will be used to scrape the app store for the necessary information.  
 Django will be used as the framework for the website.  
 DBSqlLite will be used as the database for storing the analysed apps and their respective data.
+A web API will be used to facilite communicsation between the chrome extension and the webapp for requsting information from the Chrome extension and sending the information back to the Chrome extension.
 
 The algorithm will use the tags/description to discern the category of the app. We will start with streaming, gaming, social media, ecommerce, health, education, and utility.
 
