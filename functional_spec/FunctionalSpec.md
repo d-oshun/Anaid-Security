@@ -704,6 +704,7 @@ The user will have three options for accessing this privacy and risk assessment 
 
 *![Scenario1](https://drive.google.com/file/d/1Zte5xFZQkrvtP9p2I1F5CU9ahAzFahqG/view?usp=drive_link)*  
 *Figure 4.1 Scenario 1 deployment diagram*
+
 *![Scenario2](https://drive.google.com/file/d/1b_HUUZkRg4ej7PvoRD8CkJ-m92YC3Rz0/view?usp=drive_link)*  
 *Figure 4.2  Scenario 2  Deployment diagram.*
 
