@@ -702,9 +702,9 @@ The user will have three options for accessing this privacy and risk assessment 
 
 ## **4.1 Deployment Diagrams** 
 
-*![Scenario1]()*  
+*![Scenario1](https://drive.google.com/file/d/1Zte5xFZQkrvtP9p2I1F5CU9ahAzFahqG/view?usp=drive_link)*  
 *Figure 4.1 Scenario 1 deployment diagram*
-*![Scenario2]()*  
+*![Scenario2](https://drive.google.com/file/d/1b_HUUZkRg4ej7PvoRD8CkJ-m92YC3Rz0/view?usp=drive_link)*  
 *Figure 4.2  Scenario 2  Deployment diagram.*
 
 *![DataFlowDiagram](https://drive.google.com/file/d/1RiqwpyDiesM9pEIsi4NB4i5W7O36pN8r/view?usp=drive_link)*  
