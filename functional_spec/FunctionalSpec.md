@@ -385,6 +385,14 @@ Figure 2.6.4 Save App to Profile Communications
 *![LoginSequenceDiagram](https://drive.google.com/file/d/1qeQc3E6W-tpaO-FQ6DjqHgSboa1NjPfa/view?usp=drive_link)*  
 *Figure 2.7.2 Login Sequence*
 
+*![RiskAnalysisSequenceDiagram](https://drive.google.com/file/d/1y4QE3PK_e1uPAEdfipkW8B5Sem8M-g-r/view?usp=drive_link)*
+
+*Figure 2.7.3 Risk Analysis Sequence*
+
+*![SaveAppSequenceDiagram](https://drive.google.com/file/d/1aaz4dN8B0XC53laxN_GMRNkwC08_mS1L/view?usp=drive_link)*
+
+*Figure 2.7.4 Save App to Profile Sequence*
+
 ## **2.8  Constraints**  <a name ="#2.8-constraints"></a>
 
 For the Anaid Security system there are some constraints that need to be taken into consideration when developing the system. There are regulatory policies like the GDPR for data collections dn user data protection that we must comply with. Especially when adhering to the app store terms of service for web scraping. In respect to Hardware limitations, Anaid Security is designed for devices with at least 4BG RAM for optimal performance. Additionally, it also requires compatibility with Chrome Extensions.
