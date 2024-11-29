@@ -1,5 +1,6 @@
 
 
+
 # **CSC1049**
 
 # **Anaid Security**
@@ -130,18 +131,31 @@ The tool to be produced is Anaid Security. It is a tool to provide transparency 
 ## **1.4  References** 
 
 *[1]“Block Diagram - Learn about Block Diagrams, See Examples,” Smartdraw.com, 2022. https://www.smartdraw.com/block-diagram/?srsltid=AfmBOoo8sFbtpUITWJMpyAcE3uF2vlmbJzoXmTRTu0UTJl_5yviusnQI*
+
 *[2]Teamgantt, “What is a Gantt Chart? Gantt Definitions & Uses | TeamGantt,” Teamgantt, 2024. https://www.teamgantt.com/what-is-a-gantt-chart*
+
 *[3]Mermaid Layouts, “Mermaid Layouts,” The GitLab Handbook, Aug. 02, 2023. https://handbook.gitlab.com/handbook/tools-and-tips/mermaid/*
+
 *[4]V. Friedman, “10 Principles Of Good Website Design — Smashing Magazine,” Smashing Magazine, Oct. 01, 2021. https://www.smashingmagazine.com/2008/01/10-principles-of-effective-web-design/* 
+
 *[5]Lucidchart, “What Is a Flowchart,” Lucidchart.com, 2019. https://www.lucidchart.com/pages/what-is-a-flowchart-tutorial* 
+
 *[6]Visual Paradigm, “What is State Machine Diagram?,” Visual-paradigm.com, 2019. https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-state-machine-diagram/*
+
 *[7]Visual Paradigm, “All You Need to Know about State Diagrams,” www.visual-paradigm.com. https://www.visual-paradigm.com/guide/uml-unified-modeling-language/about-state-diagrams/*
+
 *[8]American Society for Quality, “What is a flowchart? Process flow diagrams & maps,” ASQ.org, 2019. https://asq.org/quality-resources/flowchart*
+
 *[9]Visual Paradigm, “What is Communication Diagram?,” www.visual-paradigm.com. https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-communication-diagram/* 
+
 *[10]GeeksforGeeks, “Communication Diagram Unified Modeling Language(UML),” GeeksforGeeks, Sep. 04, 2024. https://www.geeksforgeeks.org/communication-diagram-unified-modeling-languageuml/*
+
 *[11]GeeksforGeeks, “Unified Modeling Language (UML) | Sequence Diagrams,” GeeksforGeeks, Oct. 27, 2017. https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/*
+
 *[12]GeeksforGeeks, “Use Case Diagram,” GeeksforGeeks, Nov. 24, 2023. https://www.geeksforgeeks.org/use-case-diagram/* 
+
 *[13]“Use case Diagram syntax and features,” PlantUML.com. https://plantuml.com/use-case-diagram*
+
 *[14]Lucidchart, “What is a Data Flow Diagram,” Lucidchart.com, 2017. https://www.lucidchart.com/pages/data-flow-diagram*
 
 ## **1.5  Overview**  
