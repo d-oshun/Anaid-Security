@@ -173,7 +173,7 @@ Anaid Security is a privacy and security assessment tool designed to enhance use
 Anaid Security will integrate a Chrome browser extension for real time app assessment and then a web platform for managing app collections and detailed insights. Both of these systems work together to enhance user access to ap privacy information, ensuring accessibility and transparency.
 
 
-## **1.6 Preliminary Schedule [2][3]** {#1.6-preliminary-schedule}
+## **1.6 Preliminary Schedule [2][3]** <a name ="#1.6-preliminary-schedule"></a>
 
 The preliminary schedule for Anaid Security outlines the key tasks, dependencies and deliverables required for the system to be developed on schedule. The project begins with **Proposal Submission** on October 1, 2024, and proceeds through a structured timeline with key deliverables, including the **SRS Document** (due November 29, 2024\) and the final **Submission of Project** on December 20, 2024\. 
 
