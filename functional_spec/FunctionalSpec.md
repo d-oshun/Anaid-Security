@@ -100,6 +100,8 @@
 
 [***4\. System Architecture***](#heading=)
 
+[***4.1\. Deployment Diagrams***](#heading=)
+
 [***5\. Supporting Information***](#heading=)
 
 
@@ -112,7 +114,7 @@ The purpose of this document is to go over the software specifications and clear
 
 ## **1.2  Scope** 
 
-The tool to be produced is Anaid Security. It is a tool to provide transparency for privacy and security information associated with applications. The system’s aim is to inform users about the dangers and implications to their data that's being collected by apps, assisting them to make better-informed decisions before installing said app.  Throughout this document we will mention the selection of probable features to be included in future releases of the tool.
+The tool to be produced is Anaid Security. It is a tool to provide transparency for privacy and security information associated with applications. The system’s aim is to inform users about the dangers and implications to their data that's being collected by apps, assisting them to make better-informed decisions before installing said app.  Throughout this document we will mention the selection of probable features to be included in future releases of the tool. [30]
 
 ## **1.3  Definitions, Acronyms, and Abbreviations.**  
 
@@ -172,6 +174,25 @@ The tool to be produced is Anaid Security. It is a tool to provide transparency 
 ‌
 *[21] Y. Xiao et al., “Lalaine: Measuring and Characterizing Non-Compliance of Apple Privacy Labels at Scale,” Jun. 2022, doi: https://doi.org/10.48550/arxiv.2206.06274*
 
+*[22]OWASP, “Password Storage · OWASP Cheat Sheet Series,” cheatsheetseries.owasp.org, 2021. https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html*
+
+*[23]L. Richardson, “Beautiful Soup Documentation — Beautiful Soup 4.4.0 documentation,” Crummy.com, 2019. https://www.crummy.com/software/BeautifulSoup/bs4/doc/*
+
+*[24]Django, “Django documentation | Django documentation,” Django Project, 2024. https://docs.djangoproject.com/en/5.1/*
+
+*[25]SQLite, “SQLite Documentation,” Sqlite.org, 2019. https://www.sqlite.org/docs.html*
+
+*[26]E. Stevens, “7 fundamental UX design principles all designers should know - UX Design Institute,” UX Design Institute, Jun. 22, 2022. https://www.uxdesigninstitute.com/blog/ux-design-principles/*
+
+*[27]“Extensions,” Chrome for Developers. https://developer.chrome.com/docs/extensions*
+
+*[28]S. Chapagain, “How to Create Your Own Google Chrome Extension,” freeCodeCamp.org, Feb. 03, 2022. https://www.freecodecamp.org/news/building-chrome-extension/*
+
+*[29]“What Is Scraping | About Price & Web Scraping Tools | Imperva,” Learning Center. https://www.imperva.com/learn/application-security/web-scraping-attack/*
+
+*[30]H. J. Pandit et al., “Creating a Vocabulary for Data Privacy,” Lecture Notes in Computer Science, pp. 714–730, Oct. 2019, doi: https://doi.org/10.1007/978-3-030-33246-4_44.*
+
+
 ## **1.5  Overview**  
 
 Anaid Security is a privacy and security assessment tool designed to enhance user awareness about the risks involved with downloading apps. The system will assess apps by analysing their data collection practices and categorising the data into functional, optional, or invasive types. The tool will provide a privacy and security score and present this information to the user in an easy to understand format i.e using traffic light coloured coded system.
@@ -183,7 +204,7 @@ Anaid Security will integrate a Chrome browser extension for real time app asses
 
 The preliminary schedule for Anaid Security outlines the key tasks, dependencies and deliverables required for the system to be developed on schedule. The project begins with **Proposal Submission** on October 1, 2024, and proceeds through a structured timeline with key deliverables, including the **SRS Document** (due November 29, 2024\) and the final **Submission of Project** on December 20, 2024\. 
 
-The development process involves parallel and sequential activities to ensure efficiency. For example, while the **Ethics Form** is completed in the first two weeks of November, the team simultaneously begins **Learning** to familiarize themselves with required tools and frameworks. The **Development Process** starts on November 13, 2024, following the Ethics Form's completion, and runs for 70 days to ensure a robust and functional system is built.
+The development process involves parallel and sequential activities to ensure efficiency. For example, while the **Ethics Form** is completed in the first two weeks of November, the team simultaneously begins **Learning** [28] to familiarize themselves with required tools and frameworks. The **Development Process** starts on November 13, 2024, following the Ethics Form's completion, and runs for 70 days to ensure a robust and functional system is built.
 
 Testing phases are scheduled to follow development in stages. **Unit Testing** begins on November 26, 2024, ensuring individual components work as intended, followed by **Integration Testing** and **User Group Testing** in January 2025\. These phases validate system cohesion and user satisfaction, ensuring the project is ready for submission and subsequent demonstration in February 2025\.
 
@@ -220,7 +241,7 @@ gantt
 
 ## **2.1  Product Perspective**  
 
-Anaid Security is an independent tool, however it interacts with various external systems such as app stores. The main functionality is centred around extracting and analysing data and permission for apps from the App Store and providing privacy and risk assessment scores to the user through a chrome extension and website.
+Anaid Security is an independent tool, however it interacts with various external systems such as app stores. The main functionality is centred around extracting and analysing data and permission for apps from the App Store and providing privacy and risk assessment scores to the user through a chrome extension and website.[27]
 
 While there are existing privacy tools, Anaid focuses solely on app data collection practices and their alignment with user privacy. This targeted approach differentiates it from broader cybersecurity products.
 
@@ -283,8 +304,8 @@ This is the systems minimal hardware requirements:
 
 Anaid Security relies on external softwares:
 
-- Django (Python) version 4.x : used for hosting the website.  
-- Chrome Web Extension API: allows for extension functionalities.  
+- Django (Python) version 4.x : used for hosting the website. [24][25] 
+- Chrome Web Extension API: allows for extension functionalities.  [27]
    
 
 ### **2.1.5 Communications Interfaces**
@@ -324,7 +345,7 @@ The system gathers and assesses the required data in the Perform Risk Analysis s
 
 There is minimal set up required for site adaptation:
 
-- Users must have the Chrome Extension installed and link it to their Anaid Security account
+- Users must have the Chrome Extension installed and link it to their Anaid Security account [22]
 
 No additional hardware, network or environmental modifications are necessary for the usage of Anaid Security.
 
@@ -332,7 +353,7 @@ No additional hardware, network or environmental modifications are necessary for
 
 The Anaid Security system has a number of primary functions to ensure the privacy and risk scores are properly output to the user.
 
-- Data Collection: It is necessary to collect data from App stores in relation to the apps we are analysing. We need the app description, permissions,  developer information ect. We get this info by web scraping the page, and by collecting this data periodically we can ensure that it's up to date and relevant.  
+- Data Collection: It is necessary to collect data from App stores in relation to the apps we are analysing. We need the app description, permissions,  developer information ect. We get this info by web scraping the page, and by collecting this data periodically we can ensure that it's up to date and relevant. [29] 
 - Assessment Algorithm: An appropriate algorithm will be employed to evaluate the risk and privacy levels of apps based factors like permissions requested, developer credibility and user reviews. It will categorise the pps into risk levels and generate a small report.  
 - Notification via Chrome Extension: The extension will have a notification function where it outputs the results of the algorithm to the user, to notify them of the risk scores and dangers with downloading the app.  
 - Website Interactions: The website will be interactive, the user will be able to add and remove risk scored apps that they saved to their profile. As well as be able to compare the risk scores of same category apps to better choose which one to download.
@@ -654,9 +675,9 @@ In future versions we plan to include advanced filtering and comparative analysi
 
 # **4. System Architecture** 
 
-Python library BeautifulSoup will be used to scrape the app store for the necessary information.  
-Django will be used as the framework for the website.  
-DBSqlLite will be used as the database for storing the analysed apps and their respective data.
+Python library BeautifulSoup will be used to scrape the app store for the necessary information. [23]
+Django will be used as the framework for the website.[24]  
+DBSqlLite will be used as the database for storing the analysed apps and their respective data.[25]
 A web API will be used to facilite communicsation between the chrome extension and the webapp for requsting information from the Chrome extension and sending the information back to the Chrome extension.
 
 
@@ -679,8 +700,15 @@ Users will also be able to add this app to a collection of other apps in their p
 
 The user will have three options for accessing this privacy and risk assessment information, the first being via the Chrome extension while the user is browsing the app store alternatively the user can enter the url to the page on the appstore into the web app and have the the assessment be analysed there and finally the user can view previously assessed apps that they have saved to their account. 
 
+## **4.1 Deployment Diagrams** 
+
+*![Scenario1]()*  
+*Figure 4.1 Scenario 1 deployment diagram*
+*![Scenario2]()*  
+*Figure 4.2  Scenario 2  Deployment diagram.*
+
 *![DataFlowDiagram](https://drive.google.com/file/d/1RiqwpyDiesM9pEIsi4NB4i5W7O36pN8r/view?usp=drive_link)*  
-*Figure 4.1 Data Flow Diagram [14]*
+*Figure 4.3 Data Flow Diagram [14]*
 
 # **5. Supporting Information**
 
@@ -712,7 +740,7 @@ The user will have three options for accessing this privacy and risk assessment 
 
 *@enduml*
 
-*\[a\] Plant UML code for the Deployment Diagram *Scenrio 1*
+*\[b\] Plant UML code for the Deployment Diagram *Scenrio 1*
 
 *@startuml*
 *!define DATABASE <&database>*
@@ -747,7 +775,7 @@ The user will have three options for accessing this privacy and risk assessment 
 *@enduml*
 
 
-*\[a\] Plant UML code for the Deployment Diagram *Scenrio 2*
+*\[c\] Plant UML code for the Deployment Diagram *Scenrio 2*
 
 *@startuml*
 *!define DATABASE <&database>*
@@ -780,4 +808,5 @@ The user will have three options for accessing this privacy and risk assessment 
 *[Django Framework] --> [Web Application Frontend] : Display assessment results*
 *[Web Application Frontend] --> User : Show analysis and risk score*
 *@enduml*
+
 
