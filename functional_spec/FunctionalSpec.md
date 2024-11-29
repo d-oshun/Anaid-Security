@@ -118,15 +118,15 @@ The tool to be produced is Anaid Security. It is a tool to provide transparency 
 
 | *ACRONYM OR TERM* | *DEFINITION* |
 | :---- | :---- |
-| *SRS* | Software Requirements Specification |
+| *SRS* | Software Requirements Specification [15] |
 | *Functional Data* | Data necessary for an app to operate as intended |
 | *Optional Data* | Data that enhances functionality but is not mandatory |
 | *Invasive Data* | Data irrelevant to the app’s core purpose, potentially risky if collected |
 | *Privacy Ratio* | Ratio of functional, optional, and invasive data in an app’s collection practices |
 | *Risk Score* | A numerical indicator of the potential risks based on the sensitivity of the data collected |
-| *DPV* | Data Privacy Vocabulary \- a machine readable format for structuring privacy-related data |
-| *GDPR* | General Data Protection Regulation |
-| *API* | Application Programming Interface |
+| *DPV* | Data Privacy Vocabulary \- a machine readable format for structuring privacy-related data [16] |
+| *GDPR* | General Data Protection Regulation [17] |
+| *API* | Application Programming Interface [18] |
 
 ## **1.4  References** 
 
@@ -157,6 +157,14 @@ The tool to be produced is Anaid Security. It is a tool to provide transparency 
 *[13]“Use case Diagram syntax and features,” PlantUML.com. https://plantuml.com/use-case-diagram*
 
 *[14]Lucidchart, “What is a Data Flow Diagram,” Lucidchart.com, 2017. https://www.lucidchart.com/pages/data-flow-diagram*
+
+*[15]L. Rosencrance, “Software Requirements Specification (SRS),” SearchSoftwareQuality, Sep. 2019. https://www.techtarget.com/searchsoftwarequality/definition/software-requirements-specification*
+
+*[16]“Guides for Data Privacy Vocabulary (DPV),” Github.io, 2024. https://w3c.github.io/dpv/guides/*
+
+*[17]Department of Enterprise, Trade and Employment, “Data Protection and the General Data Protection Regulation (GDPR),” enterprise.gov.ie. https://enterprise.gov.ie/en/who-we-are/corporate-information/data-protection/*
+
+*[18]“What is an API? (Application Programming Interface) | MuleSoft,” MuleSoft, 2024. https://www.mulesoft.com/api/what-is-an-api* 
 
 ## **1.5  Overview**  
 
