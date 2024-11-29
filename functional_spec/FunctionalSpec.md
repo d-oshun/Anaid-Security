@@ -166,6 +166,12 @@ The tool to be produced is Anaid Security. It is a tool to provide transparency 
 
 *[18]“What is an API? (Application Programming Interface) | MuleSoft,” MuleSoft, 2024. https://www.mulesoft.com/api/what-is-an-api* 
 
+*[19] GDPR Art.4-1 Art. 9, European Union, “General data protection regulation (GDPR),” General Data Protection Regulation (GDPR), 2018. https://gdpr-info.eu/*
+
+*[20] European Commission, “What personal data is considered sensitive?,” commission.europa.eu. https://commission.europa.eu/law/law-topic/data-protection/reform/rules-business-and-organisations/legal-grounds-processing-data/sensitive-data/what-personal-data-considered-sensitive_en*
+‌
+*[21] Y. Xiao et al., “Lalaine: Measuring and Characterizing Non-Compliance of Apple Privacy Labels at Scale,” Jun. 2022, doi: https://doi.org/10.48550/arxiv.2206.06274*
+
 ## **1.5  Overview**  
 
 Anaid Security is a privacy and security assessment tool designed to enhance user awareness about the risks involved with downloading apps. The system will assess apps by analysing their data collection practices and categorising the data into functional, optional, or invasive types. The tool will provide a privacy and security score and present this information to the user in an easy to understand format i.e using traffic light coloured coded system.
@@ -656,8 +662,8 @@ The algorithm will use the tags/description to discern the category of the app. 
 
 The information will then be passed through two functions, one for privacy and one for risk; these functions will be an automated version of the manual methods mentioned above.
 
-The first function will determine the invasiveness of the data. We will be using a point system to visualise the potential risk \[7\]. We will be rating the data on a scale of one to three to represent the risk it can pose in the event of a third party having access to the data.  
-One being non-special personal data \[5\], two being sensitive personal data \[6\] and three being special category personal data \[5\]  
+The first function will determine the invasiveness of the data. We will be using a point system to visualise the potential risk \[21\]. We will be rating the data on a scale of one to three to represent the risk it can pose in the event of a third party having access to the data.  
+One being non-special personal data \[19\], two being sensitive personal data \[20\] and three being special category personal data \[19\]  
 we will keep track of the total number of points and have defined boundaries 
 
 Based on this information the user will receive a risk assessment score for the application so they will be able to quickly understand how much of a risk they are taking by authorising access to certain data.
