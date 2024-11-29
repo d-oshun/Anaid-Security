@@ -127,7 +127,22 @@ The tool to be produced is Anaid Security. It is a tool to provide transparency 
 | *GDPR* | General Data Protection Regulation |
 | *API* | Application Programming Interface |
 
-## **1.4  References**  
+## **1.4  References** 
+
+*[1]“Block Diagram - Learn about Block Diagrams, See Examples,” Smartdraw.com, 2022. https://www.smartdraw.com/block-diagram/?srsltid=AfmBOoo8sFbtpUITWJMpyAcE3uF2vlmbJzoXmTRTu0UTJl_5yviusnQI*
+*[2]Teamgantt, “What is a Gantt Chart? Gantt Definitions & Uses | TeamGantt,” Teamgantt, 2024. https://www.teamgantt.com/what-is-a-gantt-chart*
+*[3]Mermaid Layouts, “Mermaid Layouts,” The GitLab Handbook, Aug. 02, 2023. https://handbook.gitlab.com/handbook/tools-and-tips/mermaid/*
+*[4]V. Friedman, “10 Principles Of Good Website Design — Smashing Magazine,” Smashing Magazine, Oct. 01, 2021. https://www.smashingmagazine.com/2008/01/10-principles-of-effective-web-design/* 
+*[5]Lucidchart, “What Is a Flowchart,” Lucidchart.com, 2019. https://www.lucidchart.com/pages/what-is-a-flowchart-tutorial* 
+*[6]Visual Paradigm, “What is State Machine Diagram?,” Visual-paradigm.com, 2019. https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-state-machine-diagram/*
+*[7]Visual Paradigm, “All You Need to Know about State Diagrams,” www.visual-paradigm.com. https://www.visual-paradigm.com/guide/uml-unified-modeling-language/about-state-diagrams/*
+*[8]American Society for Quality, “What is a flowchart? Process flow diagrams & maps,” ASQ.org, 2019. https://asq.org/quality-resources/flowchart*
+*[9]Visual Paradigm, “What is Communication Diagram?,” www.visual-paradigm.com. https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-communication-diagram/* 
+*[10]GeeksforGeeks, “Communication Diagram Unified Modeling Language(UML),” GeeksforGeeks, Sep. 04, 2024. https://www.geeksforgeeks.org/communication-diagram-unified-modeling-languageuml/*
+*[11]GeeksforGeeks, “Unified Modeling Language (UML) | Sequence Diagrams,” GeeksforGeeks, Oct. 27, 2017. https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/*
+*[12]GeeksforGeeks, “Use Case Diagram,” GeeksforGeeks, Nov. 24, 2023. https://www.geeksforgeeks.org/use-case-diagram/* 
+*[13]“Use case Diagram syntax and features,” PlantUML.com. https://plantuml.com/use-case-diagram*
+*[14]Lucidchart, “What is a Data Flow Diagram,” Lucidchart.com, 2017. https://www.lucidchart.com/pages/data-flow-diagram*
 
 ## **1.5  Overview**  
 
@@ -136,7 +151,7 @@ Anaid Security is a privacy and security assessment tool designed to enhance use
 Anaid Security will integrate a Chrome browser extension for real time app assessment and then a web platform for managing app collections and detailed insights. Both of these systems work together to enhance user access to ap privacy information, ensuring accessibility and transparency.
 
 
-## **1.6 Preliminary Schedule** {#1.6-preliminary-schedule}
+## **1.6 Preliminary Schedule [2][3]** {#1.6-preliminary-schedule}
 
 The preliminary schedule for Anaid Security outlines the key tasks, dependencies and deliverables required for the system to be developed on schedule. The project begins with **Proposal Submission** on October 1, 2024, and proceeds through a structured timeline with key deliverables, including the **SRS Document** (due November 29, 2024\) and the final **Submission of Project** on December 20, 2024\. 
 
@@ -182,7 +197,7 @@ Anaid Security is an independent tool, however it interacts with various externa
 While there are existing privacy tools, Anaid focuses solely on app data collection practices and their alignment with user privacy. This targeted approach differentiates it from broader cybersecurity products.
 
 ![BlockDiagram](https://drive.google.com/file/d/11TGUIZGIcf556AfR3BpwOZw-UJSejh1P/view?usp=drive_link)  
-Figure 2.1 Block Diagram
+Figure 2.1 Block Diagram [1]
 
 ### **2.1.1 System Interfaces**
 
@@ -194,7 +209,7 @@ It also has to interact with the Chrome web browser, as this is where the extens
 
 ### 
 
-### **2.1.2 Interface Mockups**
+### **2.1.2 Interface Mockups [4]**
 
 ### **2.1.2.1 Risk Score** <a name ="#2.1.2.1-risk-score"></a>
 
@@ -210,13 +225,6 @@ When the user goes to our website they will be shown a page that looks similar t
 *![HomepageMockup](https://drive.google.com/file/d/1kzMyAS5TnkRJCI7WrKG1l-lxrOaZWpQn/view?usp=drive_link)*  
 *Figure 2.1.2.2 Home Page*
 
-### 
-
-### 
-
-### 
-
-### 
 
 ### **2.1.2.3 Sign up Page** <a name ="#2.1.2.3-sign-up-page"></a>
 
@@ -266,7 +274,7 @@ The tool is designed to operate on devices with the minimum constraints of:
 
 ### **2.1.7  Concept of Operations**
 
-### **2.1.7.1 Sub State Diagram** <a name ="#2.1.7.1-sub-state-diagram"></a>
+### **2.1.7.1 Sub State Diagram [6][7]** <a name ="#2.1.7.1-sub-state-diagram"></a>
 
 The authentication process is given by the Sub-State Diagram seen in Figure 2.1.7.1. It starts in the idle state, where the user has the option to log in to an existing account or create a new one. In the Sign-Up flow, the user enters their account information at the Input Sign-Up Details sub-state. The system checks their credentials in the Verify sub-state after submission. The user completes the registration and returns to the Idle state for login if the credentials are valid, moving them to the Sign-Up Success state. If the details they entered aren’t correct it moves to the Error sub-state, and the user is asked to input their information again.
 
@@ -275,7 +283,7 @@ After the user is brought to the Login flow where they proceed to enter their cr
 *![subStateDiagram](https://drive.google.com/file/d/117lZHIbJg_iU9Ngm8GLGrHFDQ66qj8Ve/view?usp=drive_link)*  
 *Figure 2.1.7.1 Sub State Diagram for the Login and Sign Up*
 
-### **2.1.7.2 Chrome Extension State Machine** <a name ="#2.1.7.2-chrome-extension-state-machine"></a>
+### **2.1.7.2 Chrome Extension State Machine [6][7]** <a name ="#2.1.7.2-chrome-extension-state-machine"></a>
 
 The use of the Chrome extension is given by the Sub-State Diagram seen in Figure 2.1.7.2. The procedure starts at the idle state, where the user has a variety of options.
 
@@ -327,7 +335,7 @@ She logs into her profile and views a saved list of apps, each with privacy and 
 
 Madi selects an app with a "Green" privacy score and limited invasive data.
 
-## **2.5  Flowchart** <a name ="#2.5-flowchart"></a>
+## **2.5  Flowchart [3][5][8]** <a name ="#2.5-flowchart"></a>
 
 ```mermaid
 graph TD
@@ -363,7 +371,7 @@ graph TD
 
 ## 
 
-## **2.6  Communication Diagrams** 
+## **2.6  Communication Diagrams [9][10]** 
 
 ![SignUpCommunicationDiagram](https://drive.google.com/file/d/14B04JO1_Uzw-WyDt9MVSATcNpx2Vchj1/view?usp=drive_link)  
 Figure 2.6.1 Sign up Communications
@@ -377,7 +385,7 @@ Figure 2.6.3 Risk Analysis Communications
 ![SaveAppCommunicationDiagram](https://drive.google.com/file/d/1WOy7J7LzHKJv1hEU55LcnSHgwX4vU5Sk/view?usp=drive_link)  
 Figure 2.6.4 Save App to Profile Communications
 
-## **2.7  Sequence Diagrams**  <a name ="#2.7-sequence-diagrams"></a>
+## **2.7  Sequence Diagrams [11]**  <a name ="#2.7-sequence-diagrams"></a>
 
 *![SignUpSequenceDiagram](https://drive.google.com/file/d/1nHnSqqEj5wXp6PDK_LoyyXQ-oC3szyVc/view?usp=drive_link)*  
 *Figure 2.7.1 Sign Up Sequence*
@@ -415,7 +423,7 @@ In future versions we plan to include advanced filtering and comparative analysi
 
 # **3\.  Specific Requirements**  
 
-## **3.1 Use Case Diagrams**
+## **3.1 Use Case Diagrams [12][13]**
 
 *![UseCaseDiagram](https://drive.google.com/file/d/1cEShrOXCzsejkfak31b0X7-wCZw2btuE/view?usp=drive_link)*  
 *Figure 3.1 Use Case Diagram*  
@@ -639,7 +647,7 @@ The final output will be text highlighting areas of concerns, this to us means t
 Users will also be able to add this app to a collection of other apps in their profile on the website, they will always have constant and immediate access to the privacy risk information.
 
 *![DataFlowDiagram](https://drive.google.com/file/d/1RiqwpyDiesM9pEIsi4NB4i5W7O36pN8r/view?usp=drive_link)*  
-*Figure 4.1 Data Flow Diagram*
+*Figure 4.1 Data Flow Diagram [14]*
 
 5. # **Supporting Information**
 
