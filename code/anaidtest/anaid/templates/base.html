@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <style>
+                        ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            }
+        </style>
+        {% block customcss %}
+        {% endblock %}
+    </head>
+    <body>
+        <ul>
+            <li><a href="default.asp">Home</a></li>
+            <li><a href="news.asp">News</a></li>
+            <li><a href="contact.asp">Contact</a></li>
+            <li><a href="about.asp">About</a></li>
+            <li><a href="login">Sign up</a></li>
+          </ul>
+          {% block content %}
+          
+          {% endblock %}
+
+          {% block test %}
+          {% endblock %}
+
+          {% block customjs %}
+          {% endblock %}
+    </body>
+</html>

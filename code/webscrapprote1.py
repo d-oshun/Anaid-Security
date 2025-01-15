@@ -34,3 +34,6 @@ if risk_score >= 2:
     print("This app is not safe to use")
 else:
     print("This app is safe to use")
+
+
+    

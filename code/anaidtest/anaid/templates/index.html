@@ -1,0 +1,12 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+    <ul>
+        {% for x in data %}
+            <li>{{x}}</li>
+        {% endfor %}
+
+    </ul>
+	<p>{{risk_score}}</p>
+{% endblock %}

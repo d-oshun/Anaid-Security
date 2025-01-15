@@ -1,0 +1,13 @@
+
+{
+  "manifest_version": 2,
+  "name": "API Test Extension",
+  "version": "1.0",
+  "description": "Test extension for RapidAPI integration",
+  "permissions": [
+    "https://ai-api-textgen.p.rapidapi.com/*"
+  ],
+  "browser_action": {
+    "default_popup": "index.html"
+  }
+}
