@@ -1,0 +1,26 @@
+﻿App Category,Contact Info,Identifiers,Purchases,Usage Data,Diagnostics,Browsing  History,Search History,Location,Health & Fitness,Financial Info,User Content,Contacts,Sensitive Info,Surroundings,Body ,Other Data Types
+Books,3,1,2,1,1,3,3,3,3,3,3,3,3,3,3,NA
+Business,2,1,3,2,1,3,3,2,3,3,2,2,3,3,3,NA
+Developer Tools,3,1,3,3,2,3,3,3,3,3,3,3,3,3,3,NA
+Education,3,1,2,1,2,3,3,3,3,3,1,3,3,3,3,NA
+Entertainment,1,1,2,2,2,3,3,1,3,3,3,3,3,3,3,NA
+Finance,1,1,1,1,2,3,3,2,3,1,2,3,3,3,3,NA
+Food & Drink,1,1,2,2,2,3,3,1,3,1,3,3,3,3,3,NA
+Graphics & Design,1,1,2,2,1,3,3,3,3,3,2,3,3,3,3,NA
+Health & Fitness,1,2,2,2,2,3,3,1,1,3,2,3,3,3,3,NA
+Kids,1,1,2,2,2,3,3,3,3,3,2,3,3,3,3,NA
+Lifestyle,1,2,2,2,2,3,3,1,3,3,1,3,3,3,3,NA
+Magazines & Newspapers,2,3,2,2,2,2,2,1,3,3,3,3,3,3,3,NA
+Medical,1,3,2,2,2,3,1,1,1,3,3,3,3,3,3,NA
+Music,2,1,2,2,2,3,3,1,3,3,3,3,3,3,3,NA
+Navigation,2,3,2,2,2,3,2,1,3,3,3,3,3,3,3,NA
+Photo & Video,1,1,2,1,2,3,3,2,3,3,1,2,3,3,3,NA
+Productivity,1,2,3,2,1,3,3,3,3,3,2,3,3,3,3,NA
+Reference,1,1,2,2,2,3,3,3,3,3,3,3,3,3,3,NA
+Shopping,1,2,1,2,2,2,2,1,3,1,3,3,3,3,3,NA
+Social Networking,1,1,2,2,2,3,3,2,3,2,2,2,3,3,3,NA
+Sports,1,1,2,2,2,3,3,1,3,2,3,3,3,3,3,NA
+Travel,1,1,2,2,2,3,3,1,3,2,2,3,3,3,3,NA
+Utilities,1,1,3,2,2,3,3,2,3,3,2,3,3,3,3,NA
+Weather,2,3,2,2,2,3,3,1,3,3,3,3,3,3,3,NA
+News,2,1,2,2,2,3,1,1,3,3,2,3,3,3,3,NA
