@@ -1,0 +1,9 @@
+{% extends base.html %}
+
+<h1>Provide a URL to Scrape</h1>
+<form method="post" action="{% url 'update_with_user_url' %}">
+    {% csrf_token %}
+    <label for="url">Enter URL:</label>
+    <input type="url" id="url" name="url" required>
+    <button type="submit">Scrape and Update</button>
+</form>

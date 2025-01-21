@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'anaid',
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
@@ -48,9 +49,15 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "corsheaders.middleware.CorsMiddleware",
 ]
 
 ROOT_URLCONF = 'anaidtest.urls'
+
+CORS_ALLOWED_ORIGINS = [
+    "chrome-extension://folnjbplopmlhplkpbkdbeohongooaob",
+]
+
 
 TEMPLATES = [
     {
