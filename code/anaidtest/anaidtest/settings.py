@@ -58,6 +58,14 @@ CORS_ALLOWED_ORIGINS = [
     "chrome-extension://folnjbplopmlhplkpbkdbeohongooaob",
 ]
 
+CORS_ALLOW_METHODS = (
+    "DELETE",
+    "GET",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "PUT",
+)
 
 TEMPLATES = [
     {

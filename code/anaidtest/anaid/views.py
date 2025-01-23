@@ -4,7 +4,7 @@ from anaid.utils import risk_counter, privacy_score, scrape_data
 from django.http import JsonResponse , HttpResponse
 from bs4 import BeautifulSoup
 import json
-from .models import App
+from .models import *
 # Create your views here.
 
 from django.http import HttpResponse
