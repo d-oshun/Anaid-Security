@@ -12,10 +12,10 @@ class CategoryAdmin(admin.ModelAdmin):
     list_display = ('id', 'name')
     search_fields = ('name',)
 
-class AppAdmin(admin.ModelAdmin):
-    list_display = ('id', 'app_id', 'name', 'category')
+class APPAdmin(admin.ModelAdmin):
+    list_display = ('id', 'APP_id', 'name', 'category')
     list_filter = ('category',)
     search_fields = ('name',)
 admin.site.register(Category, CategoryAdmin)
-admin.site.register(App, AppAdmin)
+admin.site.register(APP, APPAdmin)
 admin.site.register(Data, DataAdmin)
