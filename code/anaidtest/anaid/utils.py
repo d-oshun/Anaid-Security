@@ -3,7 +3,7 @@ from django.http import JsonResponse , HttpResponse
 from bs4 import BeautifulSoup
 import json
 from .models import *
-from django.db.models import Q, Count, F, Sum, Avg
+from django.db.models import Q, Count, F, Sum, Avg, StdDev
 import numpy as np
 
 def get_appid(url):
@@ -34,6 +34,31 @@ def scrape_data(URL):
     for row in soup.findAll('span', attrs={'class': 'privacy-type__grid-content privacy-type__data-category-heading'}):
         data.append(row.text)
     return data
+
+def get_cat(URL):
+    r = requests.get(URL)
+    soup = BeautifulSoup(r.content, 'html5lib')
+    
+    # Look for the category/genre element in the app store page
+    genre_tag = soup.find('dd', class_='information-list__item__definition').find('a', class_='link')
+    
+    # Extract and return the category name if found
+    if genre_tag:
+        genre = genre_tag.text.strip()
+        return genre      
+    
+    # Return None if category element not found
+    return "Unknown Category"
+
+
+def web_scrape_handler(app_id, app_name, app_category, app_data):
+    if app_category:
+        category_obj, created = Category.objects.get_or_create(name=app_category)
+        app  = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
+        for data in app_data:
+            data_obj, created = Data.objects.get_or_create(name=data)
+            app.data.add(data_obj)
+
 
 # orm :
 # SELECT 
@@ -93,9 +118,25 @@ def calculate_category_risk(category_name):
     return category
     
 
-def get_rel_risk_score(category):
-    apps = APP.objects.filter(category=category)
-    for app in apps:
-        #standard deviation of individual risk scores from the average
-        rel_risk_score = (app.risk_score - risk_mean) / risk_std
-        app.rel_risk_score = rel_risk_score
+def calculate_rel_risk(app_name):
+    app = APP.objects.get(name=app_name)
+    category = app.category
+    category_risk_score = category.risk_score
+    agg_data = APP.objects.filter(category=category).aggregate(
+        mean_risk=Avg('risk_score'),
+        stddev_risk=StdDev('risk_score')
+        )
+    mean_risk = agg_data['mean_risk']
+    stddev_risk = agg_data['stddev_risk']
+    rel_risk_score = (category_risk_score - mean_risk ) / stddev_risk
+    stars = round((rel_risk_score + 3) / 6 * 4) + 1  # Scale to 1-5
+    # normalized_score = (app.rel_risk_score + 3) / 6 * 100  # Shift and scale percent out of 100
+    app.rel_risk_score = stars
+    app.save()
+    return app 
+
+
+# get the app
+# get the category based on the app.catergory
+# get the standard deviation of the app risk score from the category risk score
+# save the app relative risk score to the app
