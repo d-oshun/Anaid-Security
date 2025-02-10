@@ -4,13 +4,14 @@ from django.contrib.auth.models import AbstractUser, BaseUserManager
 class Category(models.Model):
     id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=100)
+    risk_score = models.FloatField(default=0.0)
     def __str__(self):
         return self.name
 
 
 class Data(models.Model):
     id = models.AutoField(primary_key=True)
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, unique=True)
     SENSITIVITY_CHOICES = [
         ('high', 'High'),
         ('medium', 'Medium'),
@@ -25,12 +26,14 @@ class Data(models.Model):
         return self.name
 
 
-class App(models.Model):
+class APP(models.Model):
     id = models.AutoField(primary_key=True)
-    app_id = models.BigIntegerField()
-    name = models.CharField(max_length=100, default='')
-    category = models.ForeignKey('Category', on_delete=models.CASCADE)
-    data = models.ManyToManyField('Data', related_name='apps')
+    APP_id = models.BigIntegerField(unique=True)
+    name = models.CharField(max_length=100, default='',)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE)
+    data = models.ManyToManyField(Data, related_name='APPs')
+    risk_score = models.FloatField(default=0.0)
+    rel_risk_score = models.FloatField(default=0.0)
     def __str__(self):
         return self.name
 

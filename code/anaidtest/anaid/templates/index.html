@@ -147,7 +147,7 @@
     <div class="about-section">
         <div class="about-title">
             <br>
-           <h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;About Us</h2> 
+        <h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;About Us</h2> 
         </div>
         <d class="about-content">
             <br>
@@ -186,6 +186,19 @@
         <br>
         <br>
         <br>
+        <p>Paste url into box below</p>
+    <form action="/" method="POST">
+        {% csrf_token %} 
+        <input type="text" name="url" placeholder="Enter URL">
+        <input type="submit" value="Submit">
+    </form>
+    
+    {% if scraped_data %}
+    <h2>Scraped Data:</h2>
+    <p>{{ scraped_data }}</p>
+    <h2>App category:</h2>
+    <p>{{ category }}</p>
+{% endif %}
     </div>
 
 
