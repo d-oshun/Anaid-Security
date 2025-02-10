@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+
+<style>
+    /* General Styles */
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: white;
+        color: black;
+        margin: 0;
+        padding: 0;
+    }
+        .signup-section {
+            color:black;
+            padding-left: 100px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .signup-image {
+        flex: 1;
+        display: flex;
+        justify-content: flex-end; 
+        }
+
+    .signup-container {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #fbe7a1;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        font-size: 2rem;
+        color: black;
+        font-weight: bold;
+        text-align: left;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        color: black;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    /* Form Styles */
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    .error-message {
+        color: #8862c0; /* Red */
+        font-size: 0.9rem;
+        margin-top: 5px;
+    }
+
+    /* Sign Up Button */
+    .btn-signup {
+        width: 100%;
+        padding: 10px;
+        background-color: black; /* Light blue */
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .btn-signup:hover {
+        background-color: white;
+        color: black;/
+    }
+
+    /* Link to Login */
+    p {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    p a {
+        color: black; /* Light blue */
+        text-decoration: none;
+    }
+
+    p a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sign Up</h1>
+<div class="signup-section">
+<div class="signup-container">
+    <h2>Create your Account</h2>
+
+    <form method="post" action="{% url 'signup' %}">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <!-- First Name -->
+        <div class="form-group">
+            <input type="text" id="id_first_name" placeholder="First Name" name="first_name" required>
+            {% if form.first_name.errors %}
+                <div class="error-message">{{ form.first_name.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <!-- Last Name -->
+        <div class="form-group">
+            <input type="text" id="id_last_name" placeholder="Last Name" name="last_name" required>
+            {% if form.last_name.errors %}
+                <div class="error-message">{{ form.last_name.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <input type="email" id="id_email" placeholder="Email" name="email" required>
+            {% if form.email.errors %}
+                <div class="error-message">{{ form.email.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            <input type="password" id="id_password1" placeholder="Password" name="password1" required>
+            {% if form.password1.errors %}
+                <div class="error-message">{{ form.password1.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+            <input type="password" id="id_password2" placeholder="Confirm Password" name="password2" required>
+            {% if form.password2.errors %}
+                <div class="error-message">{{ form.password2.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <!-- Sign Up Button -->
+        <button type="submit" class="btn-signup">Sign Up</button>
+    </form>
+
+    <p>Already have an account? <a href="{% url 'login' %}">Log in here</a>.</p>
+</div>
+
+<div class="signup-image">
+    <img src="{% static 'images/s-main-lady.png' %}" alt="Main Lady"  style="width: 650px; height: auto;">
+</div>
+</div>
+
+{% endblock %}

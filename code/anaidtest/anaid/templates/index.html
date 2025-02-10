@@ -1,12 +1,195 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
-    <ul>
-        {% for x in data %}
-            <li>{{x}}</li>
-        {% endfor %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
 
-    </ul>
-	<p>{{risk_score}}</p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anaid Security</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'images/hp-main-lady.png' %}">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/global.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fbe7a1;
+            color: black;
+            margin: 0;
+            padding: 0;
+        }
+
+        .hero-section {
+            background-color: #fbe7a1;
+            color:black;
+            padding: 0px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .hero-image {
+        flex: 1;
+        display: flex;
+        justify-content: flex-start; /* Ensures image is fully left-aligned */
+        }
+
+        .hero-content h1 {
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .hero-content p {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            background-color: black;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border: 2px solid white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .about-section h2 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: auto;
+        }
+        .about-section {
+        display: flex;
+        align-items: left;
+        justify-content: space-between;
+        padding: 20px;
+        background-color: white;
+        max-width: 1500px;
+        margin: auto;
+        }
+
+    .about-title {
+        flex: 1;
+        text-align: left;
+        font-size: 35px;
+        font-weight: bold;
+    }
+
+    .about-content {
+        flex: 2;
+        text-align: left;
+        font-size: 18px;
+        max-width: 800px;
+    }
+
+
+        .promotion-section {
+            display: flex;
+            justify-content: right;
+            gap: 50px;
+            padding: 20px;
+            background-color: white;
+            padding-bottom: 80px; 
+        }
+
+        .promo-item {
+            text-align: center;
+        }
+
+        .promo-item img {
+            width: 100px;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-image">
+            <img src="{% static 'images/hp-main-lady.png' %}" alt="Main Lady"  style="width: 650px; height: auto;">
+        </div>
+        <div class="hero-content">
+            <p style="font-size: 20px;">
+            <img src="{% static 'images/hp-security-logo.png' %}" alt="Main Lady"  style="width: 50px; height: auto;">
+            Cyber Security Foundations
+            </p>
+            <br>
+            <br>
+            <br>
+            <h1>Welcome to Anaid Security</h1>
+            <p>Security Awareness and Data Collection Transparency</p>
+            <br>
+            <br>
+            <a href="/signup/" class="cta-button">Sign Up</a>
+            <a href="/login/" class="cta-button">Log In</a>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="about-section">
+        <div class="about-title">
+            <br>
+           <h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;About Us</h2> 
+        </div>
+        <d class="about-content">
+            <br>
+            <br>
+            <p>Write a paragraph that talks about your company here. You can talk about your company's background, history, mission, vision, or philosophy - anything that will introduce your brand's persona to your audience.</p> 
+            <br>
+            <br>
+            <br>
+            <br>
+            <p>__________________________________________________________________________________</p>
+            <p>We Promote</p>
+            <p>__________________________________________________________________________________</p>
+        </div>
+    </div>
+
+    <!-- Promotion Section -->
+    <div class="promotion-section">
+        <div class="promo-item">
+            <img src="{% static 'images/hp-shield.png' %}" alt="Shield Icon" style="width: 200px; height: auto;">
+            <br>
+            <br>
+            <p><strong>SAFETY</strong></p>
+        </div>
+        <div class="promo-item">
+            <img src="{% static 'images/hp-transparency.png' %}" alt="Transparency Icon" style="width: 200px; height: auto;">
+            <br>
+            <br>
+            <p><strong>TRANSPARENCY</strong></p>
+        </div>
+        <div class="promo-item">
+            <img src="{% static 'images/hp-lock.png' %}" alt="Security Icon" style="width: 200px; height: auto;">
+            <br>
+            <br>
+            <p><strong>SECURITY</strong></p>
+        </div>
+        <br>
+        <br>
+        <br>
+    </div>
+
+
+</body>
+
+</html>
 {% endblock %}
