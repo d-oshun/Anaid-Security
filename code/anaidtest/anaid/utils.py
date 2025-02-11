@@ -19,12 +19,29 @@ def get_appid(url):
 def get_app_name(url):
     r = requests.get(url)
     soup = BeautifulSoup(r.content, 'html5lib')
-    tag = soup.find('meta', attrs={'name' : 'apple:content_id'})
-    if tag and 'content' in tag.attrs:
-        app_name = tag['content']
+
+    # Get the app name from the <h1> tag with class 'product-header__title'
+    app_name_tag = soup.find('h1', class_='product-header__title')
+    if app_name_tag:
+
+        age_rating = app_name_tag.find('span', class_='badge')
+        if age_rating:
+            age_rating.decompose()
+            
+        app_name = app_name_tag.text.strip()
         return app_name
     else:
         return None
+
+# def get_app_name(url):
+#     r = requests.get(url)
+#     soup = BeautifulSoup(r.content, 'html5lib')
+#     tag = soup.find('meta', attrs={'name' : 'apple:content_id'})
+#     if tag and 'content' in tag.attrs:
+#         app_name = tag['content']
+#         return app_name
+#     else:
+#         return None
 
 def scrape_data(URL):
     data = []
