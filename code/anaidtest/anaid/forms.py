@@ -1,20 +1,30 @@
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django import forms
+from django import forms
 from django.forms import ModelForm, ModelChoiceField
 from .models import *
 from django.db import transaction
 
 class UserSignupForm(UserCreationForm):
+    email = forms.EmailField(required=True, widget=forms.EmailInput(attrs={"placeholder": "Email"}))
+    first_name = forms.CharField(max_length=30, widget=forms.TextInput(attrs={"placeholder": "First Name"}))
+    last_name = forms.CharField(max_length=30, widget=forms.TextInput(attrs={"placeholder": "Last Name"}))
+    password1 = forms.CharField(widget=forms.PasswordInput(attrs={"placeholder": "Password"}))
+    password2 = forms.CharField(widget=forms.PasswordInput(attrs={"placeholder": "Confirm Password"}))
+
     class Meta(UserCreationForm.Meta):
         model = User
+        fields = ['first_name', 'last_name', 'email', 'password1', 'password2']
 
     @transaction.atomic
-    def save(self):
+    def save(self, commit=True):
         user = super().save(commit=False)
-        user.is_admin = False
-        user.email = self.cleaned_data['username']
-        user.save()
+        user.username = self.cleaned_data["email"]
+
+        if commit:
+            user.save()
         return user
+
 
 class UserLoginForm(AuthenticationForm):
     def __init__(self, *args, **kwargs):

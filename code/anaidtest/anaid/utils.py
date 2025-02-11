@@ -35,20 +35,48 @@ def scrape_data(URL):
         data.append(row.text)
     return data
 
+import requests
+from bs4 import BeautifulSoup
+
 def get_cat(URL):
-    r = requests.get(URL)
-    soup = BeautifulSoup(r.content, 'html5lib')
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36"
+    }
     
-    # Look for the category/genre element in the app store page
-    genre_tag = soup.find('dd', class_='information-list__item__definition').find('a', class_='link')
+    r = requests.get(URL, headers=headers)  # Mimic a real browser request
+    soup = BeautifulSoup(r.content, 'html.parser')
+
+    # Find all 'div' elements within the information list
+    info_items = soup.find_all('div', class_='information-list__item')
+
+    for item in info_items:
+        dt_tag = item.find('dt', class_='information-list__item__term')
+        
+        # Check if the 'dt' contains the word 'Category'
+        if dt_tag and dt_tag.text.strip() == "Category":
+            dd_tag = item.find('dd', class_='information-list__item__definition')
+            if dd_tag:
+                genre_tag = dd_tag.find('a', class_='link')
+                if genre_tag:
+                    return genre_tag.text.strip()  # Extract category name
     
-    # Extract and return the category name if found
-    if genre_tag:
-        genre = genre_tag.text.strip()
-        return genre      
-    
-    # Return None if category element not found
     return "Unknown Category"
+
+
+# def get_cat(URL):
+#     r = requests.get(URL)
+#     soup = BeautifulSoup(r.content, 'html5lib')
+    
+#     # Look for the category/genre element in the app store page
+#     genre_tag = soup.find('dd', class_='information-list__item__definition').find('a', class_='link')
+    
+#     # Extract and return the category name if found
+#     if genre_tag:
+#         genre = genre_tag.text.strip()
+#         return genre      
+    
+#     # Return None if category element not found
+#     return "Unknown Category"
 
 
 def web_scrape_handler(app_id, app_name, app_category, app_data):

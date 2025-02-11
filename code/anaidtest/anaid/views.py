@@ -1,6 +1,5 @@
 from django.shortcuts import render
 import requests
-from anaid.utils import risk_counter, privacy_score, scrape_data
 from django.http import JsonResponse, HttpResponse
 from bs4 import BeautifulSoup
 import json
@@ -16,6 +15,9 @@ from django.contrib import messages
 from django.http import HttpResponse
 from anaid.utils import scrape_data, get_appid, get_app_name, get_cat, web_scrape_handler
 from anaid.models import APP, Category, Data
+from django.shortcuts import redirect
+from django.contrib.auth.models import User
+
 
 # Create your views here.
 
@@ -67,22 +69,27 @@ class UserLoginView(LoginView):
     def form_valid(self, form):
         messages.success(self.request, f"Logged in as {self.request.user.name}")
         print(messages.get_messages(self.request))
-        return super().form_valid(form), redirect('home') 
+        return super().form_valid(form), redirect('/') 
+
+ # Ensure you have this form imported
 
 class UserSignupView(CreateView):
     model = User
     form_class = UserSignupForm
     template_name = 'signup.html'
 
-    def get_context_data(self, **kwargs):
-        return super().get_context_data(**kwargs)
-
     def form_valid(self, form):
-        user = form.save()
-        login(self.request, user)
-        messages.success(self.request, f"Successfully registered as {user.name}")
-        print(messages.get_messages(self.request))
-        return redirect("home")
+        user = form.save(commit=False)  # Create user but don't save yet
+        user.set_password(form.cleaned_data["password1"])  # Securely hash password
+        user.save()  # Now save user
+        login(self.request, user)  # Log in the user automatically
+        messages.success(self.request, f"Successfully registered as {user.first_name}")
+        return redirect("/")  # Redirect to home after successful signup
+
+    def form_invalid(self, form):
+        messages.error(self.request, "There was an error with your signup.")
+        return self.render_to_response(self.get_context_data(form=form))  # Re-render form with errors
+
 
 def logout_user(request):
     logout(request)
@@ -92,16 +99,6 @@ def browse(request):
     # Fetch all apps and categories
     apps = App.objects.all().prefetch_related('data', 'category')
     categories = Category.objects.all()
-
-    # Calculate risk score for each app
-    for app in apps:
-        sensitivities = [data.sensitivity for data in app.data.all()]
-        if 'high' in sensitivities:
-            app.risk_score = 'high'
-        elif 'medium' in sensitivities:
-            app.risk_score = 'medium'
-        else:
-            app.risk_score = 'low'
 
     context = {
         'apps': apps,
