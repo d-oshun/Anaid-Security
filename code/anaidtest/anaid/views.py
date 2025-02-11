@@ -17,9 +17,11 @@ from anaid.utils import scrape_data, get_appid, get_app_name, get_cat, web_scrap
 from anaid.models import APP, Category, Data
 from django.shortcuts import redirect
 from django.contrib.auth.models import User
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+import json
 
 
-# Create your views here.
 def index(request):
     scraped_data = None
     category = None
@@ -135,3 +137,28 @@ def profile(request):
 
 def contact(request):
     return render(request, 'contact.html')
+
+
+@csrf_exempt  # Disable CSRF for this view (use with caution in production)
+def web_scrape_handler(request):
+    if request.method == "POST":
+        try:
+            # Parse the JSON data sent by the Chrome extension
+            data = json.loads(request.body)
+            app_id = data.get("app_id")
+            app_name = data.get("app_name")
+            app_category = data.get("app_category")
+            app_data = data.get("app_data")
+
+            # Save the data to the database
+            if app_category:
+                category_obj, created = Category.objects.get_or_create(name=app_category)
+                app = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
+                for data_item in app_data:
+                    data_obj, created = Data.objects.get_or_create(name=data_item)
+                    app.data.add(data_obj)
+
+            return JsonResponse({"status": "success", "message": "Data saved successfully"})
+        except Exception as e:
+            return JsonResponse({"status": "error", "message": str(e)}, status=500)
+    return JsonResponse({"status": "error", "message": "Invalid request method"}, status=400)
