@@ -188,14 +188,18 @@
         <br>
         <p>Paste url into box below</p>
     <form action="/" method="POST">
-        {% csrf_token %} 
+        {% csrf_token %}
         <input type="text" name="url" placeholder="Enter URL">
         <input type="submit" value="Submit">
     </form>
-    
+
     {% if scraped_data %}
     <h2>Scraped Data:</h2>
-    <p>{{ scraped_data }}</p>
+    <ul>
+        {% for data_item in scraped_data %}
+            <li>{{ data_item }}</li>
+        {% endfor %}
+    </ul>
     <h2>App category:</h2>
     <p>{{ category }}</p>
 {% endif %}
