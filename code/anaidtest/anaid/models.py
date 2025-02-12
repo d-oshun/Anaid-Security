@@ -10,7 +10,7 @@ class Category(models.Model):
 
 class Data(models.Model):
     id = models.AutoField(primary_key=True)
-    name = models.CharField(max_length=100, unique=True)
+    name = models.CharField(max_length=100, unique=True) 
     SENSITIVITY_CHOICES = [
         ('high', 'High'),
         ('medium', 'Medium'),

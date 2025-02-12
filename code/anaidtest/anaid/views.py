@@ -1,7 +1,7 @@
 from django.shortcuts import render
 import requests
 from django.http import HttpResponse
-from anaid.utils import scrape_data, get_appid, get_app_name, get_cat, web_scrape_handler
+from anaid.utils import scrape_data, get_appid, get_app_name, get_cat, webapp_scrape_handler
 from anaid.models import APP, Category, Data
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -23,7 +23,7 @@ def index(request):
                     category = get_cat(url)
                     app_name = get_app_name(url)
                     scraped_data = scrape_data(url)
-                    web_scrape_handler(app_id, app_name, category, scraped_data)
+                    webapp_scrape_handler(app_id, app_name, category, scraped_data)
     
      #           scraped_data = get_appid(url)
      #      if app_id:
