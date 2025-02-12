@@ -31,27 +31,14 @@ def index(request):
         if url:
             app_id = get_appid(url)
             
-<<<<<<< HEAD
                # Check if app exists first
-               existing_app = APP.objects.filter(APP_id=app_id).first()
-               if not existing_app:
-                    category = get_cat(url)
-                    app_name = get_app_name(url)
-                    scraped_data = scrape_data(url)
-                    webapp_scrape_handler(app_id, app_name, category, scraped_data)
-=======
-            # Check if app exists first
             existing_app = APP.objects.filter(APP_id=app_id).first()
-            if existing_app:
-                scraped_data = list(existing_app.data.values_list('name', flat=True))  # Get stored data
-                category = existing_app.category.name  # Fetch category name
-            else:
+            if not existing_app:
                 category = get_cat(url)
                 app_name = get_app_name(url)
                 scraped_data = scrape_data(url)
-                web_scrape_handler(app_id, app_name, category, scraped_data)
->>>>>>> 90a37b8a3d96d1640a6757ab1a2636dd4511a8f4
-    
+                webapp_scrape_handler(app_id, app_name, category, scraped_data)
+
     return render(request, 'index.html', {"scraped_data": scraped_data, "category": category})
 
 # def index(request):
@@ -150,7 +137,7 @@ def contact(request):
 
 
 @csrf_exempt  # Disable CSRF for this view (use with caution in production)
-def web_scrape_handler(request):
+def extension_handler(request):
     if request.method == "POST":
         try:
             # Parse the JSON data sent by the Chrome extension

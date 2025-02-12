@@ -3,7 +3,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       const { appId, appName, appCategory, appData } = request.data;
   
       // Replace with your Django backend URL
-      const backendUrl = "https://your-django-backend.com/web_scrape_handler/";
+      const backendUrl = "https://your-django-backend.com/extension_handler/";
   
       // Send data to the backend
       fetch(backendUrl, {
