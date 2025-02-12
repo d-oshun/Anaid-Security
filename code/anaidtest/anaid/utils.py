@@ -126,8 +126,15 @@ def web_scrape_handler(app_id, app_name, app_category, app_data):
                 data_obj, created = Data.objects.get_or_create(name=data)
                 app.data.add(data_obj)  # Link the existing Data object to the app
 
-        calculate_risk_scores(app)
+        calculate_risk_scores(app_id)
+        calculate_category_risk(app_category)
+        calculate_rel_risk(app_name)
+        #get_des(app_category, app_name, app_data, app_risk, cat_risk, rel_risk)
 
+
+#def get_des(app_category, app_name, app_data, app_risk, cat_risk, rel_risk):
+    #comunicates with an ai api, i will give it info about the app and a prompt to explain w
+    #why the app has this risk score
 
 # def web_scrape_handler(app_id, app_name, app_category, app_data):
 #     if app_category:
