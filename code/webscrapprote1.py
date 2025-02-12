@@ -15,7 +15,7 @@ soup = BeautifulSoup(r.content, 'html5lib')
 # print(data)
 tag = soup.find('meta', attrs={'name' : 'apple:content_id'})
 if tag and 'content' in tag.attrs:
-     app_id = tag['content']
+    app_id = tag['content']
 print(app_id)
 # app id = <meta name="apple:content_id" content="389801252"> ex.instagram
 

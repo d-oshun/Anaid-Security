@@ -1,33 +1,139 @@
 <!DOCTYPE html>
-<html>
-    <head>
-
-        <style>
-                        ul {
-            list-style-type: none;
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anaid Security</title>
+    <style>
+        /* General Reset */
+        * {
             margin: 0;
             padding: 0;
-            }
-        </style>
-        {% block customcss %}
+            box-sizing: border-box;
+        }
+
+        /* Color Palette */
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0 20px;
+            background-color: var(--black);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.3);
+        }
+
+        ul li {
+            display: inline-block;
+        }
+
+        ul li a {
+            display: block;
+            color: var(--white);
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        ul li a:hover {
+            background-color: white;
+            color: black;
+            transform: translateY(-5px);
+        }
+
+        /* Logo Styling */
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        /* Tabs Container */
+        .tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Content Section */
+        .content {
+            padding-top: 80px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -4px 8px rgba(255, 255, 255, 0.3);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+    {% block customcss %}
+    {% endblock %}
+</head>
+<body>
+    <ul>
+        <!-- Logo on the left -->
+        <li><a href="/" class="logo">Anaid Security</a></li>
+
+        <div class="tabs">
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'logout' %}">Log Out</a></li>
+            {% else %}
+                <li><a href="{% url 'login' %}">Log In</a></li>
+            {% endif %}
+            <li><a href="/signup/">Sign up</a></li>
+            <li><a href="/profile/">Profile</a></li>
+            <li><a href="/works/">How it Works</a></li>
+            <li><a href="/browse/">Browse Apps</a></li>
+            <li><a href="/contact/">Contact</a></li>
+        </div>
+    </ul>
+
+    <div class="content">
+        {% block content %}
         {% endblock %}
-    </head>
-    <body>
-        <ul>
-            <li><a href="default.asp">Home</a></li>
-            <li><a href="news.asp">News</a></li>
-            <li><a href="contact.asp">Contact</a></li>
-            <li><a href="about.asp">About</a></li>
-            <li><a href="login">Sign up</a></li>
-          </ul>
-          {% block content %}
-          
-          {% endblock %}
+    </div>
 
-          {% block test %}
-          {% endblock %}
+    <footer>
+        <p>&copy; 2025 Anaid Security. All rights reserved.</p>
+    </footer>
 
-          {% block customjs %}
-          {% endblock %}
-    </body>
+    {% block test %}
+    {% endblock %}
+
+    {% block customjs %}
+    {% endblock %}
+</body>
 </html>

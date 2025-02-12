@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anaid Security</title>
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/global.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fbe7a1;
+            color: black;
+        }
+        .contact-section {
+            color:black;
+            padding-left: 50px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .contact-image {
+        flex: 1;
+        display: flex;
+        justify-content: flex-start; /* Ensures image is fully left-aligned */
+        }
+        .contact-content {
+            padding-right: 100px;
+        }
+
+        .contact-content h1 {
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .contact-content p {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Contact Information</h1>
+    <div class="contact-section">
+        <div class="contact-content">
+            <p>_______________________________</p>
+            <br>
+            <p>Dublin City University <br>
+                Collins Ave Ext<br>
+                Whitehall<br>
+                Dublin 9<br>
+                Ireland</p>
+            <p>_______________________________</p>
+            <br>
+            <p>Email:<br>
+                Diana Williams Oshun<br>
+                diana.williams26@mail.dcu.ie<br>
+                <br>
+                Diana Eze<br>
+                diana.eze2@mail.dcu.ie<br>
+
+            </p>
+
+        </div>
+        <div class="contact-image">
+            <img src="{% static 'images/c-main-lady.png' %}" alt="Main Lady"  style="width: 700px; height: auto;">
+        </div>
+    </div>
+</body>
+
+
+{% endblock %}

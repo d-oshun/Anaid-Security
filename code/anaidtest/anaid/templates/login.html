@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+
+<style>
+    /* General Styles */
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: white;
+        color: black;
+        margin: 0;
+        padding: 0;
+    }
+
+    .login-section {
+        color:black;
+        padding-left: 100px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .login-image {
+        flex: 1;
+        display: flex;
+        justify-content: flex-end; 
+        padding-bottom: 80px;
+    }
+
+    .login-container {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #d4c2ef;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        font-size: 2rem;
+        color: black;
+        font-weight: bold;
+        text-align: left;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        color: black;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+
+    /* Success Message */
+    .success-message {
+        background-color: #4CAF50;  /* Green background */
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    /* Sign Up Button */
+    .btn-login {
+        width: 100%;
+        padding: 10px;
+        background-color: black;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .btn-login:hover {
+        background-color: white;
+        color: black;
+    }
+
+    /* Link to Sign Up */
+    p {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    p a {
+        color: black;
+        text-decoration: none;
+    }
+
+    p a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Login</h1>
+<div class="login-section">
+<div class="login-container">
+    <h2>Log in to your Account</h2>
+
+    <!-- Display success message -->
+    {% if messages %}
+        <div class="success-message">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <!-- Email -->
+        <div class="form-group">
+            {{ form.email.label_tag }}
+            {{ form.username }}
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            {{ form.password.label_tag }}
+            {{ form.password }}
+        </div>
+
+        <!-- Login Button -->
+        <button type="submit" class="btn-login">Login</button>
+    </form>
+
+    <p>Don't have an account? <a href="{% url 'signup' %}">Sign up here</a>.</p>
+</div>
+
+<div class="login-image">
+    <img src="{% static 'images/l-main-man.png' %}" alt="Main Lady" style="width: 750px; height: auto;">
+</div>
+</div>
+
+{% endblock %}

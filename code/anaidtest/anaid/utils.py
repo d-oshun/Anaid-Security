@@ -19,46 +19,129 @@ def get_appid(url):
 def get_app_name(url):
     r = requests.get(url)
     soup = BeautifulSoup(r.content, 'html5lib')
-    tag = soup.find('meta', attrs={'name' : 'apple:content_id'})
-    if tag and 'content' in tag.attrs:
-        app_name = tag['content']
+
+    app_name_tag = soup.find('h1', class_='product-header__title')
+    if app_name_tag:
+
+        age_rating = app_name_tag.find('span', class_='badge')
+        if age_rating:
+            age_rating.decompose()
+
+        app_name = app_name_tag.text.strip()
         return app_name
     else:
         return None
 
+# def get_app_name(url):
+#     r = requests.get(url)
+#     soup = BeautifulSoup(r.content, 'html5lib')
+#     tag = soup.find('meta', attrs={'name' : 'apple:content_id'})
+#     if tag and 'content' in tag.attrs:
+#         app_name = tag['content']
+#         return app_name
+#     else:
+#         return None
+
 def scrape_data(URL):
-    data = []
-    URL = "https://apps.apple.com/us/app/instagram/id389801252/"
+    unique_data = set()  
     r = requests.get(URL)
     soup = BeautifulSoup(r.content, 'html5lib')
-    for row in soup.findAll('span', attrs={'class': 'privacy-type__grid-content privacy-type__data-category-heading'}):
-        data.append(row.text)
-    return data
+    
+    privacy_cards = soup.find('div', class_='app-privacy__cards')
+    
+    if not privacy_cards:
+        print("❌ Privacy data not found on the page!")
+        return []
+
+    for card in privacy_cards.find_all('div', class_='app-privacy__card'):
+        heading = card.find('h3', class_='privacy-type__heading')
+        if heading:
+            items = card.find_all('span', class_='privacy-type__grid-content')
+            for item in items:
+                if 'privacy-type__data-category-heading' not in item.get('class', []):
+                    data_name = item.text.strip()
+                    unique_data.add(data_name)
+
+    print(f"✅ Scraped data: {list(unique_data)}")  # Debugging output
+    return list(unique_data)
+
+
+# def scrape_data(URL):
+#     data = []
+#     r = requests.get(URL)
+#     soup = BeautifulSoup(r.content, 'html5lib')
+#     for row in soup.findAll('span', attrs={'class': 'privacy-type__grid-content privacy-type__data-category-heading'}):
+#         data.append(row.text)
+#     return data
 
 def get_cat(URL):
-    r = requests.get(URL)
-    soup = BeautifulSoup(r.content, 'html5lib')
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36"
+    }
     
-    # Look for the category/genre element in the app store page
-    genre_tag = soup.find('dd', class_='information-list__item__definition').find('a', class_='link')
+    r = requests.get(URL, headers=headers)  # Mimic a real browser request
+    soup = BeautifulSoup(r.content, 'html.parser')
+
+    # Find all 'div' elements within the information list
+    info_items = soup.find_all('div', class_='information-list__item')
+
+    for item in info_items:
+        dt_tag = item.find('dt', class_='information-list__item__term')
+        
+        # Check if the 'dt' contains the word 'Category'
+        if dt_tag and dt_tag.text.strip() == "Category":
+            dd_tag = item.find('dd', class_='information-list__item__definition')
+            if dd_tag:
+                genre_tag = dd_tag.find('a', class_='link')
+                if genre_tag:
+                    return genre_tag.text.strip()  # Extract category name
     
-    # Extract and return the category name if found
-    if genre_tag:
-        genre = genre_tag.text.strip()
-        return genre      
-    
-    # Return None if category element not found
     return "Unknown Category"
 
 
+<<<<<<< HEAD
 def webapp_scrape_handler(app_id, app_name, app_category, app_data):
+=======
+# def get_cat(URL):
+#     r = requests.get(URL)
+#     soup = BeautifulSoup(r.content, 'html5lib')
+    
+#     # Look for the category/genre element in the app store page
+#     genre_tag = soup.find('dd', class_='information-list__item__definition').find('a', class_='link')
+    
+#     # Extract and return the category name if found
+#     if genre_tag:
+#         genre = genre_tag.text.strip()
+#         return genre      
+    
+#     # Return None if category element not found
+#     return "Unknown Category"
+
+def web_scrape_handler(app_id, app_name, app_category, app_data):
+>>>>>>> 90a37b8a3d96d1640a6757ab1a2636dd4511a8f4
     if app_category:
         category_obj, created = Category.objects.get_or_create(name=app_category)
-        app  = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
-        for data in app_data:
-            data_obj, created = Data.objects.get_or_create(name=data)
-            app.data.add(data_obj)
+        app = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
 
+        # Ensure app_data is a list
+        if isinstance(app_data, list):  
+            for data in app_data:
+                # Fetch the existing Data object with the correct sensitivity
+                data_obj, created = Data.objects.get_or_create(name=data)
+                app.data.add(data_obj)  # Link the existing Data object to the app
+
+        calculate_risk_scores(app)
+
+
+# def web_scrape_handler(app_id, app_name, app_category, app_data):
+#     if app_category:
+#         category_obj, created = Category.objects.get_or_create(name=app_category)
+#         app  = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
+#         for data in app_data:
+#             data_obj, created = Data.objects.get_or_create(name=data)
+#             app.data.add(data_obj)
+
+#         calculate_risk_scores(app)
 
 # orm :
 # SELECT 
@@ -76,20 +159,38 @@ def webapp_scrape_handler(app_id, app_name, app_category, app_data):
 # GROUP BY 
 #     app.id, app.name;
 
-def calculate_risk_scores():
-    apps = APP.objects.annotate(
-    high_count=Count('data', filter=Q(data__sensitivity='high')),
-    med_count=Count('data', filter=Q(data__sensitivity='medium')),
-    low_count=Count('data', filter=Q(data__sensitivity='low')),
+def calculate_risk_scores(app):
+    app_data_counts = app.data.aggregate(
+        high_count=Count('id', filter=Q(sensitivity='high')),
+        med_count=Count('id', filter=Q(sensitivity='medium')),
+        low_count=Count('id', filter=Q(sensitivity='low'))
+    )
+    
+    # Calculate the risk score (weights: high=3, medium=2, low=1)
+    high_count = app_data_counts.get('high_count', 0)
+    med_count = app_data_counts.get('med_count', 0)
+    low_count = app_data_counts.get('low_count', 0)
+
+    risk_score = high_count * 3 + med_count * 2 + low_count * 1
+    app.risk_score = risk_score
+    app.save()  # Save the calculated risk score to the app
+    
+    return app
+
+
+    # apps = app.objects.aggregate(
+    # high_count=Count('data', filter=Q(data__sensitivity='high')),
+    # med_count=Count('data', filter=Q(data__sensitivity='medium')),
+    # low_count=Count('data', filter=Q(data__sensitivity='low')),
 
     
-    cal_risk_score=F('high_count') * 3 + F('med_count') * 2 + F('low_count') * 1
-    )
+    # cal_risk_score=F('high_count') * 3 + F('med_count') * 2 + F('low_count') * 1
+    # )
 
-    for app in apps:
-        app.risk_score = app.cal_risk_score
-        app.save()
-    return apps
+    # for app in apps:
+    #     app.risk_score = app.cal_risk_score
+    #     app.save()
+    # return apps
 
 # def get_risk_avg():
 #     apps = APP.objects()

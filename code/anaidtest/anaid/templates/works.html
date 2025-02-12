@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #fbe7a1;
+        color: black;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    .hero-section {
+        display: flex;
+        flex-direction: column;
+        align-items: left;
+        padding: 20px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+        font-weight: bold;
+        text-align: left;
+        padding-left: 60px;
+        padding-bottom: 20px;
+    }
+
+    .hero-content {
+        text-align: left;
+        font-size: 18px;
+        max-width: 800px;
+    }
+
+    .q1-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-align: left;
+        padding-top: 30px;
+        padding-bottom: 20px;
+    }
+
+    .q1-section {
+        color: black;
+        padding-left: 50px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .q1-image {
+        flex: 1;
+        display: flex;
+        justify-content: flex-start;
+        padding-left: 20px;
+    }
+
+    .risk-scores-section {
+        padding: 50px;
+        background-color: white;
+        text-align: left;
+        display: flex;
+        gap: 20px; /* Space between rectangles */
+    }
+
+    .q2-title {
+        font-size: 1.5rem;
+        background-color: white;
+        font-weight: bold;
+        text-align: left;
+        padding-top: 30px;
+        padding-left: 55px;
+    }
+
+    .risk-rectangle1 {
+        background-color: #e05e47; /* White background for rectangles */
+        border: 1px solid #ccc; /* Light border */
+        border-radius: 10px; /* Rounded corners */
+        padding: 20px;
+        flex: 1; /* Equal width for all rectangles */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    }
+
+    .risk-rectangle2 {
+        background-color: #ffbd59; /* White background for rectangles */
+        border: 1px solid #ccc; /* Light border */
+        border-radius: 10px; /* Rounded corners */
+        padding: 20px;
+        flex: 1; /* Equal width for all rectangles */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    }
+
+    .risk-rectangle3 {
+        background-color: #89df64; /* White background for rectangles */
+        border: 1px solid #ccc; /* Light border */
+        border-radius: 10px; /* Rounded corners */
+        padding: 20px;
+        flex: 1; /* Equal width for all rectangles */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    }
+
+    .risk-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .risk-description {
+        font-size: 1rem;
+        color: black; /* Slightly muted text color */
+    }
+
+    .q3-title {
+        font-size: 1.5rem;
+        background-color: #d4c2ef;
+        font-weight: bold;
+        text-align: left;
+        padding-top: 30px;
+        padding-left: 55px;
+    }
+    .q3-section {
+        color: black;
+        background-color: #d4c2ef;
+        padding-left: 50px;
+        padding-top: 30;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .q3-image {
+        flex: 1;
+        display: flex;
+        justify-content: flex-start;
+        padding-top: 30px;
+        padding-bottom: 30px;
+
+    }
+</style>
+
+<!-- Title Above Content -->
+<div class="hero-title">
+    How it Works
+</div>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <p>Write a paragraph that talks about your company here. You can talk about your company's background, history, mission, vision, or philosophy - anything that will introduce your brand's persona to your audience.</p> 
+    </div>
+    <div class="q1-title">
+        What are Risk Scores?
+    </div>
+</div>
+
+<div class="q1-section">
+    <div class="q1-content">
+        <p>habsjcbhscj ushbcsbvk a adkuchb akdfhbakc b cbsch bckhkc cuabchkas ckck chck sck bdckb dck
+            s bck bs kc bkcs bskdhcbkcbkcs  sbdckhb cgbckba cbsdh cbkadh cbka acbuhab ckh ackhhckahbkc 
+            c ahbdclhabchbalu cahn ldchj anlcjh abkj acahbclha chakch chalhca
+        </p>
+    </div>
+    <div class="q1-image">
+        <img src="{% static 'images/w-lady1.png' %}" alt="Lady 1" style="width: 600px; height: auto;">
+    </div>
+</div>
+
+<!-- New Risk Scores Section -->
+<div class="q2-title">
+    Our Risk Scores
+</div>
+<div class="risk-scores-section">
+    <!-- High Risk Rectangle -->
+    <div class="risk-rectangle1">
+        <div class="risk-title">HIGH RISK</div>
+        <div class="risk-description">
+            Focus on the high-risk aspects of your environmental, social, and governance practices.
+            habsjcbhscj ushbcsbvk a adkuchb akdfhbakc b cbsch bckhkc cuabchkas ckck chck sck bdckb dck
+            s bck bs kc bkcs bskdhcbkcbkcs  sbdckhb cgbckba cbsdh cbkadh cbka acbuhab ckh ackhhckahbkc 
+            c ahbdclhabchbalu cahn ldchj anlcjh abkj acahbclha chakch chalhcahabsjcbhscj ushbcsbvk a adkuchb akdfhbakc b cbsch bckhkc cuabchkas ckck chck sck bdckb dck
+            s bck bs kc bkcs bskdhcbkcbkcs  sbdckhb cgbckba cbsdh cbkadh cbka acbuhab ckh ackhhckahbkc 
+            c ahbdclhabchbalu cahn ldchj anlcjh abkj acahbclha chakch chalhca
+        </div>
+    </div>
+
+    <!-- Medium Risk Rectangle -->
+    <div class="risk-rectangle2">
+        <div class="risk-title">MEDIUM RISK</div>
+        <div class="risk-description">
+            Address the medium-risk areas to improve your overall risk management strategy.
+        </div>
+    </div>
+
+    <!-- Low Risk Rectangle -->
+    <div class="risk-rectangle3">
+        <div class="risk-title">LOW RISK</div>
+        <div class="risk-description">
+            Maintain and monitor low-risk areas to ensure they remain under control.
+        </div>
+    </div>
+</div>
+
+<div class="q3-title">
+    What is a Relative Risk Score?
+</div>
+
+<div class="q3-section">
+    <div class="q3-image">
+        <img src="{% static 'images/w-lady2.png' %}" alt="Lady 2" style="width: 600px; height: auto;">
+    </div>
+    <div class="q3-content">
+        <p>habsjcbhscj ushbcsbvk a adkuchb akdfhbakc b cbsch bckhkc cuabchkas ckck chck sck bdckb dck
+            s bck bs kc bkcs bskdhcbkcbkcs  sbdckhb cgbckba cbsdh cbkadh cbka acbuhab ckh ackhhckahbkc 
+            c ahbdclhabchbalu cahn ldchj anlcjh abkj acahbclha chakch chalhca
+        </p>
+    </div>
+</div>
+
+{% endblock %}
