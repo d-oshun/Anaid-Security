@@ -98,7 +98,6 @@ def get_cat(URL):
     
     return "Unknown Category"
 
-
 # def get_cat(URL):
 #     r = requests.get(URL)
 #     soup = BeautifulSoup(r.content, 'html5lib')
@@ -114,7 +113,7 @@ def get_cat(URL):
 #     # Return None if category element not found
 #     return "Unknown Category"
 
-def web_scrape_handler(app_id, app_name, app_category, app_data):
+def webapp_scrape_handler(app_id, app_name, app_category, app_data):
     if app_category:
         category_obj, created = Category.objects.get_or_create(name=app_category)
         app = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)

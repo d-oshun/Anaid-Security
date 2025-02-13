@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser, BaseUserManager 
+from django.contrib.auth.models import User
 
 class Category(models.Model):
     id = models.AutoField(primary_key=True)
@@ -11,7 +12,7 @@ class Category(models.Model):
 
 class Data(models.Model):
     id = models.AutoField(primary_key=True)
-    name = models.CharField(max_length=100, unique=True)
+    name = models.CharField(max_length=100, unique=True) 
     SENSITIVITY_CHOICES = [
         ('high', 'High'),
         ('medium', 'Medium'),

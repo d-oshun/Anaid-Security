@@ -11,7 +11,7 @@ urlpatterns = [
    path('profile/', views.profile, name='profile'),
    path('works/', views.works, name='works'),
    path('contact/', views.contact, name='contact'),
-   path('web_scrape_handler/', web_scrape_handler, name='web_scrape_handler'),
+   path('extension_handler/', extension_handler, name='extension_handler'),
    path('signup/', UserSignupView.as_view(), name='signup'),
 ]
 

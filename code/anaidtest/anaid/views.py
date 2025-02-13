@@ -13,13 +13,14 @@ from django.contrib.auth.forms import UserCreationForm
 from django.urls import path, include
 from django.contrib import messages
 from django.http import HttpResponse
-from anaid.utils import scrape_data, get_appid, get_app_name, get_cat, web_scrape_handler
+from anaid.utils import scrape_data, get_appid, get_app_name, get_cat, webapp_scrape_handler
 from anaid.models import APP, Category, Data
 from django.shortcuts import redirect
 from django.contrib.auth.models import User
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 import json
+from django.contrib.auth.decorators import login_required
 
 
 def index(request):
@@ -31,17 +32,14 @@ def index(request):
         if url:
             app_id = get_appid(url)
             
-            # Check if app exists first
+               # Check if app exists first
             existing_app = APP.objects.filter(APP_id=app_id).first()
-            if existing_app:
-                scraped_data = list(existing_app.data.values_list('name', flat=True))  # Get stored data
-                category = existing_app.category.name  # Fetch category name
-            else:
+            if not existing_app:
                 category = get_cat(url)
                 app_name = get_app_name(url)
                 scraped_data = scrape_data(url)
-                web_scrape_handler(app_id, app_name, category, scraped_data)
-    
+                webapp_scrape_handler(app_id, app_name, category, scraped_data)
+
     return render(request, 'index.html', {"scraped_data": scraped_data, "category": category})
 
 # def index(request):
@@ -96,22 +94,33 @@ class UserLoginView(LoginView):
 
  # Ensure you have this form imported
 
-class UserSignupView(CreateView):
-    model = User
-    form_class = UserSignupForm
-    template_name = 'signup.html'
+def signup(request):
+    if request.method == 'POST':
+        form = UserForm(request.POST)
+        
+        if form.is_valid():
+            form.save()
+            return redirect('index')
+    else:
+        form = UserForm()
+    return render(request, 'signup.html', {'form': form})
 
-    def form_valid(self, form):
-        user = form.save(commit=False)  # Create user but don't save yet
-        user.set_password(form.cleaned_data["password1"])  # Securely hash password
-        user.save()  # Now save user
-        login(self.request, user)  # Log in the user automatically
-        messages.success(self.request, f"Successfully registered as {user.first_name}")
-        return redirect("/")  # Redirect to home after successful signup
+# class UserSignupView(CreateView):
+#     model = User
+#     form_class = UserSignupForm
+#     template_name = 'signup.html'
 
-    def form_invalid(self, form):
-        messages.error(self.request, "There was an error with your signup.")
-        return self.render_to_response(self.get_context_data(form=form))  # Re-render form with errors
+#     def form_valid(self, form):
+#         user = form.save(commit=False)  # Create user but don't save yet
+#         user.set_password(form.cleaned_data["password1"])  # Securely hash password
+#         user.save()  # Now save user
+#         login(self.request, user)  # Log in the user automatically
+#         messages.success(self.request, f"Successfully registered as {user.first_name}")
+#         return redirect("/")  # Redirect to home after successful signup
+
+#     def form_invalid(self, form):
+#         messages.error(self.request, "There was an error with your signup.")
+#         return self.render_to_response(self.get_context_data(form=form))  # Re-render form with errors
 
 
 def logout_user(request):
@@ -132,6 +141,7 @@ def browse(request):
 def works(request):
     return render(request, 'works.html')
 
+@login_required(login_url='login')
 def profile(request):
     return render(request, 'profile.html')
 
@@ -140,7 +150,7 @@ def contact(request):
 
 
 @csrf_exempt  # Disable CSRF for this view (use with caution in production)
-def web_scrape_handler(request):
+def extension_handler(request):
     if request.method == "POST":
         try:
             # Parse the JSON data sent by the Chrome extension
