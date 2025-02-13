@@ -120,22 +120,14 @@
 <div class="login-container">
     <h2>Log in to your Account</h2>
 
-    <!-- Display success message -->
-    {% if messages %}
-        <div class="success-message">
-            {% for message in messages %}
-                <p>{{ message }}</p>
-            {% endfor %}
-        </div>
-    {% endif %}
-
     <form method="post" action="{% url 'login' %}">
         {% csrf_token %}
         {{ form.non_field_errors }}
 
         <!-- Email -->
         <div class="form-group">
-            {{ form.email.label_tag }}
+            <b>Email:</b>
+            <br>
             {{ form.username }}
         </div>
 

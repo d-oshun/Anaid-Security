@@ -9,7 +9,7 @@ from django.views.generic import CreateView
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout
 from django.contrib.auth.views import LoginView
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.urls import path, include
 from django.contrib import messages
 from django.http import HttpResponse
@@ -83,44 +83,30 @@ def update_apps(request):
                 obj.save()
     return JsonResponse({'status': 'success'})
 
+
 class UserLoginView(LoginView):
-    template_name = 'login.html'
-    authentication_form = UserLoginForm  # Use the custom login form
+    template_name='login.html'
+
+    def get_success_url(self):
+        return '/'
+
+
+class UserSignupView(CreateView):
+    model = User
+    form_class = UserSignupForm
+    template_name = 'signup.html'
 
     def form_valid(self, form):
-        messages.success(self.request, f"Logged in as {self.request.user.name}")
-        print(messages.get_messages(self.request))
-        return super().form_valid(form), redirect('/') 
+        user = form.save(commit=False)  # Create user but don't save yet
+        user.set_password(form.cleaned_data["password1"])  # Securely hash password
+        user.save()  # Now save user
+        login(self.request, user)  # Log in the user automatically
+        messages.success(self.request, f"Successfully registered as {user.first_name}")
+        return redirect("/")  # Redirect to home after successful signup
 
- # Ensure you have this form imported
-
-def signup(request):
-    if request.method == 'POST':
-        form = UserForm(request.POST)
-        
-        if form.is_valid():
-            form.save()
-            return redirect('index')
-    else:
-        form = UserForm()
-    return render(request, 'signup.html', {'form': form})
-
-# class UserSignupView(CreateView):
-#     model = User
-#     form_class = UserSignupForm
-#     template_name = 'signup.html'
-
-#     def form_valid(self, form):
-#         user = form.save(commit=False)  # Create user but don't save yet
-#         user.set_password(form.cleaned_data["password1"])  # Securely hash password
-#         user.save()  # Now save user
-#         login(self.request, user)  # Log in the user automatically
-#         messages.success(self.request, f"Successfully registered as {user.first_name}")
-#         return redirect("/")  # Redirect to home after successful signup
-
-#     def form_invalid(self, form):
-#         messages.error(self.request, "There was an error with your signup.")
-#         return self.render_to_response(self.get_context_data(form=form))  # Re-render form with errors
+    def form_invalid(self, form):
+        messages.error(self.request, "There was an error with your signup.")
+        return self.render_to_response(self.get_context_data(form=form))  # Re-render form with errors
 
 
 def logout_user(request):
@@ -147,7 +133,6 @@ def profile(request):
 
 def contact(request):
     return render(request, 'contact.html')
-
 
 @csrf_exempt  # Disable CSRF for this view (use with caution in production)
 def extension_handler(request):
