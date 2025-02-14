@@ -21,6 +21,7 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 import json
 from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404
 
 
 def index(request):
@@ -170,4 +171,6 @@ def extension_handler(request):
             return JsonResponse({"status": "error", "message": str(e)}, status=500)
     return JsonResponse({"status": "error", "message": "Invalid request method"}, status=400)
 
-# def app(request):
+def app(request, app_id):
+    app = get_object_or_404(APP, id=app_id)  # Use your APP model
+    return render(request, 'app.html', {'app': app})

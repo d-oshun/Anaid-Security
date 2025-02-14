@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .app-detail-container {
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .app-detail h1 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 10px;
+    }
+
+    .detail-item {
+        margin: 20px 0;
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="app-detail-container">
+    <div class="app-detail">
+        <h1>{{ app.name }}</h1>
+        
+        <div class="detail-item">
+            <h3>Category</h3>
+            <p>{{ app.category.name }}</p>
+        </div>
+
+        <div class="detail-item">
+            <h3>Risk Score</h3>
+            <p>{{ app.risk_score }}</p>
+        </div>
+
+        <div class="detail-item">
+            <h3>Relative Risk Score</h3>
+            <p>{{ app.rel_risk_score }}</p>
+        </div>
+
+        <div class="detail-item">
+            <h3>Data Collected</h3>
+            
+                {% for data in app.data.all %}
+                    <li>{{ data.name }} ({{ data.get_sensitivity_display }})</li>
+                {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="navigation">
+    <a href="{% url 'browse' %}" class="back-link">Back to All Apps</a>
+</div>
+
+{% endblock %}

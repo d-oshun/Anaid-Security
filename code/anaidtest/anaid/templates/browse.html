@@ -97,7 +97,9 @@
     <div class="app-list">
         {% for app in apps %}
             <div class="app-card" data-category="{{ app.category.id }}">
+                <a href="{% url 'app' app.id %}" class="app-link">
                 <h2>{{ app.name }}</h2>
+                </a>
                 <p><strong>Category:</strong> {{ app.category.name }}</p>
                 <p><strong>Risk Score:</strong> {{ app.risk_score }}</p>
                 <p><strong>Relative Risk Score:</strong> {{ app.rel_risk_score }}</p>
