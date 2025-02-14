@@ -2,6 +2,20 @@
 
 {% block content %}
 <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fbe7a1;
+            color: black;
+            margin: 0;
+            padding: 0;
+        }
+    h1 {
+        font-size: 2rem;
+        color: black;
+        margin-bottom: 0px;
+        padding-left: 50px;
+    }
+
     .app-detail-container {
         max-width: 800px;
         margin: 50px auto;
@@ -12,9 +26,10 @@
     }
 
     .app-detail h1 {
-        color: #2c3e50;
-        border-bottom: 2px solid #3498db;
+        color: black;
+        border-bottom: 2px solid #d4c2ef;
         padding-bottom: 10px;
+        padding-left: 0px;
     }
 
     .detail-item {
@@ -23,7 +38,32 @@
         background-color: #f8f9fa;
         border-radius: 5px;
     }
+
+    .navigation {
+    margin-top: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.navigation a {
+    display: inline-block;
+    background-color: black;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border: 2px solid black;
+    transition: all 0.3s ease;
+}
+
+.navigation a:hover {
+    background-color: white;
+    color: black;
+    border: 2px solid black;
+}
+
 </style>
+
+<h1>Further App Info</h1>
 
 <div class="app-detail-container">
     <div class="app-detail">
