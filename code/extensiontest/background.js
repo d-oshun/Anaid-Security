@@ -20,6 +20,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       })
         .then((response) => response.json())
         .then((data) => {
+          console.log("Request sent with:", {appId, appName, appCategory, appData});
           console.log("Data sent to backend:", data);
         })
         .catch((error) => {

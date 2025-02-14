@@ -1,5 +1,8 @@
 document.getElementById("scrapeButton").addEventListener("click", async () => {
+  console.log("Scrape button clicked!");
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+
+  console.log("Current tab:", tab);
 
   // Check if the tab URL is valid (e.g., an App Store page)
   if (!tab.url || !tab.url.includes("apps.apple.com")) {
@@ -12,15 +15,22 @@ document.getElementById("scrapeButton").addEventListener("click", async () => {
     target: { tabId: tab.id },
     function: scrapePage,
   }, (results) => {
+
+    console.log("Scraping results:", results); 
+
     if (chrome.runtime.lastError) {
       document.getElementById("status").textContent = "Error: " + chrome.runtime.lastError.message;
       return;
     }
 
     const scrapedData = results[0].result;
+
+    console.log("Scraped data:", scrapedData);
+
     if (scrapedData) {
       sendDataToWebApp(scrapedData);
     } else {
+      console.log("No data found on page");
       document.getElementById("status").textContent = "No data found on this page.";
     }
   });
@@ -56,14 +66,13 @@ async function sendDataToWebApp(data) {
       body: JSON.stringify(data),
       keepalive: true, // Ensures the request continues even if the page is closed
     });
-
     if (response.ok) {
-      document.getElementById("status").textContent = "Data sent successfully!";
+      console.log("Data sent successfully!");
     } else {
       const errorText = await response.text();
-      document.getElementById("status").textContent = `Failed to send data: ${errorText}`;
+      console.log(`Failed to send data: ${errorText}`);
     }
   } catch (error) {
-    document.getElementById("status").textContent = `Error: ${error.message}`;
+    console.log(`Error: ${error.message}`);
   }
 }
