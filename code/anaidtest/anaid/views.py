@@ -140,9 +140,12 @@ def browse(request):
 def works(request):
     return render(request, 'works.html')
 
-@login_required(login_url='login')
+@login_required(login_url='/login/')
 def profile(request):
-    return render(request, 'profile.html')
+    user = request.user
+    user_apps = request.user.apps.all()  # Fetch user's apps
+    return render(request, 'profile.html', {'user_apps': user_apps})
+
 
 def contact(request):
     return render(request, 'contact.html')
@@ -174,3 +177,14 @@ def extension_handler(request):
 def app(request, app_id):
     app = get_object_or_404(APP, id=app_id)  # Use your APP model
     return render(request, 'app.html', {'app': app})
+
+
+@login_required
+def add_app(request, app_id):
+    app = get_object_or_404(APP, id=app_id)
+
+    if request.user.apps.filter(id=app.id).exists():
+        return JsonResponse({"status": "error", "message": "App already added to profile"}, status=400)
+
+    request.user.apps.add(app)
+    return JsonResponse({"status": "success", "message": "App added to profile"})

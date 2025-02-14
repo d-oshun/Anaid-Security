@@ -76,6 +76,8 @@ class UserManager(BaseUserManager):
 class User(AbstractUser):
     id = models.AutoField(primary_key=True)
     email = models.EmailField('Email', unique=True)
+    apps = models.ManyToManyField(APP, blank=True, related_name='users')
+
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = []
 
