@@ -3,6 +3,14 @@
 {% block content %}
 
 <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d4c2ef;
+            color: black;
+            margin: 0;
+            padding: 0;
+        }
+
     .browse-apps-container {
         max-width: 1200px;
         margin: 0 auto;
@@ -23,12 +31,15 @@
 
     .filter-section label {
         font-weight: bold;
+        color: white;
+        background-color: black;
         margin-right: 10px;
+        padding: 7px;
     }
 
     .filter-section select {
-        padding: 5px 10px;
-        border-radius: 5px;
+        padding: 8px;
+        border-radius: 0px;
         border: 1px solid #ccc;
     }
 
@@ -69,6 +80,7 @@
 
 <div class="browse-apps-container">
     <h1>Browse Apps</h1>
+    <br>
 
     <!-- Filter Section -->
     <div class="filter-section">
