@@ -1,55 +1,6 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="browse-apps-container">
-    <h1>Browse Apps</h1>
-
-    <!-- Filter Section -->
-    <div class="filter-section">
-        <label for="category-toggle">Filter by Category:</label>
-        <select id="category-toggle">
-            <option value="all">All Categories</option>
-            {% for category in categories %}
-                <option value="{{ category.id }}">{{ category.name }}</option>
-            {% endfor %}
-        </select>
-    </div>
-
-    <!-- App List -->
-    <div class="app-list">
-        {% for app in apps %}
-            <div class="app-card" data-category="{{ app.category.id }}">
-                <h2>{{ app.name }}</h2>
-                <p><strong>Category:</strong> {{ app.category.name }}</p>
-                <p><strong>Risk Score:</strong> 
-                    {% if app.get_highest_sensitivity == 'high' %}
-                        <span class="risk-high">High Risk</span>
-                    {% elif app.get_highest_sensitivity == 'medium' %}
-                        <span class="risk-medium">Medium Risk</span>
-                    {% else %}
-                        <span class="risk-low">Low Risk</span>
-                    {% endif %}
-                </p>
-                <p><strong>Relative Risk Score:</strong> 25</p> <!-- Placeholder for relative risk score -->
-            </div>
-        {% endfor %}
-    </div>
-</div>
-
-<script>
-    document.getElementById('category-toggle').addEventListener('change', function () {
-        const selectedCategory = this.value;
-        const appCards = document.querySelectorAll('.app-card');
-
-        appCards.forEach(card => {
-            if (selectedCategory === 'all' || card.getAttribute('data-category') === selectedCategory) {
-                card.style.display = 'block';
-            } else {
-                card.style.display = 'none';
-            }
-        });
-    });
-</script>
 
 <style>
     .browse-apps-container {
@@ -61,7 +12,7 @@
 
     h1 {
         font-size: 2rem;
-        color: black; /* Dark blue */
+        color: black;
         margin-bottom: 20px;
     }
 
@@ -105,7 +56,7 @@
 
     .app-card h2 {
         font-size: 1.5rem;
-        color: black; /* Dark blue */
+        color: black;
         margin-top: 0;
     }
 
@@ -114,23 +65,47 @@
         font-size: 1rem;
         color: #333;
     }
-
-    /* Risk Score Styling */
-    .risk-high {
-        color: #e74c3c; /* Red */
-        font-weight: bold;
-    }
-
-    .risk-medium {
-        color: #f39c12; /* Orange */
-        font-weight: bold;
-    }
-
-    .risk-low {
-        color: #2ecc71; /* Green */
-        font-weight: bold;
-    }
-
-
 </style>
+
+<div class="browse-apps-container">
+    <h1>Browse Apps</h1>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <label for="category-toggle">Filter by Category:</label>
+        <select id="category-toggle">
+            <option value="all">All Categories</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- App List -->
+    <div class="app-list">
+        {% for app in apps %}
+            <div class="app-card" data-category="{{ app.category.id }}">
+                <h2>{{ app.name }}</h2>
+                <p><strong>Category:</strong> {{ app.category.name }}</p>
+                <p><strong>Risk Score:</strong> {{ app.risk_score }}</p>
+                <p><strong>Relative Risk Score:</strong> {{ app.rel_risk_score }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    document.getElementById('category-toggle').addEventListener('change', function () {
+        const selectedCategory = this.value;
+        const appCards = document.querySelectorAll('.app-card');
+
+        appCards.forEach(card => {
+            if (selectedCategory === 'all' || card.getAttribute('data-category') === selectedCategory) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+</script>
 {% endblock %}

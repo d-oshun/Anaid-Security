@@ -115,7 +115,7 @@ def logout_user(request):
 
 def browse(request):
     # Fetch all apps and categories
-    apps = App.objects.all().prefetch_related('data', 'category')
+    apps = APP.objects.all().prefetch_related('data', 'category')  # Corrected model name
     categories = Category.objects.all()
 
     context = {
@@ -123,6 +123,18 @@ def browse(request):
         'categories': categories,
     }
     return render(request, 'browse.html', context)
+
+
+# def browse(request):
+#     # Fetch all apps and categories
+#     apps = App.objects.all().prefetch_related('data', 'category')
+#     categories = Category.objects.all()
+
+#     context = {
+#         'apps': apps,
+#         'categories': categories,
+#     }
+#     return render(request, 'browse.html', context)
 
 def works(request):
     return render(request, 'works.html')
@@ -157,3 +169,5 @@ def extension_handler(request):
         except Exception as e:
             return JsonResponse({"status": "error", "message": str(e)}, status=500)
     return JsonResponse({"status": "error", "message": "Invalid request method"}, status=400)
+
+# def app(request):
