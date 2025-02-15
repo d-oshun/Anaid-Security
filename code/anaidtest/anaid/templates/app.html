@@ -61,6 +61,23 @@
     border: 2px solid black;
 }
 
+
+.app-button button {
+    background-color:#d4c2ef ; 
+    color: black;
+    font-weight: bold;
+    border: none;
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transition */
+}
+
+.app-button button:hover {
+    background-color: black; 
+    color: white;
+    transform: scale(1.05); 
+}
 </style>
 
 <h1>Further App Info</h1>
@@ -92,10 +109,36 @@
                 {% endfor %}
         </div>
     </div>
+    <div class="app-button">
+        <button onclick="addToProfile('{{ app.id }}')">Add to Profile</button>
+    </div>
 </div>
 
 <div class="navigation">
     <a href="{% url 'browse' %}" class="back-link">Back to All Apps</a>
 </div>
+
+
+<script>
+    function addToProfile(appId) {
+        fetch(`/add_app/${appId}/`, {  // Ensure this matches the URL pattern
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+                'Content-Type': 'application/json',
+            },
+            credentials: 'same-origin'
+        })
+        .then(response => {
+            if (!response.ok) {
+                return response.json().then(err => { throw err; });
+            }
+            return response.json();
+        })
+        .then(data => alert(data.message))
+        .catch(error => alert(error.message || 'An error occurred'));
+    }
+</script>
+
 
 {% endblock %}

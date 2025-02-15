@@ -1,65 +1,107 @@
 {% extends 'base.html' %}
 
 {% block content %}
+{% load static %}
 <style>
-    .profile-container {
-        max-width: 800px;
-        margin: 50px auto;
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #d4c2ef;
+        color: black;
+        margin: 0;
+        padding: 0;
+    }
+    .profile-section {
+        color: black;
         padding: 20px;
-        background-color: #ffffff;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: left;
     }
-
+    .profile-details {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
     .profile-icon {
-        font-size: 80px;
-        color: black;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
     }
-
-    .profile-info {
-        font-size: 18px;
-        margin: 10px 0;
-        color: black;
+    .profile-info h1, .profile-info h2 {
+        margin: 0;
+        padding: 0;
     }
-
-    .filter-section, .app-list-section {
-        margin-top: 20px;
-        padding: 15px;
-        border: 2px solid black;
-        text-align: center;
-    }
-
     select {
         padding: 8px;
         border: 1px solid #ccc;
     }
-
-    .app-list {
+        /* App List */
+        .app-list {
         display: flex;
         flex-wrap: wrap;
         gap: 20px;
+        align-items: center;
         justify-content: center;
     }
 
+    /* App Card */
     .app-card {
-        width: 250px;
-        padding: 15px;
         border: 1px solid #ddd;
-        background-color: #f8f8f8;
-        text-align: center;
+        border-radius: 8px;
+        padding: 20px;
+        width: calc(33.333% - 40px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+        background-color: #ffffff;
     }
 
-    /* Not Logged In Page */
+    .app-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .app-card h2 {
+        font-size: 1.5rem;
+        color: black;
+        margin-top: 0;
+    }
+
+    .app-card p {
+        margin: 5px 0;
+        font-size: 1rem;
+        color: #333;
+    }
+
+    /* Style for app links */
+.app-link {
+    color: #fbe7a1; /* Set default text color */
+    border-bottom: 2px solid #fbe7a1; /* Add an #fbe7a1 underline */
+}
+
+/* Change color when link is visited */
+.app-link:visited {
+    color: #fbe7a1;
+    border-bottom: 2px solid #fbe7a1;
+}
+
+/* Change color when link is hovered */
+.app-link:hover {
+    color: black;
+    border-bottom: 2px solid black;
+}
+
+/* Change color when link is active (clicked) */
+.app-link:active {
+    color: #fbe7a1;
+    border-bottom: 2px solid #fbe7a1;
+}
     .not-logged-in {
         text-align: center;
         margin: 50px auto;
     }
-
     .not-logged-in img {
         width: 300px;
         margin-bottom: 20px;
     }
-
     .login-btn {
         display: inline-block;
         padding: 10px 20px;
@@ -69,49 +111,72 @@
         font-size: 18px;
         transition: 0.3s;
     }
-
     .login-btn:hover {
         background-color: white;
         color: black;
         border: 2px solid black;
     }
+    .filter-section {
+        padding-left: 45px;
+    }
+    .filter-section label {
+        font-weight: bold;
+        color: white;
+        background-color: black;
+        margin-right: 10px;
+        padding: 7px;
+    }
+    .filter-section select {
+        padding: 8px;
+        border-radius: 0px;
+        border: 1px solid #ccc;
+    }
 </style>
 
+<h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Profile</h1>
+<br>
 {% if user.is_authenticated %}
-<div class="profile-container">
-    <div class="profile-icon">👤</div>
-    <h2 class="profile-info">{{ user.first_name }} {{ user.last_name }}</h2>
-    <p class="profile-info">{{ user.email }}</p>
-
-    <!-- Filter Apps by Category -->
-    <div class="filter-section">
-        <h3>Filter Apps by Category</h3>
-        <select id="category-filter">
-            <option value="all">All Categories</option>
-            {% for category in categories %}
-                <option value="{{ category.id }}">{{ category.name }}</option>
-            {% endfor %}
-        </select>
-    </div>
-
-    <!-- User's Apps -->
-    <div class="app-list-section">
-        <h3>Your Apps</h3>
-        <div class="app-list">
-            {% for app in user.apps.all %}
-                <div class="app-card" data-category="{{ app.category.id }}">
-                    <h4>{{ app.name }}</h4>
-                    <p>Category: {{ app.category.name }}</p>
-                </div>
-            {% empty %}
-                <p>No apps linked to your profile yet.</p>
-            {% endfor %}
+<div class="profile-section">
+    <div class="profile-details">
+        <img src="{% static 'images/profile-icon.png' %}" alt="Icon" style="width: 250px; height: auto" class="profile-icon">
+        <div class="profile-info">
+            <h1>{{ user.first_name }} {{ user.last_name }}</h1>
+            <h2>{{ user.email }}</h2>
         </div>
     </div>
 </div>
 
+<br>
+<div class="filter-section">
+    <label for="category-toggle">Filter by Category:</label>
+    <select id="category-toggle">
+        <option value="all">All Categories</option>
+        {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+<br>
+<div class="app-list">
+    {% for app in user_apps %}
+        <div class="app-card" data-category="{{ app.category.id }}">
+            <a href="{% url 'app' app.id %}" class="app-link">
+                <h2>{{ app.name }}</h2>
+            </a>
+            <p><strong>Category:</strong> {{ app.category.name }}</p>
+            <p><strong>Risk Score:</strong> {{ app.risk_score }}</p>
+            <p><strong>Relative Risk Score:</strong> {{ app.rel_risk_score }}</p>
+        </div>
+    {% empty %}
+        <p>No apps linked to your profile yet.</p>
+    {% endfor %}
+</div>
+<br>
+<br>
+
 <script>
-    document.getElementById('category-filter').addEventListener('change', function () {
+    document.getElementById('category-toggle').addEventListener('change', function () {
         const selectedCategory = this.value;
         const appCards = document.querySelectorAll('.app-card');
 

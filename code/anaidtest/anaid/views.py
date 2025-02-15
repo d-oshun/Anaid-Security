@@ -144,7 +144,8 @@ def works(request):
 def profile(request):
     user = request.user
     user_apps = request.user.apps.all()  # Fetch user's apps
-    return render(request, 'profile.html', {'user_apps': user_apps})
+    categories = Category.objects.all() 
+    return render(request, 'profile.html', {'user_apps': user_apps, 'categories' : categories})
 
 
 def contact(request):

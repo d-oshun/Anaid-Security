@@ -48,6 +48,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 20px;
+        justify-content: center;
     }
 
     /* App Card */
@@ -55,6 +56,7 @@
         border: 1px solid #ddd;
         border-radius: 8px;
         padding: 20px;
+        padding-right: 50px;
         width: calc(33.333% - 40px);
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         transition: transform 0.2s;
@@ -101,6 +103,24 @@
     border-bottom: 2px solid #fbe7a1;
 }
 
+.app-button button {
+    background-color:#fbe7a1 ; /* Orange background */
+    color: black; /* Black text */
+    font-weight: bold; /* Make text bold */
+    border: none; /* Remove default border */
+    padding: 10px 20px; /* Add padding for better spacing */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Show pointer on hover */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transition */
+}
+
+.app-button button:hover {
+    background-color: black; 
+    color: white;
+    transform: scale(1.05); 
+}
+
+
 </style>
 
 <div class="browse-apps-container">
@@ -129,7 +149,9 @@
         <p><strong>Category:</strong> {{ app.category.name }}</p>
         <p><strong>Risk Score:</strong> {{ app.risk_score }}</p>
         <p><strong>Relative Risk Score:</strong> {{ app.rel_risk_score }}</p>
+        <div class="app-button">
         <button onclick="addToProfile('{{ app.id }}')">Add to Profile</button>
+    </div>
     </div>
 {% endfor %}
 
