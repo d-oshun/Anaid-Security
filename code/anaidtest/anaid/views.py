@@ -176,8 +176,14 @@ def extension_handler(request):
     return JsonResponse({"status": "error", "message": "Invalid request method"}, status=400)
 
 def app(request, app_id):
-    app = get_object_or_404(APP, id=app_id)  # Use your APP model
-    return render(request, 'app.html', {'app': app})
+    app = get_object_or_404(APP, id=app_id)
+    data_counts = {
+        'high': app.data.filter(sensitivity='high').count(),
+        'medium': app.data.filter(sensitivity='medium').count(),
+        'low': app.data.filter(sensitivity='low').count(),
+        'uncategorized': app.data.filter(sensitivity__isnull=True).count(),
+    }
+    return render(request, 'app.html', {'app': app,  'data_counts': data_counts})
 
 
 @login_required
