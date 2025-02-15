@@ -82,6 +82,22 @@
         max-width: 500px;
         margin: 20px auto;
     }
+    .risk-tip {
+        padding: 15px;
+        border-radius: 5px;
+        margin: 15px 0;
+        background-color: #fff3cd;
+        border-left: 4px solid #ffc107;
+    }
+    
+    .risk-tip b {
+        color: #856404;
+    }
+    
+    ul li {
+        margin: 8px 0;
+    }
+
 </style>
 
 <h1>Further App Info</h1>
@@ -136,6 +152,105 @@
             highest level of protection due to its potential impact on privacy and security if breached. 
         </p>
     </div>
+
+<div class="detail-item">
+    <h3>Risk Explanation</h3>
+    <p style="margin-top: 15px; font-size: 0.9em;">
+        Just to know, the risk of {{ app.name }} is calculated based on the following criteria:<br><br>
+        • The <b>Base Risk Score</b> which reflects raw data collection severity (0-27 scale)<br>
+        • The <b>Relative Risk Score</b> which compares this app to others in the {{ app.category.name }} category<br>
+        • And lastly, higher scores indicate greater privacy concerns
+    </p>
+    <br>
+    <p>
+        In the case of {{ app.name }}, it has a <b>base risk score of {{ app.risk_score }}</b> and 
+        <b>relative risk score of {{ app.rel_risk_score }}</b>. 
+        
+        {# Risk Score Evaluation #}
+        {% if app.risk_score >= 20 %}
+        This means it's a <span style="color: #e05e47;">high-risk application</span> that collects significant amounts of sensitive data.
+        {% elif app.risk_score >= 13 %}
+        This means it's a <span style="color: #ffbd59;">moderate-risk application</span> with some sensitive data collection.
+        {% else %}
+        This means it's a <span style="color: #89df64;">lower-risk application</span>, though some data collection still exists.
+        {% endif %}
+    </p>
+<br>
+<p>
+    From the risk assessment we can gather that {{ app.name }} collects:<br><br>
+    
+    {% if data_counts.high > 0 %}
+    <b>{{ data_counts.high }} Special Category Data</b> types, these are high risk data:<br>
+        {% for data in app.data.all %}
+            {% if data.sensitivity == 'high' %}
+                • <u>{{ data.name }}</u>
+                {% if data.name == "Health & Fitness" %}
+                    <span style="font-size: 0.9em;"> is both data collected about your health and fitness like medical data, clinical health records, movement disorders,exercise data or any other user provided health or medical data. </span>
+                {% elif data.name == "Sensitive Info" %}
+                    <span style="font-size: 0.9em;"> can be a range of different data collected about you such as racial or ethnic data, sexual orientation, pregnancy or childbirth information, disability, religious or philosophical beliefs and many more.</span>
+                {% endif %}<br>
+            {% endif %}
+        {% endfor %}
+    <br>
+    {% endif %}
+    
+    {% if data_counts.medium > 0 %}
+    <b>{{ data_counts.medium }} Sensitive Data</b> types, these are medium risk data:<br>
+        {% for data in app.data.all %}
+            {% if data.sensitivity == 'medium' %}
+                • <u>{{ data.name }}</u>
+                {% if data.name == "Purchases" %}
+                    <span style="font-size: 0.9em;"> include an account’s or your individual’s purchases or purchase tendencies</span>
+                {% elif data.name == "Location" %}
+                    <span style="font-size: 0.9em;"> comes in two forms a precise and coarse version. If precise data is collected it'll involve the exact location of the user or device using a latitude and longitude with three or more decimal places. If coarse data is collected only the approximate location is recorded. This is why you have to be sure on what location data you're giving out</span>
+                {% elif data.name == "Financial Info" %}
+                    <span style="font-size: 0.9em;"> records your payment info like the form of payment, payment card number, or bank account number as well as other info such as your salary, income, assets, debts, or any other financial information </span>
+                    {% elif data.name == "Search History" %}
+                    <span style="font-size: 0.9em;"> only records information about searches performed in the app</span>
+                    {% elif data.name == "Contacts" %}
+                    <span style="font-size: 0.9em;"> is a list of contacts in the user’s phone, address book, or social graph</span>
+                {% elif data.name == "User Content" %}
+                    <span style="font-size: 0.9em;"> collects quite a lot of data like subject line, sender, recipients, and contents of the email or message, the user’s photos, videos, voice or sound recordings and any other user-generated content</span>
+                {% elif data.name == "Browsing History" %}
+                    <span style="font-size: 0.9em;"> collects information about content the user has viewed that is not part of the app, such as websites</span>
+                {% elif data.name == "Usage Data" %}
+                    <span style="font-size: 0.9em;"> is usually data collected to help improve the apps performance such as app launches, taps, clicks, scrolling information, music listening data, video views, saved place in a game, video, or song, or other information about how the user interacts with the app</span>
+                {% endif %}<br>
+            {% endif %}
+        {% endfor %}
+    <br>
+    {% endif %}
+    
+    {% if data_counts.low > 0 %}
+    <b>{{ data_counts.low }} Non-Special Data</b> types, these are low risk data:<br>
+        {% for data in app.data.all %}
+            {% if data.sensitivity == 'low' %}
+                • <u>{{ data.name }}</u>
+                {% if data.name == "Diagnostics" %}
+                    <span style="font-size: 0.9em; "> are data like crash logs, launch time, hang rate, or energy use as well as any other data collected for the purposes of measuring technical diagnostics related to the app</span>
+                {% elif data.name == "Contact Info" %}
+                    <span style="font-size: 0.9em;"> can be anything from you first or last name, email address, phone number,home address, physical address, or mailing address or any other information that can be used to contact the user outside the app </span>
+                {% elif data.name == "Identifiers" %}
+                    <span style="font-size: 0.9em; "> is data like your screen name, handle, account ID, assigned user ID, customer number, or other user- or account-level ID that can be used to identify a particular user or account</span>
+                {% endif %}<br>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    </p>
+    <div class="risk-tip">
+        {% if data_counts.high > 0 %}
+        <b>Important Note:</b> This app collects <b>Special Category Data</b> including 
+        {% for data in app.data.all %}{% if data.sensitivity == 'high' %}{{ data.name }}, {% endif %}{% endfor %}
+        which requires special protection under data regulations.
+        {% elif data_counts.medium > 3 %}
+        <b>Warning:</b> Multiple sensitive data types are collected. Consider reviewing permissions carefully.
+        {% else %}
+        While this app's data collection appears limited, always review permissions before installation.
+        {% endif %}
+    </div>
+</div>
+
+
     <div class="app-button">
         <button onclick="addToProfile('{{ app.id }}')">Add to Profile</button>
     </div>
