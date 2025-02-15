@@ -118,6 +118,23 @@
         <div class="chart-container">
             <canvas id="dataPieChart"></canvas>
         </div>
+        <p>
+            <b>To help you better understand this pie chart you can read a short description of each data category below:<br></b>
+            <br>
+            <u>Uncategorised Data</u> refers to information that doesn’t fall into predefined sensitivity categories or 
+            hasn’t been classified yet. This type of data is often considered neutral or low-risk but should still be 
+            handled carefully to ensure it doesn’t contain hidden sensitive elements. <br>
+            <br>
+            <u>Non-Special Data (Low Sensitivity)</u> includes general information that, if exposed, would pose minimal 
+            risk to individuals or organizations. Examples might include publicly available details like names or job titles. <br>
+            <br>
+            <u>Sensitive Data (Medium Sensitivity)</u> involves information that could cause harm if misused, such as financial 
+            records, contact details, or internal business data.<br> 
+            <br>
+            <u>Special Category Data (High Sensitivity)</u> is the most critical type, involving highly personal or 
+            confidential information like health records, biometric data, or racial/ethnic details. This data requires the 
+            highest level of protection due to its potential impact on privacy and security if breached. 
+        </p>
     </div>
     <div class="app-button">
         <button onclick="addToProfile('{{ app.id }}')">Add to Profile</button>
