@@ -123,12 +123,29 @@ def webapp_scrape_handler(app_id, app_name, app_category, app_data):
             for data in app_data:
                 # Fetch the existing Data object with the correct sensitivity
                 data_obj, created = Data.objects.get_or_create(name=data)
-                app.data.add(data_obj)  # Link the existing Data object to the app
+                app.data.add(data_obj)  # Link the Data object to the app
 
-        calculate_risk_scores(app_id)
+        # Pass the app instance instead of app_id
+        calculate_risk_scores(app)
         calculate_category_risk(app_category)
         calculate_rel_risk(app_name)
-        #get_des(app_category, app_name, app_data, app_risk, cat_risk, rel_risk)
+
+# def webapp_scrape_handler(app_id, app_name, app_category, app_data):
+#     if app_category:
+#         category_obj, created = Category.objects.get_or_create(name=app_category)
+#         app = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
+
+#         # Ensure app_data is a list
+#         if isinstance(app_data, list):  
+#             for data in app_data:
+#                 # Fetch the existing Data object with the correct sensitivity
+#                 data_obj, created = Data.objects.get_or_create(name=data)
+#                 app.data.add(data_obj)  # Link the existing Data object to the app
+
+#         calculate_risk_scores(app_id)
+#         calculate_category_risk(app_category)
+#         calculate_rel_risk(app_name)
+#         #get_des(app_category, app_name, app_data, app_risk, cat_risk, rel_risk)
 
 
 #def get_des(app_category, app_name, app_data, app_risk, cat_risk, rel_risk):
