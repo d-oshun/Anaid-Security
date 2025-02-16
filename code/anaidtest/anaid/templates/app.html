@@ -122,6 +122,18 @@
         </div>
 
         <div class="detail-item">
+            <p> <b><h3>Privacy Risk </h3>
+                {% if app.risk_score >= 20 %}
+                <span style="color: #e05e47;">high-risk</span>
+                {% elif app.risk_score >= 13 %}
+                <span style="color: #ffbd59;">moderate-risk</span>
+                {% else %}
+                <span style="color: #89df64;">lower-risk</span>
+                {% endif %}
+            </b></p>
+        </div>
+
+        <div class="detail-item">
             <h3>Data Collected</h3>
             
                 {% for data in app.data.all %}
@@ -175,6 +187,17 @@
         This means it's a <span style="color: #89df64;">lower-risk application</span>, though some data collection still exists.
         {% endif %}
     </p>
+<br>
+<p>
+    Since its relative risk score is {{ app.rel_risk_score }}, 
+    {% if app.rel_risk_score >= 20 %}
+    it means that {{ app.name }} is <b>{{ app.rel_risk_score }} times riskier</b> than the average app in the {{ app.category.name }} category.  Users should exercise caution and review the app's permissions carefully.
+    {% elif app.rel_risk_score >= 13 %}
+    it means that {{ app.name }} is <b>{{ app.rel_risk_score }} times riskier</b> than the average app in the {{ app.category.name }} category.  Users should be aware of the permissions they grant and consider the app's privacy policy.
+    {% else %}
+    it means that {{ app.name }} is <b>{{ app.rel_risk_score }} times riskier</b> than the average app in the {{ app.category.name }} category.  Users should still review the app's permissions and privacy practices for transparency.
+    {% endif %}
+</p>
 <br>
 <p>
     From the risk assessment we can gather that {{ app.name }} collects:<br><br>

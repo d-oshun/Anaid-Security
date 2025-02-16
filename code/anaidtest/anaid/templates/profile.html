@@ -167,6 +167,15 @@
             <p><strong>Category:</strong> {{ app.category.name }}</p>
             <p><strong>Risk Score:</strong> {{ app.risk_score }}</p>
             <p><strong>Relative Risk Score:</strong> {{ app.rel_risk_score }}</p>
+            <p> <b>Caution: 
+                {% if app.risk_score >= 20 %}
+                <span style="color: #e05e47;">high-risk</span>
+                {% elif app.risk_score >= 13 %}
+                <span style="color: #ffbd59;">moderate-risk</span>
+                {% else %}
+                <span style="color: #89df64;">lower-risk</span>
+                {% endif %}
+            </b></p>
         </div>
     {% empty %}
         <p>No apps linked to your profile yet.</p>
