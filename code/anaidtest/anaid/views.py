@@ -14,9 +14,8 @@ from django.urls import path, include
 from django.contrib import messages
 from django.http import HttpResponse
 from anaid.utils import scrape_data, get_appid, get_app_name, get_cat, webapp_scrape_handler
-from anaid.models import APP, Category, Data
+from anaid.models import *
 from django.shortcuts import redirect
-from django.contrib.auth.models import User
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 import json
