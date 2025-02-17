@@ -156,10 +156,13 @@ def extension_handler(request):
         try:
             # Parse the JSON data sent by the Chrome extension
             data = json.loads(request.body)
-            app_id = data.get("app_id")
-            app_name = data.get("app_name")
-            app_category = data.get("app_category")
-            app_data = data.get("app_data")
+            app_id = data.get("appId")
+            app_name = data.get("appName")
+            app_category = data.get("appCategory")
+            app_data = data.get("appData")
+            
+            print(request.body)
+            print(f"Received data: {app_id}, {app_name}, {app_category}, {app_data}")
 
             # Save the data to the database
             if app_category:
