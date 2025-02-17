@@ -42,37 +42,39 @@ def get_app_name(url):
 #     else:
 #         return None
 
-def scrape_data(URL):
-    unique_data = set()  
-    r = requests.get(URL)
-    soup = BeautifulSoup(r.content, 'html5lib')
-    
-    privacy_cards = soup.find('div', class_='app-privacy__cards')
-    
-    if not privacy_cards:
-        print("❌ Privacy data not found on the page!")
-        return []
-
-    for card in privacy_cards.find_all('div', class_='app-privacy__card'):
-        heading = card.find('h3', class_='privacy-type__heading')
-        if heading:
-            items = card.find_all('span', class_='privacy-type__grid-content')
-            for item in items:
-                if 'privacy-type__data-category-heading' not in item.get('class', []):
-                    data_name = item.text.strip()
-                    unique_data.add(data_name)
-
-    print(f"✅ Scraped data: {list(unique_data)}")  # Debugging output
-    return list(unique_data)
-
-
 # def scrape_data(URL):
-#     data = []
+#     unique_data = set()  
 #     r = requests.get(URL)
 #     soup = BeautifulSoup(r.content, 'html5lib')
-#     for row in soup.findAll('span', attrs={'class': 'privacy-type__grid-content privacy-type__data-category-heading'}):
-#         data.append(row.text)
-#     return data
+    
+#     privacy_cards = soup.find('div', class_='app-privacy__cards')
+    
+#     if not privacy_cards:
+#         print("❌ Privacy data not found on the page!")
+#         return []
+
+#     for card in privacy_cards.find_all('div', class_='app-privacy__card'):
+#         heading = card.find('h3', class_='privacy-type__heading')
+#         if heading:
+#             items = card.find_all('span', class_='privacy-type__grid-content')
+#             for item in items:
+#                 if 'privacy-type__data-category-heading' not in item.get('class', []):
+#                     data_name = item.text.strip()
+#                     unique_data.add(data_name)
+
+#     print(f"✅ Scraped data: {list(unique_data)}")  # Debugging output
+#     return list(unique_data)
+
+
+def scrape_data(URL):
+    data = []
+    r = requests.get(URL)
+    soup = BeautifulSoup(r.content, 'html5lib')
+    for row in soup.findAll('span', attrs={'class': 'privacy-type__grid-content privacy-type__data-category-heading'}):
+        if row.text not in data:
+            data.append(row.text)
+    print(data)
+    return data
 
 def get_cat(URL):
     headers = {
@@ -110,25 +112,7 @@ def get_cat(URL):
 #         genre = genre_tag.text.strip()
 #         return genre      
     
-#     # Return None if category element not found
-#     return "Unknown Category"
 
-def webapp_scrape_handler(app_id, app_name, app_category, app_data):
-    if app_category:
-        category_obj, created = Category.objects.get_or_create(name=app_category)
-        app = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
-
-        # Ensure app_data is a list
-        if isinstance(app_data, list):  
-            for data in app_data:
-                # Fetch the existing Data object with the correct sensitivity
-                data_obj, created = Data.objects.get_or_create(name=data)
-                app.data.add(data_obj)  # Link the Data object to the app
-
-        # Pass the app instance instead of app_id
-        calculate_risk_scores(app)
-        calculate_category_risk(app_category)
-        calculate_rel_risk(app_name)
 
 # def webapp_scrape_handler(app_id, app_name, app_category, app_data):
 #     if app_category:
@@ -148,19 +132,25 @@ def webapp_scrape_handler(app_id, app_name, app_category, app_data):
 #         #get_des(app_category, app_name, app_data, app_risk, cat_risk, rel_risk)
 
 
-#def get_des(app_category, app_name, app_data, app_risk, cat_risk, rel_risk):
-    #comunicates with an ai api, i will give it info about the app and a prompt to explain w
-    #why the app has this risk score
+# #def get_des(app_category, app_name, app_data, app_risk, cat_risk, rel_risk):
+#     #comunicates with an ai api, i will give it info about the app and a prompt to explain w
+#     #why the app has this risk score
 
-# def web_scrape_handler(app_id, app_name, app_category, app_data):
-#     if app_category:
-#         category_obj, created = Category.objects.get_or_create(name=app_category)
-#         app  = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
-#         for data in app_data:
-#             data_obj, created = Data.objects.get_or_create(name=data)
-#             app.data.add(data_obj)
+def webapp_scrape_handler(app_id, app_name, app_category, app_data):
+    if app_category:
+        category_obj, created = Category.objects.get_or_create(name=app_category)
+        app  = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
+        
+        for data_name in app_data:
+            try:
+                data_obj = Data.objects.get(name=data_name)
+                app.data.add(data_obj)
+                print(f"Data to be associated: {app_data}")
+                print(f"Current app data: {list(app.data.all())}")
+            except Data.DoesNotExist:
+                print(f"Data with name '{data_name}' does not exist.")
 
-#         calculate_risk_scores(app)
+        calculate_risk_scores(app)
 
 # orm :
 # SELECT 
@@ -248,7 +238,10 @@ def calculate_rel_risk(app_name):
         )
     mean_risk = agg_data['mean_risk']
     stddev_risk = agg_data['stddev_risk']
-    rel_risk_score = (category_risk_score - mean_risk ) / stddev_risk
+    if stddev_risk == 0:
+        rel_risk_score = mean_risk
+    else:
+        rel_risk_score = (category_risk_score - mean_risk ) / stddev_risk
     stars = round((rel_risk_score + 3) / 6 * 4) + 1  # Scale to 1-5
     # normalized_score = (app.rel_risk_score + 3) / 6 * 100  # Shift and scale percent out of 100
     app.rel_risk_score = stars
