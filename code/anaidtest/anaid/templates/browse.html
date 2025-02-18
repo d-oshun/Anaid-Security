@@ -119,7 +119,12 @@
     color: white;
     transform: scale(1.05); 
 }
-
+.filter-section input[type="text"] {
+        padding: 8px;
+        border-radius: 0px;
+        border: 1px solid #ccc;
+        margin-right: 10px;
+    }
 
 </style>
 
@@ -129,6 +134,9 @@
 
     <!-- Filter Section -->
     <div class="filter-section">
+        <label for="search-input">Search Apps:</label>
+    <input type="text" id="search-input" placeholder="Enter app name...">
+
         <label for="category-toggle">Filter by Category:</label>
         <select id="category-toggle">
             <option value="all">All Categories</option>
@@ -189,17 +197,23 @@
 </script>
 
 <script>
-    document.getElementById('category-toggle').addEventListener('change', function () {
-        const selectedCategory = this.value;
+    // Combined Filter Function
+    function filterApps() {
+        const selectedCategory = document.getElementById('category-toggle').value;
+        const searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
         const appCards = document.querySelectorAll('.app-card');
 
         appCards.forEach(card => {
-            if (selectedCategory === 'all' || card.getAttribute('data-category') === selectedCategory) {
-                card.style.display = 'block';
-            } else {
-                card.style.display = 'none';
-            }
+            const categoryMatch = selectedCategory === 'all' || card.getAttribute('data-category') === selectedCategory;
+            const appName = card.querySelector('h2').textContent.trim().toLowerCase();
+            const searchMatch = appName.includes(searchTerm);
+
+            card.style.display = (categoryMatch && searchMatch) ? 'block' : 'none';
         });
-    });
+    }
+
+    // Event Listeners
+    document.getElementById('category-toggle').addEventListener('change', filterApps);
+    document.getElementById('search-input').addEventListener('input', filterApps);
 </script>
 {% endblock %}
