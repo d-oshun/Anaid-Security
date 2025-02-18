@@ -137,22 +137,40 @@ def get_cat(URL):
 #     #why the app has this risk score
 
 def webapp_scrape_handler(app_id, app_name, app_category, app_data):
+    app_name = app_name.strip()
     if app_category:
         category_obj, created = Category.objects.get_or_create(name=app_category)
-        app  = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
-        
-        for data_name in app_data:
-            try:
-                data_obj = Data.objects.get(name=data_name)
-                app.data.add(data_obj)
-                print(f"Data to be associated: {app_data}")
-                print(f"Current app data: {list(app.data.all())}")
-            except Data.DoesNotExist:
-                print(f"Data with name '{data_name}' does not exist.")
+
+        app = APP.objects.filter(APP_id=app_id).first()
+
+        if not app:
+            app = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
+    
+            for data_name in app_data:
+                try:
+                    data_obj = Data.objects.get(name=data_name)
+                    app.data.add(data_obj)
+                    print(f"Data to be associated: {app_data}")
+                    print(f"Current app data: {list(app.data.all())}")
+                except Data.DoesNotExist:
+                    print(f"Data with name '{data_name}' does not exist.")
+        else:
+            print(f"App '{app_name}' already exists. Skipping data addition.")
 
         calculate_risk_scores(app)
         calculate_category_risk(app_category)
+
         calculate_rel_risk(app_name)
+        response_data = {
+            'app_id': app.id,
+            'app_name': app.name,
+            'risk_score': app.risk_score,
+            'rel_risk_score': app.rel_risk_score,
+            'data_collected': list(app.data.values_list('name', flat=True))
+        }
+        
+        return JsonResponse(response_data)
+
 
 # orm :
 # SELECT 
