@@ -76,3 +76,26 @@ async function sendDataToWebApp(data) {
     console.log(`Error: ${error.message}`);
   }
 }
+
+chrome.runtime.onMessage.addListener((message) => {
+  if (message.action === "displayResults") {
+      const results = message.results;
+      
+      // Show results container
+      document.getElementById('results').style.display = 'block';
+      
+      // Update content
+      document.getElementById('appName').textContent = results.appName;
+      document.getElementById('riskScore').textContent = results.riskScore;
+      document.getElementById('relRiskScore').textContent = `${results.relRiskScore} stars`;
+      
+      // Display data list
+      const dataList = document.getElementById('dataList');
+      dataList.innerHTML = '';
+      results.dataCollected.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          dataList.appendChild(li);
+      });
+  }
+});

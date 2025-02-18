@@ -2,11 +2,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "sendDataToBackend") {
       const { appId, appName, appCategory, appData } = request.data;
   
-      // Replace with your Django backend URL
+
       const backendUrl = "http://localhost:8000/extension_handler/";
 
-  
-      // Send data to the backend
       fetch(backendUrl, {
         method: "POST",
         headers: {
@@ -21,9 +19,12 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       })
         .then((response) => response.json())
         .then((data) => {
-          console.log("Request sent with:", {appId, appName, appCategory, appData});
-          console.log("Data sent to backend:", data);
-        })
+          console.log("Response from backend:", data);
+          chrome.tabs.sendMessage(sender.tab.id, {
+            action: "backendResponse",
+            data: data
+          });
+        })       
         .catch((error) => {
           console.error("Error sending data to backend:", error);
         });
