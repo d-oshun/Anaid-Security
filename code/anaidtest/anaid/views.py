@@ -13,7 +13,7 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.urls import path, include
 from django.contrib import messages
 from django.http import HttpResponse
-from anaid.utils import scrape_data, get_appid, get_app_name, get_cat, webapp_scrape_handler
+from anaid.utils import *
 from anaid.models import *
 from django.shortcuts import redirect
 from django.http import JsonResponse
@@ -178,27 +178,31 @@ def extension_handler(request):
                         created.data.add(data_obj)
 
                         calculate_risk_score(created)
-                        calculate_rel_risk_score(app_name)
+                        calculate_rel_risk(created)
 
                         response_data = {
                             "app_id": app_id,
                             "app_name": app_name,
                             "app_category": app_category,
-                            "app_data": list(created.data.values_list('name', flat=True)),
-                            "app_risk_score": created.risk_score,
-                            "app_rel_risk_score": created.rel_risk_score,
+                            "app_data":list(app.data.values_list("name", flat=True)) if app.data.exists() else [],
+                            "risk_score": created.risk_score,
+                            "rel_risk_score": created.rel_risk_score,
                         }
                 if app:
+
+                    calculate_rel_risk(app)
+                    calculate_risk_scores(app)
                     response_data = {
                         "app_id": app_id,
                         "app_name": app_name,
                         "app_category": app_category,
-                        "app_data": list(app.data.values_list('name', flat=True)),
-                        "app_risk_score": app.risk_score,
-                        "app_rel_risk_score": app.rel_risk_score,
+                        "app_data": list(app.data.values_list("name", flat=True)),
+                        "risk_score": app.risk_score,
+                        "rel_risk_score": app.rel_risk_score,
                     }   
-
+            print("sending response")
             return JsonResponse(response_data, status=200)
+
         except Exception as e:
             return JsonResponse({"status": "error", "message": str(e)}, status=500)
     return JsonResponse({"status": "error", "message": "Invalid request method"}, status=400)
