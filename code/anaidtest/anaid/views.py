@@ -31,8 +31,9 @@ def index(request):
         url = request.POST.get('url')
         if url:
             app_id = get_appid(url)
+            print(f"App ID: {app_id}")
             
-               # Check if app exists first
+            
             existing_app = APP.objects.filter(APP_id=app_id).first()
             if not existing_app:
                 category = get_cat(url)
@@ -41,7 +42,7 @@ def index(request):
                 webapp_scrape_handler(app_id, app_name, category, scraped_data)
                 print(scraped_data)
 
-    return render(request, 'index.html', {"scraped_data": scraped_data, "category": category})
+    return render(request, 'index.html', {"scraped_data": scraped_data, "category": category, "app_id": app_id, "app_name": app_name})
 
 # def index(request):
 #     scraped_data = None
@@ -151,11 +152,11 @@ def profile(request):
 def contact(request):
     return render(request, 'contact.html')
 
-@csrf_exempt  # Disable CSRF for this view (use with caution in production)
+@csrf_exempt  
 def extension_handler(request):
     if request.method == "POST":
         try:
-            # Parse the JSON data sent by the Chrome extension
+            
             data = json.loads(request.body)
             app_id = data.get("appId")
             app_name = data.get("appName")
@@ -165,15 +166,37 @@ def extension_handler(request):
             print(request.body)
             print(f"Received data: {app_id}, {app_name}, {app_category}, {app_data}")
 
-            # Save the data to the database
+            
             if app_category:
                 category_obj, created = Category.objects.get_or_create(name=app_category)
-                app = APP.objects.create(APP_id=app_id, name=app_name, category=category_obj)
-                for data_item in app_data:
-                    data_obj, created = Data.objects.get_or_create(name=data_item)
-                    app.data.add(data_obj)
+                app, created = APP.objects.get_or_create(APP_id=app_id)
+                if created:
+                    for data_item in app_data:
+                        data_obj, created = Data.objects.get_or_create(name=data_item)
+                        created.data.add(data_obj)
 
-            return JsonResponse({"status": "success", "message": "Data saved successfully"})
+                        calculate_risk_score(created)
+                        calculate_rel_risk_score(app_name)
+
+                        response_data = {
+                            "app_id": app_id,
+                            "app_name": app_name,
+                            "app_category": app_category,
+                            "app_data": list(created.data.values_list('name', flat=True)),
+                            "app_risk_score": created.risk_score,
+                            "app_rel_risk_score": created.rel_risk_score,
+                        }
+                if app:
+                    response_data = {
+                        "app_id": app_id,
+                        "app_name": app_name,
+                        "app_category": app_category,
+                        "app_data": list(app.data.values_list('name', flat=True)),
+                        "app_risk_score": app.risk_score,
+                        "app_rel_risk_score": app.rel_risk_score,
+                    }   
+
+            return JsonResponse(response_data, status=200)
         except Exception as e:
             return JsonResponse({"status": "error", "message": str(e)}, status=500)
     return JsonResponse({"status": "error", "message": "Invalid request method"}, status=400)

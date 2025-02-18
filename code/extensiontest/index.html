@@ -19,6 +19,24 @@
         <p>Analyze iOS app privacy risks directly from the App Store.</p>
         <button id="scrapeButton">Analyze App Privacy</button>
     </div>
+        <div id="results" class="results-container" style="display: none;">
+          <h2 id="appName"></h2>
+          <div class="scores">
+              <div class="score-box">
+                  <h3>Risk Score</h3>
+                  <p id="riskScore"> </p>
+              </div>
+              <div class="score-box">
+                  <h3>Risk Ratingk</h3>
+                  <p id="relRiskScore"></p>
+              </div>
+          </div>
+          <div class="data-collected">
+              <h3>Data Collected:</h3>
+              <ul id="dataList"></ul>
+          </div>
+      </div>
+    </div>
         <script src="popup.js"></script>
       </body>
       </html>
