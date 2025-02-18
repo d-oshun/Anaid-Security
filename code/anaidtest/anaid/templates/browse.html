@@ -156,7 +156,11 @@
         </a>
         <p><strong>Category:</strong> {{ app.category.name }}</p>
         <p><strong>Risk Score:</strong> {{ app.risk_score }}</p>
-        <p><strong>Relative Risk Score:</strong> {{ app.rel_risk_score }}</p>
+        <p><strong>Relative Risk Score:</strong> 
+            {% for _ in ""|center:app.rel_risk_score %}★{% endfor %}
+        </p>
+
+        <!-- <p><strong>Relative Risk Score:</strong> {{ app.rel_risk_score }}</p> -->
         <p> <b>Caution: 
         {% if app.risk_score >= 20 %}
         <span style="color: #e05e47;">high-risk</span>
