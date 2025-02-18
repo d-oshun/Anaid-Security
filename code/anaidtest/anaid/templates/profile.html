@@ -35,12 +35,17 @@
         padding: 8px;
         border: 1px solid #ccc;
     }
+        .profile-apps-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        font-family: 'Arial', sans-serif;
+        }
         /* App List */
         .app-list {
         display: flex;
         flex-wrap: wrap;
         gap: 20px;
-        align-items: center;
         justify-content: center;
     }
 
@@ -168,6 +173,7 @@
 </div>
 
 <br>
+<div class="profile-apps-container">
 <div class="app-list">
     {% for app in user_apps %}
         <div class="app-card" data-category="{{ app.category.id }}">
@@ -193,6 +199,7 @@
 </div>
 <br>
 <br>
+</div>
 
 <script>
     function filterApps() {

@@ -137,16 +137,24 @@
         <div class="detail-item">
             <h3>Data Collected</h3>
             
+            {% if app.data.all %}
                 {% for data in app.data.all %}
                     <li>{{ data.name }} ({{ data.get_sensitivity_display }})</li>
                 {% endfor %}
+            {% else %}
+                <br><p>This app collects no data.</p>
+            {% endif %}
         </div>
     </div>
     <div class="detail-item">
         <h3>Data Sensitivity Distribution</h3>
-        <div class="chart-container">
-            <canvas id="dataPieChart"></canvas>
-        </div>
+        <br>
+        {% if data_counts.uncategorized == 0 and data_counts.low == 0 and data_counts.medium == 0 and data_counts.high == 0 %}
+            <p>This app does not collect any data, so no chart is available.</p>
+        {% else %}
+            <div class="chart-container">
+                <canvas id="dataPieChart"></canvas>
+            </div>
         <p>
             <b>To help you better understand this pie chart you can read a short description of each data category below:<br></b>
             <br>
@@ -164,6 +172,7 @@
             confidential information like health records, biometric data, or racial/ethnic details. This data requires the 
             highest level of protection due to its potential impact on privacy and security if breached. 
         </p>
+        {% endif %}
     </div>
 
 <div class="detail-item">
@@ -268,8 +277,10 @@
         which requires special protection under data regulations.
         {% elif data_counts.medium > 3 %}
         <b>Warning:</b> Multiple sensitive data types are collected. Consider reviewing permissions carefully.
-        {% else %}
+        {% elif data_counts > 0 %}
         While this app's data collection appears limited, always review permissions before installation.
+        {% else %}
+        This app does not collect any data from you but just to be sure always review permissions before installation.
         {% endif %}
     </div>
 </div>
