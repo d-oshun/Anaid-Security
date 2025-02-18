@@ -179,6 +179,7 @@ def extension_handler(request):
 
                         calculate_risk_score(created)
                         calculate_rel_risk(created)
+                        calculate_category_risk(category_obj)
 
                         response_data = {
                             "app_id": app_id,
@@ -200,6 +201,11 @@ def extension_handler(request):
                         "risk_score": app.risk_score,
                         "rel_risk_score": app.rel_risk_score,
                     }   
+            try:
+                user = request.user
+                user.apps.add(app)
+            except:
+                print("user not found")
             print("sending response")
             return JsonResponse(response_data, status=200)
 

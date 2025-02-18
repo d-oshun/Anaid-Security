@@ -66,6 +66,11 @@ CORS_ALLOW_METHODS = (
     "PUT",
 )
 
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:8000",  
+    "chrome-extension://folnjbplopmlhplkpbkdbeohongooaob",
+]
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',

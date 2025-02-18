@@ -67,3 +67,32 @@ chrome.runtime.onMessage.addListener((message) => {
   }
 });
 
+document.getElementById("login-button").addEventListener("click", async () => {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    const response = await fetch("http://localhost:8000/login/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email, password }),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      const token = data.token; // Assuming the backend returns a JWT
+      chrome.storage.local.set({ token }, () => {
+        document.getElementById("login-status").textContent = "Login successful!";
+        document.getElementById("login-section").style.display = "none";
+        document.getElementById("scrape-section").style.display = "block";
+      });
+    } else {
+      const error = await response.text();
+      document.getElementById("login-status").textContent = `Login failed: ${error}`;
+    }
+  } catch (error) {
+    document.getElementById("login-status").textContent = `Error: ${error.message}`;
+  }
+});

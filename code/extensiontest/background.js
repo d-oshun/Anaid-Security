@@ -34,3 +34,31 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     });
   }
 });
+
+async function sendDataToWebApp(data) {
+  try {
+    const { token } = await chrome.storage.local.get("token");
+
+    const response = await fetch("http://localhost:8000/extension_handler/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`, // Include the JWT
+      },
+      body: JSON.stringify(data),
+    });
+
+    if (response.ok) {
+      const responseData = await response.json();
+      console.log("Data sent successfully:", responseData);
+      document.getElementById("status").textContent = "Data sent successfully!";
+    } else {
+      const errorText = await response.text();
+      console.error(`Failed to send data: ${errorText}`);
+      document.getElementById("status").textContent = `Error: ${errorText}`;
+    }
+  } catch (error) {
+    console.error(`Error: ${error.message}`);
+    document.getElementById("status").textContent = `Error: ${error.message}`;
+  }
+}
