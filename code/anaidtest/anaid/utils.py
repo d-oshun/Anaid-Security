@@ -151,6 +151,8 @@ def webapp_scrape_handler(app_id, app_name, app_category, app_data):
                 print(f"Data with name '{data_name}' does not exist.")
 
         calculate_risk_scores(app)
+        calculate_category_risk(app_category)
+        calculate_rel_risk(app_name)
 
 # orm :
 # SELECT 

@@ -195,11 +195,9 @@
 
     {% if scraped_data %}
     <h2>Scraped Data:</h2>
-    <ul>
         {% for data_item in scraped_data %}
             <li>{{ data_item }}</li>
         {% endfor %}
-    </ul>
     <h2>App category:</h2>
     <p>{{ category }}</p>
 {% endif %}
