@@ -273,3 +273,33 @@ def calculate_rel_risk(app_name):
 # get the category based on the app.catergory
 # get the standard deviation of the app risk score from the category risk score
 # save the app relative risk score to the app
+
+
+def update_all_apps_rel_risk():
+    for category in Category.objects.all():
+        apps = APP.objects.filter(category=category)
+        if not apps.exists():
+            continue
+        
+        agg = apps.aggregate(
+            mean=Avg('risk_score'),
+            stddev=StdDev('risk_score')
+        )
+        
+        for app in apps:
+            # Use APP'S OWN RISK SCORE (not category's)
+            individual_risk = app.risk_score
+            
+            if agg['stddev'] == 0:
+                z = 0
+            else:
+                z = (individual_risk - agg['mean']) / agg['stddev']
+            
+            # Normalize to 0-100 scale
+            normalized = (z + 3) / 6 * 100  # +3 shifts -3σ to +3σ → 0-6
+            normalized = max(0, min(100, normalized))
+            normalized = round(normalized, 2)
+            app.rel_risk_score = normalized
+            
+        
+        APP.objects.bulk_update(apps, ['rel_risk_score'])
