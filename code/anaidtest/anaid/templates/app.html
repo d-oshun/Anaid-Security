@@ -180,13 +180,13 @@
     <p style="margin-top: 15px; font-size: 0.9em;">
         Just to know, the risk of {{ app.name }} is calculated based on the following criteria:<br><br>
         • The <b>Base Risk Score</b> which reflects raw data collection severity (0-27 scale)<br>
-        • The <b>Relative Risk Score</b> which compares this app to others in the {{ app.category.name }} category<br>
+        • The <b>Risk Temperature</b> which compares this app to others in the {{ app.category.name }} category<br>
         • And lastly, higher scores indicate greater privacy concerns
     </p>
     <br>
     <p>
         In the case of {{ app.name }}, it has a <b>base risk score of {{ app.risk_score }}</b> and 
-        <b>relative risk score of {{ app.rel_risk_score }}</b>. 
+        <b>risk temperature of {{ app.rel_risk_score }}</b>. 
         
         {# Risk Score Evaluation #}
         {% if app.risk_score >= 18 %}
@@ -199,14 +199,30 @@
     </p>
 <br>
 <p>
-    Since its relative risk score is {{ app.rel_risk_score }}, 
-    {% if app.rel_risk_score >= 18 %}
-    it means that {{ app.name }} is <b>{{ app.rel_risk_score }} times riskier</b> than the average app in the {{ app.category.name }} category.  Users should exercise caution and review the app's permissions carefully.
-    {% elif app.rel_risk_score >= 9 %}
-    it means that {{ app.name }} is <b>{{ app.rel_risk_score }} times riskier</b> than the average app in the {{ app.category.name }} category.  Users should be aware of the permissions they grant and consider the app's privacy policy.
+    {{ app.name }}'s Risk Temperature of <b>{{ app.rel_risk_score }}</b> represents its relative risk position within the {{ app.category.name }} category. This score shows it has a
+    {% if app.rel_risk_score >= 70 %}
+
+    <b>High Risk Temperature</b> (Top 30% of category).
+    {{ app.name }}'s  risk profile is significantly higher than the category average.
+    More risky than approximately {{ app.rel_risk_score|floatformat:0 }}% of {{ app.category.name }} apps.
+    Users should exercise extreme caution and carefully review all permissions
+
+    {% elif app.rel_risk_score >= 50 %}
+
+    <b>Medium Risk Temperature</b> (Middle 50% of category).
+    {{ app.name }}'s risk profile is close to or above the category average.
+    More risky than approximately {{ app.rel_risk_score|floatformat:0 }}% of {{ app.category.name }} apps.
+    Users should still review permissions and privacy practices thoroughly
+
     {% else %}
-    it means that {{ app.name }} is <b>{{ app.rel_risk_score }} times riskier</b> than the average app in the {{ app.category.name }} category.  Users should still review the app's permissions and privacy practices for transparency.
+
+    <b>Low Risk Temperature</b> (Bottom 50% of category).
+    {{ app.name }}'s risk profile is lower than most in its category.
+    More risky than approximately {{ app.rel_risk_score|floatformat:0 }}% of {{ app.category.name }} apps.
+    While lower risk, users should still verify permissions are appropriate
     {% endif %}
+    <br><br>
+    <small>Risk Temperature explanation: Scores (0-100) show where this app's risk score falls relative to others in its category. Calculated using standard deviations from category mean, normalized to a 0-100 scale where 50 = category average.</small>
 </p>
 <br>
 <p>
@@ -277,7 +293,7 @@
         which requires special protection under data regulations.
         {% elif data_counts.medium > 3 %}
         <b>Warning:</b> Multiple sensitive data types are collected. Consider reviewing permissions carefully.
-        {% elif data_counts > 0 %}
+        {% elif data_counts.medium > 0 or data_counts.low > 0 %}
         While this app's data collection appears limited, always review permissions before installation.
         {% else %}
         This app does not collect any data from you but just to be sure always review permissions before installation.
