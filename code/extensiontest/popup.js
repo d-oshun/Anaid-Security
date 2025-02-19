@@ -37,7 +37,7 @@ function scrapePage() {
 }
 
 chrome.runtime.onMessage.addListener((message) => {
-  console.log("Received message:", message);
+  console.log("Received message:", message.results);
   if (message.action === "displayResults") {
       const results = message.results;
       console.log("Displaying results:", results);
@@ -53,7 +53,7 @@ chrome.runtime.onMessage.addListener((message) => {
       const dataList = document.getElementById('dataList');
 
       if (nameElement) nameElement.textContent = results.appName || 'N/A';
-      if (riskElement) riskElement.textContent = results.riskScore.toString() || 'N/A';
+      if (riskElement) riskElement.textContent = results.riskScore.toString()|| 'N/A';
       if (relRiskElement) relRiskElement.textContent = results.relRiskScore.toString() || 'N/A';
       
       if (dataList && results.appData) {

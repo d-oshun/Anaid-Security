@@ -204,7 +204,7 @@ def calculate_risk_scores(app):
     app.risk_score = risk_score
     app.save()  # Save the calculated risk score to the app
     
-    return app
+    return risk_score
 
 
     # apps = app.objects.aggregate(
@@ -262,11 +262,11 @@ def calculate_rel_risk(app_name):
         rel_risk_score = mean_risk
     else:
         rel_risk_score = (category_risk_score - mean_risk ) / stddev_risk
-    stars = round((rel_risk_score + 3) / 6 * 4) + 1  # Scale to 1-5
-    # normalized_score = (app.rel_risk_score + 3) / 6 * 100  # Shift and scale percent out of 100
-    app.rel_risk_score = stars
+    #stars = round((rel_risk_score + 3) / 6 * 4) + 1  # Scale to 1-5
+    normalized_score = (rel_risk_score + 3) / 6 * 100  # Shift and scale percent out of 100
+    normalized_score = max(0, min(100, normalized_score))
     app.save()
-    return app 
+    return normalized_score 
 
 
 # get the app

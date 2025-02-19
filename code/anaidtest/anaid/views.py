@@ -165,41 +165,48 @@ def extension_handler(request):
             app_category = data.get("appCategory")
             app_data = data.get("appData")
             
+            
             print(request.body)
             print(f"Received data: {app_id}, {app_name}, {app_category}, {app_data}")
 
             
             if app_category:
-                category_obj, created = Category.objects.get_or_create(name=app_category)
-                app, created = APP.objects.get_or_create(APP_id=app_id)
+                category_obj, cat_created = Category.objects.get_or_create(name=app_category)
+                if category_obj:
+                    the_cat = category_obj
+                else:
+                    the_cat = cat_created
+                app, created = APP.objects.get_or_create(APP_id=app_id, defaults={'name': app_name, 'category': the_cat})
                 if created:
                     for data_item in app_data:
                         data_obj, created = Data.objects.get_or_create(name=data_item)
                         created.data.add(data_obj)
 
-                        calculate_risk_score(created)
-                        calculate_rel_risk(created)
-                        calculate_category_risk(category_obj)
+                        risk_score = calculate_risk_score(created)
+                        risk_score = int(risk_score)
+                        rel_risk = int(calculate_rel_risk(app_name))
+                        rel_risk= int(calculate_category_risk(the_cat))
 
                         response_data = {
-                            "app_id": app_id,
-                            "app_name": app_name,
-                            "app_category": app_category,
-                            "app_data":list(app.data.values_list("name", flat=True)) if app.data.exists() else [],
-                            "risk_score": created.risk_score,
-                            "rel_risk_score": created.rel_risk_score,
+                            "appId": app_id,
+                            "appName": app_name,
+                            "appCategory": app_category,
+                            "appData":list(app.data.values_list("name", flat=True)) if app.data.exists() else [],
+                            "risk_score": risk_score,
+                            "rel_risk_score": rel_risk_score,
                         }
                 if app:
 
-                    calculate_rel_risk(app)
-                    calculate_risk_scores(app)
+                    rel_risk = int(calculate_rel_risk(app_name))
+                    risk_score = int(calculate_risk_scores(app))
+
                     response_data = {
                         "app_id": app_id,
                         "app_name": app_name,
                         "app_category": app_category,
                         "app_data": list(app.data.values_list("name", flat=True)),
-                        "risk_score": app.risk_score,
-                        "rel_risk_score": app.rel_risk_score,
+                        "risk_score": risk_score,
+                        "rel_risk_score": rel_risk,
                     }   
             try:
                 user = request.user
