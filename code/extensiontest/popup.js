@@ -72,10 +72,16 @@ document.getElementById("login-button").addEventListener("click", async () => {
   const password = document.getElementById("password").value;
 
   try {
+    const csrfToken = await getCsrfToken();
+    if(!csrfToken) {
+      console.error("CSRF token not found.");
+      return;
+    }
     const response = await fetch("http://localhost:8000/login/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "X-CSRFToken": csrfToken,
       },
       body: JSON.stringify({ email, password }),
     });
@@ -96,3 +102,15 @@ document.getElementById("login-button").addEventListener("click", async () => {
     document.getElementById("login-status").textContent = `Error: ${error.message}`;
   }
 });
+
+function getCsrfToken(){
+  return new Promise((resolve, reject) => {
+    chrome.cookies.get({ url: "http://localhost:8000", name: "csrftoken" }, (cookie) => {
+      if (cookie) {
+        resolve(cookie.value);
+      } else {
+        reject(new Error("CSRF token not found"));
+      }
+    });
+  });
+}
