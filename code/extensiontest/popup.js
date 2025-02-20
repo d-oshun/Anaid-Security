@@ -114,3 +114,24 @@ function getCsrfToken(){
     });
   });
 }
+
+      
+
+function addToProfile(appId) {
+    fetch(`/add_app/${appId}/`, {  // Ensure this matches the URL pattern
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+            'Content-Type': 'application/json',
+        },
+        credentials: 'same-origin'
+    })
+    .then(response => {
+        if (!response.ok) {
+            return response.json().then(err => { throw err; });
+        }
+        return response.json();
+    })
+    .then(data => alert(data.message))
+    .catch(error => alert(error.message || 'An error occurred'));
+}

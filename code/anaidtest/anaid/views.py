@@ -22,7 +22,6 @@ import json
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
 
-
 def index(request):
     scraped_data = None
     category = None
@@ -32,19 +31,35 @@ def index(request):
     if request.method == 'POST':
         url = request.POST.get('url')
         if url:
-            app_id = get_appid(url)
-            print(f"App ID: {app_id}")
-            
-            
-            existing_app = APP.objects.filter(APP_id=app_id).first()
-            if not existing_app:
+            extracted_app_id = get_appid(url)  # This extracts the APP_id from the URL
+            print(f"Extracted App ID: {extracted_app_id}")
+
+            existing_app = APP.objects.filter(APP_id=extracted_app_id).first()
+            if existing_app:
+                app_id = existing_app.id  # Use the primary key (id)
+                app_name = existing_app.name
+                category = existing_app.category
+                scraped_data = existing_app.data.all()
+            else:
                 category = get_cat(url)
                 app_name = get_app_name(url)
                 scraped_data = scrape_data(url)
-                webapp_scrape_handler(app_id, app_name, category, scraped_data)
+                webapp_scrape_handler(extracted_app_id, app_name, category, scraped_data)
                 print(scraped_data)
+                # Query again for the newly created app
+                new_app = APP.objects.filter(APP_id=extracted_app_id).first()
+                if new_app:
+                    app_id = new_app.id
+                    app_name = new_app.name
+                    category = new_app.category
 
-    return render(request, 'index.html', {"scraped_data": scraped_data, "category": category, "app_id": app_id, "app_name": app_name})
+    return render(request, 'index.html', {
+        "scraped_data": scraped_data, 
+        "category": category, 
+        "app_id": app_id, 
+        "app_name": app_name
+    })
+
 
 # def index(request):
 #     scraped_data = None

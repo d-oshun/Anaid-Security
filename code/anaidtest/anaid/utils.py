@@ -250,23 +250,52 @@ def calculate_category_risk(category_name):
 
 def calculate_rel_risk(app_name):
     app = APP.objects.get(name=app_name)
-    category = app.category
-    category_risk_score = category.risk_score
-    agg_data = APP.objects.filter(category=category).aggregate(
-        mean_risk=Avg('risk_score'),
-        stddev_risk=StdDev('risk_score')
-        )
-    mean_risk = agg_data['mean_risk']
-    stddev_risk = agg_data['stddev_risk']
-    if stddev_risk == 0:
-        rel_risk_score = mean_risk
+    # Get all apps in the same category as this app
+    apps_in_category = APP.objects.filter(category=app.category)
+    
+    # Aggregate the mean and standard deviation for the risk scores
+    agg = apps_in_category.aggregate(
+        mean=Avg('risk_score'),
+        stddev=StdDev('risk_score')
+    )
+    
+    individual_risk = app.risk_score
+    
+    # Calculate z-score; if stddev is zero (or None), set z to 0
+    if not agg['stddev'] or agg['stddev'] == 0:
+        z = 0
     else:
-        rel_risk_score = (category_risk_score - mean_risk ) / stddev_risk
-    #stars = round((rel_risk_score + 3) / 6 * 4) + 1  # Scale to 1-5
-    normalized_score = (rel_risk_score + 3) / 6 * 100  # Shift and scale percent out of 100
-    normalized_score = max(0, min(100, normalized_score))
+        z = (individual_risk - agg['mean']) / agg['stddev']
+    
+    # Normalize to a 0-100 scale
+    normalized = (z + 3) / 6 * 100  # +3 shifts -3σ to +3σ → 0-6 scale
+    normalized = max(0, min(100, normalized))
+    normalized = round(normalized, 2)
+    
+    app.rel_risk_score = normalized
     app.save()
-    return normalized_score 
+    return normalized
+
+# def calculate_rel_risk(app_name):
+#     app = APP.objects.get(name=app_name)
+#     category = app.category
+#     category_risk_score = category.risk_score
+#     agg_data = APP.objects.filter(category=category).aggregate(
+#         mean_risk=Avg('risk_score'),
+#         stddev_risk=StdDev('risk_score')
+#         )
+#     mean_risk = agg_data['mean_risk']
+#     stddev_risk = agg_data['stddev_risk']
+#     if stddev_risk == 0:
+#         rel_risk_score = mean_risk
+#     else:
+#         rel_risk_score = (category_risk_score - mean_risk ) / stddev_risk
+#     #stars = round((rel_risk_score + 3) / 6 * 4) + 1  # Scale to 1-5
+#     normalized_score = (rel_risk_score + 3) / 6 * 100  # Shift and scale percent out of 100
+#     normalized_score = max(0, min(100, normalized_score))
+#     app.rel_risk_score = normalized_score
+#     app.save()
+#     return normalized_score 
 
 
 # get the app

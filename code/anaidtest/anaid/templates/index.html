@@ -117,10 +117,83 @@
             width: 100px;
             height: auto;
         }
+        .app-title{
+        flex: 1;
+        text-align: left;
+        font-size: 20px;
+        font-weight: bold;
+        }
+        .search-app-section {
+      max-width: 1500px;
+      margin: 40px auto;
+      padding: 20px 80px;
+      border-radius: 8px;
+      text-align: left;
+    }
+    
+    .search-app-section h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    
+    .search-app-section p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    
+    .search-app-section form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    
+    .search-app-section form input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    
+    .search-app-section form input[type="submit"] {
+      padding: 10px 20px;
+      background-color: black;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    
+    .search-app-section form input[type="submit"]:hover {
+      background-color: #333;
+    }
+    
+    .app-detail-container {
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .detail-item {
+        margin: 20px 0;
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-radius: 5px;
+    }
+    .app-detail h1 {
+        color: black;
+        border-bottom: 2px solid #d4c2ef;
+        padding-bottom: 10px;
+        padding-left: 0px;
+    }
     </style>
 </head>
 
-<body>
+<di>
     <!-- Hero Section -->
     <div class="hero-section">
         <div class="hero-image">
@@ -188,26 +261,50 @@
         <br>
         <br>
         <br>
-        <p>Paste url into box below</p>
-    <form action="/" method="POST">
-        {% csrf_token %}
-        <input type="text" name="url" placeholder="Enter URL">
-        <a href="app.html">
-        <input type="submit" value="Submit"></a>
-    </form>
-
-    {% if scraped_data %}
-    <h2>Scraped Data:</h2>
-        {% for data_item in scraped_data %}
-            <li>{{ data_item }}</li>
-        {% endfor %}
-    <h2>App category:</h2>
-    <p>{{ category }}</p>
-{% endif %}
     </div>
 
+    <div class="search-app-section">
+        <h2>Want to Analyze an App?</h2>
+        <p>Paste the URL of the app you want to analyze into the box below. Make sure the URL is from the iOS App Store.</p>
+        <form action="/" method="POST">
+                {% csrf_token %}
+                <input type="text" name="url" placeholder="Enter URL">
+                <input type="submit" value="Submit">
+        </form>
+      </div>
+    </div>
+   
+    {% if scraped_data %}
+    
+<div class="app-detail-container">
+    <div class="app-detail">
+        <h1>{{ app_name }}</h1>
+        
+        <div class="detail-item">
+            <h3>Category</h3>
+            <p>{{ category }}</p>
+        </div>
+        <div class="detail-item">
+            <h3>Data Collected</h3>
+            {% if scraped_data %}
+                    {% for data_item in scraped_data %}
+                    <li>{{ data_item }}</li>
+                {% endfor %}
+            {% else %}
+                <br><p>This app collects no data.</p>
+            {% endif %}
+        </div>
+        <div class="detail-item">
+            <a href="{% url 'app' app_id %}" class="cta-button">Further Info</a>
+        </div>
+    </div>
+    </div>
+
+ {% endif %}
 
 </body>
 
 </html>
 {% endblock %}
+
+
