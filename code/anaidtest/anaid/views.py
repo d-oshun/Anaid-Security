@@ -43,6 +43,9 @@ def index(request):
                 scraped_data = scrape_data(url)
                 webapp_scrape_handler(app_id, app_name, category, scraped_data)
                 print(scraped_data)
+            else:
+                print(f"risk score{existing_app.risk_score}")
+
 
     return render(request, 'index.html', {"scraped_data": scraped_data, "category": category, "app_id": app_id, "app_name": app_name})
 
@@ -164,6 +167,7 @@ def extension_handler(request):
             app_name = data.get("appName")
             app_category = data.get("appCategory")
             app_data = data.get("appData")
+
             
             
             print(request.body)
@@ -183,9 +187,8 @@ def extension_handler(request):
                         created.data.add(data_obj)
 
                         risk_score = calculate_risk_score(created)
-                        risk_score = int(risk_score)
-                        rel_risk = int(calculate_rel_risk(app_name))
-                        rel_risk= int(calculate_category_risk(the_cat))
+                        rel_risk = calculate_rel_risk(app_name)
+                        calculate_category_risk(the_cat)
 
                         response_data = {
                             "appId": app_id,
