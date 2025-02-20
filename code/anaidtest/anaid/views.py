@@ -155,25 +155,26 @@ def extension_handler(request):
                 app, created = APP.objects.get_or_create(APP_id=app_id, defaults={'name': app_name, 'category': the_cat})
                 if created:
                     for data_item in app_data:
-                        data_obj, created = Data.objects.get_or_create(name=data_item)
+                        data_obj, dat_created = Data.objects.get_or_create(name=data_item)
                         created.data.add(data_obj)
+                        created.save()
 
-                    risk_score = calculate_risk_score(created)
-                    rel_risk = calculate_rel_risk(app_name)
+                    risk_score = calculate_risk_scores(created)
+                    rel_risk_score = calculate_rel_risk(app.name)
                     calculate_category_risk(the_cat)
 
                     response_data = {
                         "appId": app_id,
                         "appName": app_name,
                         "appCategory": app_category,
-                        "appData":list(app.data.values_list("name", flat=True)) if app.data.exists() else [],
+                        "appData": app_data,
                         "risk_score": risk_score,
                         "rel_risk_score": rel_risk_score,
                     }
                 elif app:
 
                     rel_risk = calculate_rel_risk(app.name)
-                    risk_score = int(calculate_risk_scores(app))
+                    risk_score = calculate_risk_scores(app)
 
                     response_data = {
                         "app_id": app_id,
