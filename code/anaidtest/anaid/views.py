@@ -141,7 +141,12 @@ def extension_handler(request):
             app_category = data.get("appCategory")
             app_data = data.get("appData")
 
-        
+            unique_app_data = []
+            for item in app_data:
+                if item not in unique_app_data:
+                    unique_app_data.append(item)
+            app_data = unique_app_data
+
             print(f"Received data: {app_id}, {app_name}, {app_category}, {app_data}")
 
             
