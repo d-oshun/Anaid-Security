@@ -33,7 +33,7 @@
     .hero-content {
         text-align: left;
         font-size: 18px;
-        max-width: 800px;
+        max-width: 8000px;
     }
 
     .q1-title {
@@ -123,6 +123,7 @@
     }
 
     .risk-description {
+        padding: 20px;
         font-size: 1rem;
         color: black; /* Slightly muted text color */
     }
@@ -163,7 +164,8 @@
 
 <div class="hero-section">
     <div class="hero-content">
-        <p>Write a paragraph that talks about your company here. You can talk about your company's background, history, mission, vision, or philosophy - anything that will introduce your brand's persona to your audience.</p> 
+        <p>We want you to fully understand how to interpret the results of our risk assessments. Our goal is to be as transparent as possible so you can trust the information we provide. By breaking down risk levels in a clear and meaningful way, we help you make informed decisions about the apps you use.
+            </p> 
     </div>
     <div class="q1-title">
         What are Risk Scores?
@@ -203,12 +205,11 @@
     <div class="risk-rectangle1">
         <div class="risk-title">HIGH RISK</div>
         <div class="risk-description">
-            Focus on the high-risk aspects of your environmental, social, and governance practices.
-            habsjcbhscj ushbcsbvk a adkuchb akdfhbakc b cbsch bckhkc cuabchkas ckck chck sck bdckb dck
-            s bck bs kc bkcs bskdhcbkcbkcs  sbdckhb cgbckba cbsdh cbkadh cbka acbuhab ckh ackhhckahbkc 
-            c ahbdclhabchbalu cahn ldchj anlcjh abkj acahbclha chakch chalhcahabsjcbhscj ushbcsbvk a adkuchb akdfhbakc b cbsch bckhkc cuabchkas ckck chck sck bdckb dck
-            s bck bs kc bkcs bskdhcbkcbkcs  sbdckhb cgbckba cbsdh cbkadh cbka acbuhab ckh ackhhckahbkc 
-            c ahbdclhabchbalu cahn ldchj anlcjh abkj acahbclha chakch chalhca
+            A high-risk app collects a lot of personal data, sometimes more than necessary for its function. 
+            It may also share this data with third parties or lack strong security protections. Using these 
+            apps could increase the chances of your information being misused, leading to privacy concerns or 
+            security threats like identity theft.
+            
         </div>
     </div>
 
@@ -216,7 +217,11 @@
     <div class="risk-rectangle2">
         <div class="risk-title">MEDIUM RISK</div>
         <div class="risk-description">
-            Address the medium-risk areas to improve your overall risk management strategy.
+            A medium-risk app collects some personal data, but it generally follows reasonable security and 
+            privacy practices. It might share data for advertising or analytics, but it offers users some 
+            control over their privacy settings. While not overly risky, it's still important to check what 
+            information the app is accessing and adjust your settings if needed.
+            
         </div>
     </div>
 
@@ -224,9 +229,17 @@
     <div class="risk-rectangle3">
         <div class="risk-title">LOW RISK</div>
         <div class="risk-description">
-            Maintain and monitor low-risk areas to ensure they remain under control.
+            A low-risk app collects minimal personal data and has strong security measures in place. 
+            It only asks for permissions that are essential for its function and does not share your data 
+            unnecessarily. These apps prioritize user privacy and are the safest choices for protecting your
+             personal information.
         </div>
     </div>
+    <br>
+<br>
+<br>
+<br>
+<br>
 </div>
 
 <div class="q3-title">
@@ -238,10 +251,27 @@
         <img src="{% static 'images/w-lady2.png' %}" alt="Lady 2" style="width: 600px; height: auto;">
     </div>
     <div class="q3-content">
-        <p>habsjcbhscj ushbcsbvk a adkuchb akdfhbakc b cbsch bckhkc cuabchkas ckck chck sck bdckb dck
-            s bck bs kc bkcs bskdhcbkcbkcs  sbdckhb cgbckba cbsdh cbkadh cbka acbuhab ckh ackhhckahbkc 
-            c ahbdclhabchbalu cahn ldchj anlcjh abkj acahbclha chakch chalhca
-        </p>
+    <p>Think of <strong>Risk Temperature</strong> like a weather forecast, but instead of telling you how hot or cold it is outside, it shows how "risky" an app is compared to others in its category (like Finance, Health, Social Media, etc.). Here’s how it works:</p>
+    <br>
+    <div class="risk-step">
+        <h4>The "Average Weather" in the Category</h4>
+        <p>First, we calculate the <strong>average risk level</strong> of all apps in a category. This is like finding the typical temperature for a season.</p>
+    </div>
+<br>
+    <div class="risk-step">
+        <h4>How "Unusual" Is This App?</h4>
+        <p>Next, we check if an app’s risk level is much <strong>higher or lower</strong> than that average. If most apps in a category have similar risks, even a small difference stands out. If risks vary widely, a bigger difference is needed to notice.</p>
+    </div>
+<br>
+    <div class="risk-step">
+        <h4>The 0–100 "Thermometer"</h4>
+        <p>We then translate this into a simple <strong>0–100 scale</strong>:</p>
+            <li><strong>50°</strong> = Average risk (right in line with others in the category).</li>
+            <li><strong>Above 50°</strong> = Riskier than most peers (the higher the number, the bigger the outlier).</li>
+            <li><strong>Below 50°</strong> = Safer than most peers (closer to 0 = extremely low risk for its category).</li>
+    </div>
+    <br>
+</div>
     </div>
 </div>
 
