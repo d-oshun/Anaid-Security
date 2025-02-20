@@ -51,6 +51,20 @@ chrome.runtime.onMessage.addListener((message) => {
       if (resultsContainer) {
           resultsContainer.style.display = 'block';
       }
+      const furtherInfoContainer = document.getElementById('furtherInfoContainer');
+      if (furtherInfoContainer) {
+          furtherInfoContainer.style.display = 'block';
+      }
+
+      const furtherInfoButton = document.getElementById('furtherInfoButton');
+      if (furtherInfoButton) {
+          furtherInfoButton.style.display = 'block';
+          furtherInfoButton.addEventListener('click', () => {
+              const appId = parseInt(results.appId);
+              const appUrl = `http://localhost:8000/browse/${appId}`;
+              chrome.tabs.create({ url: appUrl });
+          });
+      }
       
       const nameElement = document.getElementById('appName');
       const riskElement = document.getElementById('riskScore'); 
@@ -69,7 +83,9 @@ chrome.runtime.onMessage.addListener((message) => {
               dataList.appendChild(li);
           });
       }
+
   }
+
 });
 
 document.getElementById("login-button").addEventListener("click", async () => {

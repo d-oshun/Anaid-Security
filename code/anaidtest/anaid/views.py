@@ -62,37 +62,6 @@ def index(request):
     })
 
 
-# def index(request):
-#     scraped_data = None
-#     category = None
-
-#     if request.method == 'POST':
-#         url = request.POST.get('url')
-#         if url:
-#             app_id = get_appid(url)
-            
-#             # Check if app exists first
-#             existing_app = APP.objects.filter(APP_id=app_id).first()
-#             if not existing_app:
-#                 category = get_cat(url)
-#                 app_name = get_app_name(url)
-#                 scraped_data = scrape_data(url)
-#                 web_scrape_handler(app_id, app_name, category, scraped_data)
-    
-#     #           scraped_data = get_appid(url)
-#     #      if app_id:
-#     #           app = APP.objects.get(APP_id=app_id).first()
-#     #      if app:
-#     #           scraped_data = app.data.all()
-#     #      else:
-#     #          app_name = get_app_name(url)
-#     #           app_id = get_appid(url)
-#     #           data = scrape_data(url)
-#     #           new_app = APP.objects.create(APP_id=app_id, name=app_name)
-#     #           new_app.save()
-#     return render(request, 'index.html', {"scraped_data": scraped_data, "category": category} )
-
-
 def update_apps(request):
     if request.method == 'POST':
         url = request.POST.get("url")
@@ -145,16 +114,6 @@ def browse(request):
     return render(request, 'browse.html', context)
 
 
-# def browse(request):
-#     # Fetch all apps and categories
-#     apps = App.objects.all().prefetch_related('data', 'category')
-#     categories = Category.objects.all()
-
-#     context = {
-#         'apps': apps,
-#         'categories': categories,
-#     }
-#     return render(request, 'browse.html', context)
 
 def works(request):
     return render(request, 'works.html')
