@@ -26,13 +26,18 @@ function scrapePage() {
   const appCategory = document.querySelector('.information-list__item__definition a.link')?.textContent.trim();
   const appData = [];
   const privacyCards = document.querySelector('.app-privacy__cards');
+  console.log(privacyCards);
   if (privacyCards) {
-      privacyCards.querySelectorAll('.privacy-type__grid-content').forEach(item => {
-          if (!item.classList.contains('privacy-type__data-category-heading')) {
-              appData.push(item.textContent.trim());
-          }
+    const privacyItems = privacyCards.querySelectorAll('.privacy-type__grid-content')
+    privacyItems.forEach(item => {
+      if (!item.classList.contains('privacy-type__grid-content privacy-type__data-category-heading')) {
+        appData.push(item.textContent.trim());
+        }
       });
+  }else {
+    console.error('privacyCards element not found');
   }
+  console.log(appData);
   return { appId, appName, appCategory, appData };
 }
 

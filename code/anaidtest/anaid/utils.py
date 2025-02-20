@@ -150,8 +150,8 @@ def webapp_scrape_handler(app_id, app_name, app_category, app_data):
                 try:
                     data_obj = Data.objects.get(name=data_name)
                     app.data.add(data_obj)
-                    print(f"Data to be associated: {app_data}")
-                    print(f"Current app data: {list(app.data.all())}")
+                    
+
                 except Data.DoesNotExist:
                     print(f"Data with name '{data_name}' does not exist.")
         else:
@@ -159,7 +159,7 @@ def webapp_scrape_handler(app_id, app_name, app_category, app_data):
 
         calculate_risk_scores(app)
         calculate_category_risk(app_category)
-
+        print(f"Risk score for {app_name}: {app.risk_score}")
         calculate_rel_risk(app_name)
         response_data = {
             'app_id': app.id,
@@ -200,7 +200,7 @@ def calculate_risk_scores(app):
     med_count = app_data_counts.get('med_count', 0)
     low_count = app_data_counts.get('low_count', 0)
 
-    risk_score = high_count * 3 + med_count * 2 + low_count * 1
+    risk_score = (high_count * 3) + (med_count * 2) + (low_count * 1)
     app.risk_score = risk_score
     app.save()  # Save the calculated risk score to the app
     
