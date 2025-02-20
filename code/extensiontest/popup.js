@@ -91,6 +91,14 @@ chrome.runtime.onMessage.addListener((message) => {
 document.getElementById("login-button").addEventListener("click", async () => {
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
+  const statusElement = document.getElementById("login-status");
+
+  // Input validation feedback
+  if (!email || !password) {
+      statusElement.textContent = "Please fill in all fields";
+      statusElement.className = "status-message warning";
+      return;
+  }
 
   try {
     const csrfToken = await getCsrfToken();
@@ -111,16 +119,20 @@ document.getElementById("login-button").addEventListener("click", async () => {
       const data = await response.json();
       const token = data.token; // Assuming the backend returns a JWT
       chrome.storage.local.set({ token }, () => {
+        statusElement.textContent = "Login successful!";
+        statusElement.className = "status-message success";
         document.getElementById("login-status").textContent = "Login successful!";
         document.getElementById("login-section").style.display = "none";
         document.getElementById("scrape-section").style.display = "block";
       });
     } else {
       const error = await response.text();
-      document.getElementById("login-status").textContent = `Login failed: ${error}`;
+      statusElement.textContent = "Invalid email or password";
+      statusElement.className = "status-message error";
     }
   } catch (error) {
-    document.getElementById("login-status").textContent = `Error: ${error.message}`;
+    statusElement.textContent = "Network error - please check your connection";
+    statusElement.className = "status-message error";
   }
 });
 
