@@ -192,7 +192,8 @@
     <form action="/" method="POST">
         {% csrf_token %}
         <input type="text" name="url" placeholder="Enter URL">
-        <input type="submit" value="Submit">
+        <a href="app.html">
+        <input type="submit" value="Submit"></a>
     </form>
 
     {% if scraped_data %}
