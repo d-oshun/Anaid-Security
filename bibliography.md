@@ -1,32 +1,52 @@
 
 
-**CSC1049**
+# **CSC1049**
 
-**Anaid Security**
+# **Anaid Security**
 
-**[Diana Williams Oshun](mailto:diana.williams26@mail.dcu.ie), 23101961**  
-**[Diana Eze](mailto:diana.eze2@mail.dcu.ie), 22418194**
+## **[Diana Williams Oshun](mailto:diana.williams26@mail.dcu.ie), 23101961**  
+## **[Diana Eze](mailto:diana.eze2@mail.dcu.ie), 22418194**
 
-**Bibliography**
-
-**Document**
+## **Bibliography Document**
 
 **Version: 1**	**Date: 02/21/2025**
 
-# 
+# **CSC1049**
 
-# 
+# **Anaid Security**
 
-# 
+## **[Diana Williams Oshun](mailto:diana.williams26@mail.dcu.ie), 23101961**  
+## **[Diana Eze](mailto:diana.eze2@mail.dcu.ie), 22418194**
 
-1. # **Introduction**
+## **Bibliography Document**
+
+**Version: 1**	**Date: 02/21/2025**
+
+
+# Table of Contents
+1. [Introduction](#1-introduction)
+   - [Purpose of the Bibliography](#11-purpose-of-the-bibliography)
+2. [Research](#2-research)
+3. [Testing](#3-testing)
+   - [User Study Groups](#31-user-study-groups)
+   - [Unit Testing](#32-unit-testing)
+4. [Documentation](#4-documentation)
+   - [User Manual](#41-user-manual)
+   - [Technical Specification](#42-technical-specification)
+   - [Blog](#43-blog)
+5. [Code](#5-code)
+   - [Chrome Extension](#51-chrome-extension)
+   - [Web Application](#52-web-application)
+
+
+# 1\. **Introduction**
 
      
-   1. **Purpose of the Bibliography**
+   ## 1.1 **Purpose of the Bibliography**
 
 The purpose of this document is to record the sources that were accessed and aided the development of the Anaid Security tool. This bibliography serves as a record of the academic papers, industry reports, security guidelines, and other resources that informed our risk assessment methods and data collection analysis. This document will be organised by section of the deliverables for this project and will only contain the IEEE references of the sites used for each component.
 
-2. **Research**
+# 2\. **Research**
 
 \[1\]42matters AG, “File Dump for iOS Apps | 42matters,” 42matters.com, Jan. 30, 2019\. [https://42matters.com/docs/app-market-data/file-dump/ios-app-details](https://42matters.com/docs/app-market-data/file-dump/ios-app-details)    
 \[2\]GDPR, “Personal Data | General Data Protection Regulation (GDPR),” General Data Protection Regulation (GDPR), 2018\. [https://gdpr-info.eu/issues/personal-data/](https://gdpr-info.eu/issues/personal-data/)  
@@ -52,25 +72,25 @@ The purpose of this document is to record the sources that were accessed and aid
 \[21\]H. J. Pandit et al., “Creating a Vocabulary for Data Privacy,” Lecture Notes in Computer Science, pp. 714–730, Oct. 2019, doi: [https://doi.org/10.1007/978-3-030-33246-4\_44](https://doi.org/10.1007/978-3-030-33246-4_44).   
  
 
-3. **Testing**  
-   1. **User Study Groups**
+# 3\. **Testing**  
+   ## 3.1 **User Study Groups**
 
 \[22\]https://www.smashingmagazine.com/author/david-sherwin, “A 5-Step Process For Conducting User Research — Smashing Magazine,” Smashing Magazine, 2013\. [https://www.smashingmagazine.com/2013/09/5-step-process-conducting-user-research/](https://www.smashingmagazine.com/2013/09/5-step-process-conducting-user-research/)   
 \[23\]“Research Ethics | Research Support,” Dublin City University, Apr. 13, 2017\. [https://www.dcu.ie/researchsupport/research-ethics](https://www.dcu.ie/researchsupport/research-ethics) ‌
 
-2. **Unit Testing**
+## 3.2 **Unit Testing**
 
 \[24\]“Django Tutorial Part 10: Testing a Django web application \- Learn web development | MDN,” MDN Web Docs, Dec. 19, 2024\. [https://developer.mozilla.org/en-US/docs/Learn\_web\_development/Extensions/Server-side/Django/Testing](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Testing)   
 \[25\]C. BasuMallick, “What Is Unit Testing? Types, Tools, and Best Practices,” Spiceworks, Sep. 20, 2022\. [https://www.spiceworks.com/tech/devops/articles/what-is-unit-testing/](https://www.spiceworks.com/tech/devops/articles/what-is-unit-testing/) **‌**
 
-4. **Documentation**  
-   1. **User Manual**
+# 4\. **Documentation**  
+   ## 4.1 **User Manual**
 
 \[26\]L. Olmstead, “How to Create a User Guide (Examples, Tips, Tools),” The Whatfix Blog | Drive Digital Adoption, Aug. 02, 2023\. [https://whatfix.com/blog/user-guides/](https://whatfix.com/blog/user-guides/)  
 \[27\]TechSmith, “How to Build the Best User Manual,” The TechSmith blog, Feb. 18, 2025\. [https://www.techsmith.com/blog/user-documentation/?srsltid=AfmBOopmU-iwR8xpVrkNaUdfP\_Mo\_p\_c5DuVHl\_nz5tuF-g3RnlErWEe](https://www.techsmith.com/blog/user-documentation/?srsltid=AfmBOopmU-iwR8xpVrkNaUdfP_Mo_p_c5DuVHl_nz5tuF-g3RnlErWEe)   
 \[28\]J. Prabhakaran, “User Manual Guide: How to Create Online, Tools & Best Practices,” Document360, Jan. 13, 2022\. [https://document360.com/blog/creating-a-user-manual/](https://document360.com/blog/creating-a-user-manual/) ‌
 
-2. **Technical Specification**
+## 4.2 **Technical Specification**
 
 \[29\]“Block Diagram \- Learn about Block Diagrams, See Examples,” Smartdraw.com, 2022\. [https://www.smartdraw.com/block-diagram/?srsltid=AfmBOoo8sFbtpUITWJMpyAcE3uF2vlmbJzoXmTRTu0UTJl\_5yviusnQI](https://www.smartdraw.com/block-diagram/?srsltid=AfmBOoo8sFbtpUITWJMpyAcE3uF2vlmbJzoXmTRTu0UTJl_5yviusnQI)   
 \[30\]Teamgantt, “What is a Gantt Chart? Gantt Definitions & Uses | TeamGantt,” Teamgantt, 2024\. [https://www.teamgantt.com/what-is-a-gantt-chart](https://www.teamgantt.com/what-is-a-gantt-chart)   
@@ -88,18 +108,18 @@ The purpose of this document is to record the sources that were accessed and aid
 \[42\]Lucidchart, “What is a Data Flow Diagram,” Lucidchart.com, 2017\. [https://www.lucidchart.com/pages/data-flow-diagram](https://www.lucidchart.com/pages/data-flow-diagram)   
 \[43\]“Extensions / Get started,” Chrome for Developers. [https://developer.chrome.com/docs/extensions/get-started](https://developer.chrome.com/docs/extensions/get-started) 
 
-3. **Blog**
+## 4.3 **Blog**
 
 \[44\]“Examples of Common Deliverables,” Techwriterdiary, Aug. 08, 2023\. [https://www.techwriterdiary.com/l/examples-of-common-deliverables/](https://www.techwriterdiary.com/l/examples-of-common-deliverables/) **‌**
 
-5. **Code**  
-   1. **Chrome Extension**
+# 5\. **Code**  
+   ## 5.1 **Chrome Extension**
 
 \[45\]“Extensions,” Chrome for Developers. [https://developer.chrome.com/docs/extensions](https://developer.chrome.com/docs/extensions)   
 \[46\]S. Chapagain, “How to Create Your Own Google Chrome Extension,” freeCodeCamp.org, Feb. 03, 2022\. [https://www.freecodecamp.org/news/building-chrome-extension/](https://www.freecodecamp.org/news/building-chrome-extension/)   
 \[47\]“What Is Scraping | About Price & Web Scraping Tools | Imperva,” Learning Center. [https://www.imperva.com/learn/application-security/web-scraping-attack/](https://www.imperva.com/learn/application-security/web-scraping-attack/)
 
-2. **Web Application**
+## 5.2 **Web Application**
 
 \[48\]L. Richardson, “Beautiful Soup Documentation — Beautiful Soup 4.4.0 documentation,” Crummy.com, 2019\. [https://www.crummy.com/software/BeautifulSoup/bs4/doc/](https://www.crummy.com/software/BeautifulSoup/bs4/doc/)   
 \[49\]Django, “Django documentation | Django documentation,” Django Project, 2024\. [https://docs.djangoproject.com/en/5.1/](https://docs.djangoproject.com/en/5.1/)   
