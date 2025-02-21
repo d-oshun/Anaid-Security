@@ -1,3 +1,3 @@
-Link to the blog on the google drive will be here in massive letters
+https://drive.google.com/file/d/1NM8gg6MOfZHk_p58tMu86nBX3RKdT1Wa/view?usp=sharing
 
-the blog in markdown version will be below
+This is a link to the blog deliverable
