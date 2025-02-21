@@ -1,19 +1,18 @@
 
 
-**CSC1049**
+# **CSC1049**
 
-**Anaid Security**
+# **Anaid Security**
 
-**[Diana Williams Oshun](mailto:diana.williams26@mail.dcu.ie), 23101961**  
-**[Diana Eze](mailto:diana.eze2@mail.dcu.ie), 22418194**
+## **[Diana Williams Oshun](mailto:diana.williams26@mail.dcu.ie), 23101961**  
+## **[Diana Eze](mailto:diana.eze2@mail.dcu.ie), 22418194**
 
-**User Manual**
+# **User Manual Document**
 
-**Document**
 
 **Version: 1**	**Date: 02/21/2025**
 
-**Table of Contents**
+# **Table of Contents**
 
 **[1\.  Welcome to Anaid Security	3](#heading=)**
 
@@ -29,9 +28,9 @@
 
 [**3.2 Understanding Risk Information	4**](#heading=)
 
-    **[3.2.1 Risk Score](#heading=)	5**
+[**3.2.1 Risk Score     5**](#heading=)	
 
-    **[3.2.2 Risk Temperature](#heading=)	5**
+[**3.2.2 Risk Temperature   5**](#heading=)
 
 [**4\. Using the Website	5**](#heading=)
 
@@ -45,35 +44,7 @@
 
 # 
 
-# 
 
-# 
-
-# 
-
-# 
-
-# 
-
-# 
-
-# 
-
-# 
-
-# 
-
-# 
-
-# 
-
-# 
-
-# 
-
-# 
-
-# 
 
 # **1\.  Welcome to Anaid Security**  
 
@@ -101,10 +72,6 @@ To create your account with Anaid Security please follow the steps below:
 
 ## 
 
-## 
-
-## 
-
 ## **2.2  Logging In**
 
 To log into your account, please make sure that you have already created an account before attempting to log in. Please follow the steps below:
@@ -115,6 +82,8 @@ To log into your account, please make sure that you have already created an acco
 4. Click the Login button
 
 ![](images/login.png)
+
+## 
 
 # **3\.  Using the Chrome Extension**  
 
@@ -132,9 +101,11 @@ To perform a privacy risk analysis on a specific app on the IOS App Store. Pleas
 
 ![](images/extension.png)
 
+## 
+
 ## **3.2 Understanding Risk Information**
 
-		**3.2.1 Risk Score**
+### **3.2.1 Risk Score** 
 
 Each app after a Risk Analysis will then receive a **Risk Score**. This will be a number value on a scale of 0-27 of how risky the app is based on the data it collects from you. To make it earlier to understand alongside the risk score we will also tell you what category the risk score falls in. There are 3 categories with 3 different colour codes for each.
 
@@ -144,7 +115,7 @@ Each app after a Risk Analysis will then receive a **Risk Score**. This will be 
 
 * 🔴 **High** : Sensitive data is collected with these apps and would be dangerous if this data got leaked publicly. Exercise extreme caution when downloading or please find an alternative app to download.
 
-		**3.2.1 Risk Temperature**
+### **3.2.2 Risk Temperature** 
 
 Alongside the risk score for the app, you will also be given the **Risk Temperature.** The risk temperature allows you to assess how good or bad the app is in comparison to other app of the same type (eg. Photos and Videos, Social ect). 
 
@@ -158,11 +129,11 @@ The temperature is given on a scale of 1 to 100,  the higher the score the more 
 
 This is to allow you to assess whether the app is better or worse than the average app in that type.
 
-4. # **Using the Website**
+# **4\.  Using the Website**
 
 Please make your way to the ” [http://127.0.0.1:8000/](http://127.0.0.1:8000/)”  to follow the instructions below.
 
-## **4.1 Browsing App Security Scores** {#4.1-browsing-app-security-scores}
+## **4.1 Browsing App Security Scores** 
 
 To browse app security scores on our website, please look to the navigation bar. By pressing the ‘Browse Apps’ tab you will be brought to the app browsing section. Here you will see all the available apps and their associated category, risk score and relative risk score.
 
@@ -170,7 +141,9 @@ If you wish to see more information about an app click on the app title to be sh
 
 ![](images/browse.png)
 
-## **4.2 Adding an App to your Profile** {#4.2-adding-an-app-to-your-profile}
+## 
+
+## **4.2 Adding an App to your Profile** 
 
 On Anaid Security you have the option to add apps to your profile. This feature allows you to bookmark all of the apps you're interested in for easy access on your profile. To add an app to your profile follow the steps below:
 
@@ -185,7 +158,9 @@ Alternatively, you can also add an app to your profile when you're on the App’
 
 ![](images/profile.png)
 
-5. # **Frequently Asked Questions (FAQs)**
+##
+
+# **5\. Frequently Asked Questions (FAQs)**
 
 1. **How often is the privacy risk analysis updated for an app?**
 
@@ -199,7 +174,7 @@ Currently, Anaid Security exclusively supports apps on the IOS App Store. Howeve
 
 It is not possible to download the apps directly from the Anaid Security website.
 
-6. # **Contact Us**
+# **6\. Contact Us**
 
 If you have any further questions, concerns or feedback please don't hesitate to contact our team\!
 
