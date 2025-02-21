@@ -154,7 +154,8 @@ The Anaid security system separates and categories data under the labels “high
  
  # 2\. System Architecture  
  ## 2.1 System overview
-  Our system is separated into two main subsystems the web application and the chrome extension  *![](images/system.png) <br> Figure 2.1.1 System Overview Diagram* 
+  Our system is separated into two main subsystems the web application and the chrome extension<br>
+    *![](images/system.png) <br> Figure 2.1.1 System Overview Diagram* 
  #
 
  ## 2.2. Web Application
