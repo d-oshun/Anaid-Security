@@ -3,14 +3,23 @@
   "name": "App Store Scraper",
   "version": "1.0",
   "description": "Scrapes app information from the App Store.",
-  "permissions": ["activeTab", "scripting", "storage", "cookies"],
-  "host_permissions": ["https://apps.apple.com/*"],
+  "permissions": [
+    "activeTab", 
+    "scripting", 
+    "storage", 
+    "cookies"
+  ],
+  "host_permissions": [
+    "https://apps.apple.com/*", 
+    "http://localhost:8000/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
   "background": {
     "service_worker": "background.js"
   },
   "action": {
     "default_popup": "index.html"
-
   }
-
 }

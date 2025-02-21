@@ -30,7 +30,7 @@ function scrapePage() {
   if (privacyCards) {
     const privacyItems = privacyCards.querySelectorAll('.privacy-type__grid-content')
     privacyItems.forEach(item => {
-      if (!item.classList.contains('privacy-type__grid-content privacy-type__data-category-heading')) {
+    if (!item.classList.contains('privacy-type__grid-content privacy-type__data-category-heading')) {
         appData.push(item.textContent.trim());
         }
       });
@@ -51,6 +51,20 @@ chrome.runtime.onMessage.addListener((message) => {
       if (resultsContainer) {
           resultsContainer.style.display = 'block';
       }
+      const furtherInfoContainer = document.getElementById('furtherInfoContainer');
+      if (furtherInfoContainer) {
+          furtherInfoContainer.style.display = 'block';
+      }
+
+      const furtherInfoButton = document.getElementById('furtherInfoButton');
+      if (furtherInfoButton) {
+          furtherInfoButton.style.display = 'block';
+          furtherInfoButton.addEventListener('click', () => {
+              const appId = parseInt(results.appId);
+              const appUrl = `http://localhost:8000/browse/${appId}`;
+              chrome.tabs.create({ url: appUrl });
+          });
+      }
       
       const nameElement = document.getElementById('appName');
       const riskElement = document.getElementById('riskScore'); 
@@ -69,12 +83,22 @@ chrome.runtime.onMessage.addListener((message) => {
               dataList.appendChild(li);
           });
       }
+
   }
+
 });
 
 document.getElementById("login-button").addEventListener("click", async () => {
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
+  const statusElement = document.getElementById("login-status");
+
+  // Input validation feedback
+  if (!email || !password) {
+      statusElement.textContent = "Please fill in all fields";
+      statusElement.className = "status-message warning";
+      return;
+  }
 
   try {
     const csrfToken = await getCsrfToken();
@@ -95,16 +119,20 @@ document.getElementById("login-button").addEventListener("click", async () => {
       const data = await response.json();
       const token = data.token; // Assuming the backend returns a JWT
       chrome.storage.local.set({ token }, () => {
+        statusElement.textContent = "Login successful!";
+        statusElement.className = "status-message success";
         document.getElementById("login-status").textContent = "Login successful!";
         document.getElementById("login-section").style.display = "none";
         document.getElementById("scrape-section").style.display = "block";
       });
     } else {
       const error = await response.text();
-      document.getElementById("login-status").textContent = `Login failed: ${error}`;
+      statusElement.textContent = "Invalid email or password";
+      statusElement.className = "status-message error";
     }
   } catch (error) {
-    document.getElementById("login-status").textContent = `Error: ${error.message}`;
+    statusElement.textContent = "Network error - please check your connection";
+    statusElement.className = "status-message error";
   }
 });
 
@@ -139,4 +167,67 @@ function addToProfile(appId) {
     })
     .then(data => alert(data.message))
     .catch(error => alert(error.message || 'An error occurred'));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const addToProfileButton = document.getElementById('addToProfileButton');
+  if (addToProfileButton) {
+      addToProfileButton.addEventListener('click', () => {
+          const appId = results.app_id;
+          addToProfile(appId);
+      });
+  }
+});
+
+async function verifyAuthState() {
+  try {
+      const result = await chrome.storage.local.get('token');
+      return {
+          isAuthenticated: !!result.token,
+          token: result.token
+      };
+  } catch (error) {
+      return {
+          isAuthenticated: false,
+          token: null
+      };
+  }
+}
+async function addToProfile(appId) {
+  const authState = await verifyAuthState();
+    
+  if (!authState.isAuthenticated) {
+      notifyUser("Please log in to add apps to your profile");
+      document.getElementById("login-section").style.display = "block";
+      document.getElementById("scrape-section").style.display = "none";
+      return;
+  }
+  fetch(`/add_app/${appId}/`, {
+      method: 'POST',
+      headers: {
+          'Content-Type': 'application/json',
+      },
+      credentials: 'same-origin'
+  })
+  .then(response => response.json())
+  .then(data => notifyUser(data.message))
+  .catch(error => notifyUser('An error occurred'));
+}
+
+function notifyUser(message) {
+  const statusElement = document.getElementById('status');
+  if (!statusElement) {
+      const statusDiv = document.createElement('div');
+      statusDiv.id = 'status';
+      statusDiv.className = 'status-message';
+      document.body.appendChild(statusDiv);
+  }
+  
+  statusElement.textContent = message;
+  statusElement.style.display = 'block';
+  
+  // Auto-hide after 3 seconds
+  setTimeout(() => {
+      statusElement.style.display = 'none';
+  }, 3000);
 }

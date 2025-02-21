@@ -21,6 +21,11 @@
     </div>
     <div id="login-section">
         <h3>Login</h3>
+        <div class="login-feedback">
+          <div id="login-status" class="status-message"></div>
+          <div id="login-requirements" class="requirements">
+              <p>Email and password required</p>
+          </div>
         <input type="email" id="email" placeholder="Email">
         <br><br>
         <input type="password" id="password" placeholder="Password">
@@ -42,13 +47,17 @@
           </div>
           <div class="datalist">
               <h3>Data Collected:</h3>
-              <ul id="app_data"></ul>
+              <ul id="dataList"></ul>
           </div>
       </div>
     </div>
-    <div class="app-button">
-      <button onclick="addToProfile('{{ app.id }}')">Add to Profile</button>
+    <div id="furtherInfoContainer" class="detail-item" style="display: none;">
+      <button id="furtherInfoButton" class="cta-button">View Further Info</button>
   </div>
+  <div class="app-button">
+    <button id="addToProfileButton">Add to Profile</button>
+  </div>
+
         <script src="popup.js"></script>
       </body>
       </html>

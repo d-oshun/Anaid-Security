@@ -62,37 +62,6 @@ def index(request):
     })
 
 
-# def index(request):
-#     scraped_data = None
-#     category = None
-
-#     if request.method == 'POST':
-#         url = request.POST.get('url')
-#         if url:
-#             app_id = get_appid(url)
-            
-#             # Check if app exists first
-#             existing_app = APP.objects.filter(APP_id=app_id).first()
-#             if not existing_app:
-#                 category = get_cat(url)
-#                 app_name = get_app_name(url)
-#                 scraped_data = scrape_data(url)
-#                 web_scrape_handler(app_id, app_name, category, scraped_data)
-    
-#     #           scraped_data = get_appid(url)
-#     #      if app_id:
-#     #           app = APP.objects.get(APP_id=app_id).first()
-#     #      if app:
-#     #           scraped_data = app.data.all()
-#     #      else:
-#     #          app_name = get_app_name(url)
-#     #           app_id = get_appid(url)
-#     #           data = scrape_data(url)
-#     #           new_app = APP.objects.create(APP_id=app_id, name=app_name)
-#     #           new_app.save()
-#     return render(request, 'index.html', {"scraped_data": scraped_data, "category": category} )
-
-
 def update_apps(request):
     if request.method == 'POST':
         url = request.POST.get("url")
@@ -145,16 +114,6 @@ def browse(request):
     return render(request, 'browse.html', context)
 
 
-# def browse(request):
-#     # Fetch all apps and categories
-#     apps = App.objects.all().prefetch_related('data', 'category')
-#     categories = Category.objects.all()
-
-#     context = {
-#         'apps': apps,
-#         'categories': categories,
-#     }
-#     return render(request, 'browse.html', context)
 
 def works(request):
     return render(request, 'works.html')
@@ -177,13 +136,17 @@ def extension_handler(request):
             
             data = json.loads(request.body)
             app_id = data.get("appId")
-            app_name = data.get("appName")
+            app_name = data.get("appName", "").strip()
+            app_name = " ".join(app_name.split())
             app_category = data.get("appCategory")
             app_data = data.get("appData")
 
-            
-            
-            print(request.body)
+            unique_app_data = []
+            for item in app_data:
+                if item not in unique_app_data:
+                    unique_app_data.append(item)
+            app_data = unique_app_data
+
             print(f"Received data: {app_id}, {app_name}, {app_category}, {app_data}")
 
             
@@ -191,36 +154,38 @@ def extension_handler(request):
                 category_obj, cat_created = Category.objects.get_or_create(name=app_category)
                 if category_obj:
                     the_cat = category_obj
+                    print(f"Category object: {the_cat}")
                 else:
                     the_cat = cat_created
                 app, created = APP.objects.get_or_create(APP_id=app_id, defaults={'name': app_name, 'category': the_cat})
                 if created:
                     for data_item in app_data:
-                        data_obj, created = Data.objects.get_or_create(name=data_item)
+                        data_obj, dat_created = Data.objects.get_or_create(name=data_item)
                         created.data.add(data_obj)
+                        created.save()
 
-                        risk_score = calculate_risk_score(created)
-                        rel_risk = calculate_rel_risk(app_name)
-                        calculate_category_risk(the_cat)
+                    risk_score = calculate_risk_scores(created)
+                    rel_risk_score = calculate_rel_risk(app.name)
+                    calculate_category_risk(the_cat)
 
-                        response_data = {
-                            "appId": app_id,
-                            "appName": app_name,
-                            "appCategory": app_category,
-                            "appData":list(app.data.values_list("name", flat=True)) if app.data.exists() else [],
-                            "risk_score": risk_score,
-                            "rel_risk_score": rel_risk_score,
-                        }
-                if app:
+                    response_data = {
+                        "appId": app_id,
+                        "appName": app_name,
+                        "appCategory": app_category,
+                        "appData": app_data,
+                        "risk_score": risk_score,
+                        "rel_risk_score": rel_risk_score,
+                    }
+                elif app:
 
-                    rel_risk = int(calculate_rel_risk(app_name))
-                    risk_score = int(calculate_risk_scores(app))
+                    rel_risk = calculate_rel_risk(app.name)
+                    risk_score = calculate_risk_scores(app)
 
                     response_data = {
                         "app_id": app_id,
                         "app_name": app_name,
                         "app_category": app_category,
-                        "app_data": list(app.data.values_list("name", flat=True)),
+                        "app_data": app_data,
                         "risk_score": risk_score,
                         "rel_risk_score": rel_risk,
                     }   
