@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'anaid',
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
@@ -48,7 +49,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    "corsheaders.middleware.CorsMiddleware",
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'anaidtest.urls'
@@ -57,6 +58,8 @@ CORS_ALLOWED_ORIGINS = [
     "chrome-extension://folnjbplopmlhplkpbkdbeohongooaob",
 ]
 
+CORS_ALLOW_CREDENTIALS = True
+
 CORS_ALLOW_METHODS = (
     "DELETE",
     "GET",
@@ -64,6 +67,8 @@ CORS_ALLOW_METHODS = (
     "PATCH",
     "POST",
     "PUT",
+    "VIEW",
+    "FETCH",
 )
 
 CSRF_TRUSTED_ORIGINS = [

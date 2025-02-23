@@ -21,6 +21,49 @@ from django.views.decorators.csrf import csrf_exempt
 import json
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
+from django.middleware.csrf import get_token
+
+class UserLoginView(LoginView):
+    template_name = 'login.html'
+
+    def get_success_url(self):
+        return '/'
+
+    def form_valid(self, form):
+        # Check if the request is from an API (e.g., Chrome extension)
+        if self.request.headers.get("Content-Type") == "application/json":
+            # Authenticate the user
+            username = form.cleaned_data.get("username")
+            password = form.cleaned_data.get("password")
+            user = form.get_user()
+
+            if user is not None:
+                # Return a success response with a token
+                return JsonResponse({
+                    "token": "your-jwt-token-here",  # Replace with actual token generation logic
+                    "message": "Login successful"
+                })
+            else:
+                # Return an error response for invalid credentials
+                return JsonResponse({"error": "Invalid email or password"}, status=400)
+        else:
+            # Handle regular HTML form submission
+            return super().form_valid(form)
+
+    def form_invalid(self, form):
+        # Check if the request is from an API (e.g., Chrome extension)
+        if self.request.headers.get("Content-Type") == "application/json":
+            # Return an error response for invalid form data
+            return JsonResponse({"error": "Invalid form data"}, status=400)
+        else:
+            # Handle regular HTML form submission
+            return super().form_invalid(form)
+
+def get_csrf_token(request):
+    token = get_token(request)
+    response = JsonResponse({"csrftoken": token})
+    response.set_cookie("csrftoken", token, domain="localhost", secure=True, httponly=False)
+    return response
 
 def index(request):
     scraped_data = None
@@ -73,11 +116,11 @@ def update_apps(request):
     return JsonResponse({'status': 'success'})
 
 
-class UserLoginView(LoginView):
-    template_name='login.html'
+# class UserLoginView(LoginView):
+#     template_name='login.html'
 
-    def get_success_url(self):
-        return '/'
+#     def get_success_url(self):
+#         return '/'
 
 
 class UserSignupView(CreateView):
