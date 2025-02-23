@@ -47,11 +47,6 @@ chrome.runtime.onMessage.addListener((message) => {
   console.log("Received message:", message.results);
   if (message.action === "displayResults") {
       const results = message.results;
-      // if (!results || !results.id) {
-      //     console.error("Invalid results data:", results);
-      //     alert("Failed to retrieve app details");
-      //     return;
-      // }
       console.log("Displaying results:", results);
       
       const resultsContainer = document.getElementById('results');
@@ -67,16 +62,9 @@ chrome.runtime.onMessage.addListener((message) => {
       if (furtherInfoButton) {
           furtherInfoButton.style.display = 'block';
           furtherInfoButton.addEventListener('click', () => {
-          //   if (!results.id) {
-          //     alert('App ID not found');
-          //     return;
-          // }
-          const appId = Number(results.id);
-          const appUrl = `http://localhost:8000/browse/${appId}`; // Use ID directly
-          chrome.tabs.create({ url: appUrl });
-              // const appId = parseInt(results.id);
-              // const appUrl = `http://localhost:8000/browse/${appId}`;
-              // chrome.tabs.create({ url: appUrl });
+              const appId = parseInt(results.appId);
+              const appUrl = `http://localhost:8000/browse/${appId}`;
+              chrome.tabs.create({ url: appUrl });
           });
       }
       
@@ -116,16 +104,22 @@ document.getElementById("login-button").addEventListener("click", async () => {
 try {
   const csrfToken = await getCsrfToken();
   console.log("CSRF Token:", csrfToken);
+
+  const formData = new FormData();
+  formData.append("username", email);
+  formData.append("password", password);
+  
+
   const response = await fetch("http://localhost:8000/login/", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
       "X-CSRFToken": csrfToken,
     },
-    body: JSON.stringify({ email, password }),
+    body: formData,
+    credentials: 'include'
   });
 
-  if (response.ok) {
+  if (response.ok || response.redirected) {
     const data = await response.json();
     const token = data.token; // Assuming the backend returns a JWT
     chrome.storage.local.set({ token }, () => {
@@ -135,6 +129,8 @@ try {
       document.getElementById("login-section").style.display = "none";
       document.getElementById("scrape-section").style.display = "block";
     });
+
+
   } else {
     const error = await response.text();
     statusElement.textContent = "Invalid email or password";
