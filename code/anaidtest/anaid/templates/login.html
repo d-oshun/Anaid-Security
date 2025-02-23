@@ -2,9 +2,8 @@
 
 {% block content %}
 {% load static %}
-
+<!-- styling for the page -->
 <style>
-    /* General Styles */
     body {
         font-family: 'Arial', sans-serif;
         background-color: white;
@@ -54,17 +53,17 @@
         margin-bottom: 20px;
     }
 
-    .form-group {
+    .form-box {
         margin-bottom: 15px;
     }
 
-    .form-group label {
+    .form-box label {
         display: block;
         font-weight: bold;
         margin-bottom: 5px;
     }
 
-    .form-group input {
+    .form-box input {
         width: 100%;
         padding: 10px;
         border: 1px solid #ccc;
@@ -72,18 +71,7 @@
         font-size: 1rem;
     }
 
-    /* Success Message */
-    .success-message {
-        background-color: #4CAF50;  /* Green background */
-        color: white;
-        padding: 10px;
-        border-radius: 5px;
-        margin-bottom: 20px;
-        text-align: center;
-    }
-
-    /* Sign Up Button */
-    .btn-login {
+    .button-login {
         width: 100%;
         padding: 10px;
         background-color: black;
@@ -94,12 +82,11 @@
         cursor: pointer;
     }
 
-    .btn-login:hover {
+    .button-login:hover {
         background-color: white;
         color: black;
     }
 
-    /* Link to Sign Up */
     p {
         text-align: center;
         margin-top: 20px;
@@ -115,35 +102,37 @@
     }
 </style>
 
+<!-- title for the page -->
 <h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Login</h1>
 <div class="login-section">
 <div class="login-container">
     <h2>Log in to your Account</h2>
-
+<!-- the login form -->
     <form method="post" action="{% url 'login' %}">
         {% csrf_token %}
         {{ form.non_field_errors }}
 
-        <!-- Email -->
-        <div class="form-group">
+        <!-- email of an already exisiting account -->
+        <div class="form-box">
             <b>Email:</b>
             <br>
             {{ form.username }}
         </div>
 
-        <!-- Password -->
-        <div class="form-group">
+        <!-- password of the already existing account-->
+        <div class="form-box">
             {{ form.password.label_tag }}
             {{ form.password }}
         </div>
 
-        <!-- Login Button -->
-        <button type="submit" class="btn-login">Login</button>
+        <!-- login button to submit the form -->
+        <button type="submit" class="button-login">Login</button>
     </form>
-
+<!-- alternative to signup if they dont have an account -->
     <p>Don't have an account? <a href="{% url 'signup' %}">Sign up here</a>.</p>
 </div>
 
+<!-- image on the login page -->
 <div class="login-image">
     <img src="{% static 'images/l-main-man.png' %}" alt="Main Lady" style="width: 750px; height: auto;">
 </div>

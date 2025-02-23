@@ -2,86 +2,74 @@
 
 {% block content %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
+<!-- styling for the page -->
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #fbe7a1;
+        color: black;
+    }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anaid Security</title>
-
-
-    <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet">
-
-
-    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
-    <link rel="stylesheet" type="text/css" href="{% static 'css/global.css' %}">
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #fbe7a1;
-            color: black;
-        }
-        .contact-section {
-            color:black;
-            padding-left: 50px;
-            text-align: left;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .contact-image {
-        flex: 1;
+    .contact-section {
+        color:black;
+        padding-left: 50px;
+        text-align: left;
         display: flex;
-        justify-content: flex-start; /* Ensures image is fully left-aligned */
-        }
-        .contact-content {
-            padding-right: 100px;
-        }
+        align-items: center;
+        justify-content: space-between;
+    }
 
-        .contact-content h1 {
-            font-size: 40px;
-            font-weight: bold;
-        }
+    .contact-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    }
 
-        .contact-content p {
-            font-size: 20px;
-            margin-bottom: 20px;
-        }
+    .contact-content {
+        padding-right: 100px;
+    }
 
+    .contact-content h1 {
+        font-size: 40px;
+        font-weight: bold;
+    }
 
-    </style>
-</head>
+    .contact-content p {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
 
-<body>
-    <h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Contact Information</h1>
-    <div class="contact-section">
-        <div class="contact-content">
-            <p>_______________________________</p>
+</style>
+<!-- title of the page -->
+<h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Contact Information</h1>
+<div class="contact-section">
+    <!-- just a list of the contacts -->
+    <div class="contact-content">
+        <p>_______________________________</p>
+        <br>
+        <p>Dublin City University <br>
+            Collins Ave Ext<br>
+            Whitehall<br>
+            Dublin 9<br>
+            Ireland</p>
+        <p>_______________________________</p>
+        <br>
+        <p>Email:<br>
+            Diana Williams Oshun<br>
+            diana.williams26@mail.dcu.ie<br>
             <br>
-            <p>Dublin City University <br>
-                Collins Ave Ext<br>
-                Whitehall<br>
-                Dublin 9<br>
-                Ireland</p>
-            <p>_______________________________</p>
-            <br>
-            <p>Email:<br>
-                Diana Williams Oshun<br>
-                diana.williams26@mail.dcu.ie<br>
-                <br>
-                Diana Eze<br>
-                diana.eze2@mail.dcu.ie<br>
+            Diana Eze<br>
+            diana.eze2@mail.dcu.ie<br>
 
-            </p>
+        </p>
 
-        </div>
-        <div class="contact-image">
-            <img src="{% static 'images/c-main-lady.png' %}" alt="Main Lady"  style="width: 700px; height: auto;">
-        </div>
     </div>
-</body>
+    <div class="contact-image">
+        <!-- image on the contact page -->
+        <img src="{% static 'images/c-main-lady.png' %}" alt="Main Lady"  style="width: 700px; height: auto;">
+    </div>
+</div>
+
 
 
 {% endblock %}
