@@ -1,17 +1,19 @@
 {
   "manifest_version": 3,
   "name": "App Store Scraper",
-  "version": "1.0",
+  "version": "2.0",
   "description": "Scrapes app information from the App Store.",
   "permissions": [
-    "activeTab", 
-    "scripting", 
-    "storage", 
+    "activeTab",
+    "scripting",
+    "storage",
     "cookies"
   ],
   "host_permissions": [
-    "https://apps.apple.com/*", 
-    "http://localhost:8000/*"
+    "https://apps.apple.com/*",
+    "http://localhost:8000",
+    "https://localhost:8000/*",
+    "http://localhost:8000/get-csrf-token"
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"

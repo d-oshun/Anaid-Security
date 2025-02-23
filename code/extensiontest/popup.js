@@ -1,3 +1,5 @@
+//const csrf_token = "HOhy5F96yVj5dAzmISe0tf98a2ixHNvR";
+
 document.getElementById("scrapeButton").addEventListener("click", async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
@@ -99,52 +101,83 @@ document.getElementById("login-button").addEventListener("click", async () => {
       statusElement.className = "status-message warning";
       return;
   }
+try {
+  const csrfToken = await getCsrfToken();
+  console.log("CSRF Token:", csrfToken);
+  const response = await fetch("http://localhost:8000/login/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRFToken": csrfToken,
+    },
+    body: JSON.stringify({ email, password }),
+  });
 
-  try {
-    const csrfToken = await getCsrfToken();
-    if(!csrfToken) {
-      console.error("CSRF token not found.");
-      return;
-    }
-    const response = await fetch("http://localhost:8000/login/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-CSRFToken": csrfToken,
-      },
-      body: JSON.stringify({ email, password }),
+  if (response.ok) {
+    const data = await response.json();
+    const token = data.token; // Assuming the backend returns a JWT
+    chrome.storage.local.set({ token }, () => {
+      statusElement.textContent = "Login successful!";
+      statusElement.className = "status-message success";
+      document.getElementById("login-status").textContent = "Login successful!";
+      document.getElementById("login-section").style.display = "none";
+      document.getElementById("scrape-section").style.display = "block";
     });
-
-    if (response.ok) {
-      const data = await response.json();
-      const token = data.token; // Assuming the backend returns a JWT
-      chrome.storage.local.set({ token }, () => {
-        statusElement.textContent = "Login successful!";
-        statusElement.className = "status-message success";
-        document.getElementById("login-status").textContent = "Login successful!";
-        document.getElementById("login-section").style.display = "none";
-        document.getElementById("scrape-section").style.display = "block";
-      });
-    } else {
-      const error = await response.text();
-      statusElement.textContent = "Invalid email or password";
-      statusElement.className = "status-message error";
-    }
-  } catch (error) {
-    statusElement.textContent = "Network error - please check your connection";
+  } else {
+    const error = await response.text();
+    statusElement.textContent = "Invalid email or password";
     statusElement.className = "status-message error";
   }
+} catch (error) {
+  statusElement.textContent = "Network error - please check your connection";
+  statusElement.className = "status-message error";
+}
 });
 
-function getCsrfToken(){
+// function getCsrfToken(){
+//   return new Promise((resolve, reject) => {
+//     chrome.cookies.get({ url: "https://localhost:8000/get-csrf-token/", name: "csrftoken" }, (cookie) => {
+//       if (cookie) {
+//         resolve(cookie.value);
+//         console.log("CSRF token found:", cookie.value);
+//       } else {
+//         console.log("CSRF token not found.");
+//         chrome.cookies.getAll({domain: "localhost"}, (cookies) => {
+//           console.log("All cookies:", cookies);
+//         });
+//       }
+//     });
+//   });}
+
+
+function getCsrfToken() {
   return new Promise((resolve, reject) => {
-    chrome.cookies.get({ url: "http://localhost:8000", name: "csrftoken" }, (cookie) => {
-      if (cookie) {
-        resolve(cookie.value);
-      } else {
-        reject(new Error("CSRF token not found"));
+    // Fetch the CSRF token cookie
+    chrome.cookies.get(
+      { url: "https://localhost:8000/get-csrf-token", name: "csrftoken" },
+      (cookie) => {
+        if (chrome.runtime.lastError) {
+          // Handle Chrome API errors
+          console.error("Error fetching CSRF token:", chrome.runtime.lastError);
+          reject(chrome.runtime.lastError);
+        } else if (cookie) {
+          // CSRF token found
+          console.log("CSRF token found:", cookie.value);
+          resolve(cookie.value);
+        } else {
+          // CSRF token not found
+          console.log("CSRF token not found. Listing all cookies for debugging:");
+
+          // Fetch all cookies for the domain to debug
+          chrome.cookies.getAll({ domain: "localhost" }, (cookies) => {
+            console.log("All cookies for localhost:", cookies);
+
+            // Reject with a meaningful error message
+            reject(new Error("CSRF token not found. Please ensure you are logged in and the cookie is set."));
+          });
+        }
       }
-    });
+    );
   });
 }
 

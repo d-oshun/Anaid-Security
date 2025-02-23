@@ -62,3 +62,5 @@ async function sendDataToWebApp(data) {
     document.getElementById("status").textContent = `Error: ${error.message}`;
   }
 }
+
+  

@@ -15,5 +15,6 @@ urlpatterns = [
    path('contact/', views.contact, name='contact'),
    path('extension_handler/', extension_handler, name='extension_handler'),
    path('signup/', UserSignupView.as_view(), name='signup'),
+   path('get-csrf-token/', get_csrf_token, name='get_csrf_token'),
 ]
 
