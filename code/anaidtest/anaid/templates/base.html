@@ -1,9 +1,11 @@
+<!-- this is the base file so the styling here is applied to each page to reuse the code -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anaid Security</title>
+    <!-- the styling for the website -->
     <style>
 
         * {
@@ -76,7 +78,6 @@
             padding-top: 80px;
         }
 
-
         footer {
             background-color: var(--black);
             color: var(--white);
@@ -98,8 +99,9 @@
 </head>
 <body>
     <ul>
+        <!-- our logo for the navigation bar -->
         <li><a href="/" class="logo">Anaid Security</a></li>
-
+<!-- the tabs for our navigation bar -->
         <div class="tabs">
             {% if user.is_authenticated %}
                 <li><a href="{% url 'logout' %}">Log Out</a></li>
@@ -118,7 +120,7 @@
         {% block content %}
         {% endblock %}
     </div>
-
+<!-- the footer for the website -->
     <footer>
         <p>&copy; 2025 Anaid Security. All rights reserved.</p>
     </footer>
