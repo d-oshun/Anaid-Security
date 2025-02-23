@@ -154,7 +154,8 @@ The Anaid security system separates and categories data under the labels “high
  
  # 2\. System Architecture  
  ## 2.1 System overview
-  Our system is separated into two main subsystems the web application and the chrome extension  *![](images/system.png) <br> Figure 2.1.1 System Overview Diagram* 
+  Our system is separated into two main subsystems the web application and the chrome extension<br>
+    *![](images/system.png) <br> Figure 2.1.1 System Overview Diagram* 
  #
 
  ## 2.2. Web Application
@@ -179,7 +180,7 @@ The chrome extension of another main frontend attached to the system, it enables
   Manifest.json is the systems extension configuration module, this module there to define the chrome extensions metadata and permissions ensuring that the systems configuration is correct. This configuration allows us access to the app store website to perform actions such as script injection for data scraping. 
   # 3\. High-Level Design 
   ## 3.1 System Components
-   Anaid Security system consists of interconnecting modules and components that enable scalable data collection, ensures secure user management, and  handles flexible data analysis while processing multiple input methods. 
+   Anaid Security system consists of interconnecting modules and components that enable scalable data collection, ensures secure user management, and  handles flexible data analysis while processing multiple input methods. <br>
     *![](images/component.png) <br>Figure 3.1.1 Component Diagram* 
 #
 
