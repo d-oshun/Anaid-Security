@@ -47,6 +47,11 @@ chrome.runtime.onMessage.addListener((message) => {
   console.log("Received message:", message.results);
   if (message.action === "displayResults") {
       const results = message.results;
+      // if (!results || !results.id) {
+      //     console.error("Invalid results data:", results);
+      //     alert("Failed to retrieve app details");
+      //     return;
+      // }
       console.log("Displaying results:", results);
       
       const resultsContainer = document.getElementById('results');
@@ -62,9 +67,16 @@ chrome.runtime.onMessage.addListener((message) => {
       if (furtherInfoButton) {
           furtherInfoButton.style.display = 'block';
           furtherInfoButton.addEventListener('click', () => {
-              const appId = parseInt(results.appId);
-              const appUrl = `http://localhost:8000/browse/${appId}`;
-              chrome.tabs.create({ url: appUrl });
+          //   if (!results.id) {
+          //     alert('App ID not found');
+          //     return;
+          // }
+          const appId = Number(results.id);
+          const appUrl = `http://localhost:8000/browse/${appId}`; // Use ID directly
+          chrome.tabs.create({ url: appUrl });
+              // const appId = parseInt(results.id);
+              // const appUrl = `http://localhost:8000/browse/${appId}`;
+              // chrome.tabs.create({ url: appUrl });
           });
       }
       

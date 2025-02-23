@@ -212,10 +212,11 @@ def extension_handler(request):
                     calculate_category_risk(the_cat)
 
                     response_data = {
-                        "appId": app_id,
-                        "appName": app_name,
-                        "appCategory": app_category,
-                        "appData": app_data,
+                        "id": app.id,
+                        "app_id": app_id,
+                        "app_name": app_name,
+                        "app_category": app_category,
+                        "app_data": app_data,
                         "risk_score": risk_score,
                         "rel_risk_score": rel_risk_score,
                     }
@@ -225,6 +226,7 @@ def extension_handler(request):
                     risk_score = calculate_risk_scores(app)
 
                     response_data = {
+                        "id": app.id,
                         "app_id": app_id,
                         "app_name": app_name,
                         "app_category": app_category,

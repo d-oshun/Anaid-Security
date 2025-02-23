@@ -19,9 +19,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     .then((response) => response.json())
     .then((data) => {
         console.log("Response received:", data);
+        if (!data.id) {
+          throw new Error("App ID missing in backend response");
+      }
         chrome.runtime.sendMessage({
             action: "displayResults",
             results: {
+                id : data.id,
                 appName: data.app_name,
                 appData: data.app_data,
                 riskScore: data.risk_score,

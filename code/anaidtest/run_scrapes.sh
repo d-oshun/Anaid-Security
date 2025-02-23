@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Define an array of website links (replace these with your actual URLs)
+#urls for all the top free and top paids apps in each category on the ios app store
 urls=(
   "https://apps.apple.com/us/charts/iphone/books-apps/6018?chart=top-free"
   "https://apps.apple.com/us/charts/iphone/books-apps/6018?chart=top-paid"
@@ -56,7 +56,7 @@ urls=(
   "https://apps.apple.com/us/charts/iphone/top-paid-games/6014"
 )
 
-# Loop over each URL and run the management command
+# goes through each url and runs the management command scrape_apps
 for url in "${urls[@]}"; do
     echo "Running: python manage.py scrapped_apps $url"
     python manage.py scrape_apps "$url"
