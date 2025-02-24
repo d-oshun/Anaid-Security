@@ -108,21 +108,26 @@ def webapp_scrape_handler(app_id, app_name, app_category, app_data):
 
 
 def calculate_risk_scores(app):
+    print(f"Calculating risk scores for {app.name}")
+
     app_data_counts = app.data.aggregate(
         high_count=Count('id', filter=Q(sensitivity='high')),
         med_count=Count('id', filter=Q(sensitivity='medium')),
         low_count=Count('id', filter=Q(sensitivity='low'))
     )
+    print(f"Data:", app.data)
     
     # Calculate the risk score (weights: high=3, medium=2, low=1)
     high_count = app_data_counts.get('high_count', 0)
     med_count = app_data_counts.get('med_count', 0)
     low_count = app_data_counts.get('low_count', 0)
 
+    print(f"High Count: {high_count}, Med Count: {med_count}, Low Count: {low_count}")
+
     risk_score = (high_count * 3) + (med_count * 2) + (low_count * 1)
+    print(f"Risk Score for {app.name}: {risk_score}")
     app.risk_score = risk_score
-    app.save()  # Save the calculated risk score to the app
-    
+    app.save()  # Save the calculated risk score to the app 
     return risk_score
 
 

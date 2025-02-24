@@ -229,10 +229,14 @@ def extension_handler(request):
                         "rel_risk_score": rel_risk_score
                     }
                 elif app:
+                    for data_item in app_data:
+                        data_obj, dat_created = Data.objects.get_or_create(name=data_item)
+                        app.data.add(data_obj)
+                        app.save()
 
                     rel_risk = calculate_rel_risk(app_name)
                     risk_score = calculate_risk_scores(app)
-
+                
                     response_data = {
                         "app_id": app_id,
                         "app_name": app_name,
