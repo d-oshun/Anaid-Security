@@ -179,7 +179,7 @@ function getCsrfToken() {
 
 function getCurrentAppId() {
   const app_id = document.querySelector('meta[name="apple:content_id"]')?.content;
-  return app_id;
+  return JSON.parse(app_id);
 }
       
 
