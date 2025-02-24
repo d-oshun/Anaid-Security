@@ -1,5 +1,5 @@
 //const csrf_token = "HOhy5F96yVj5dAzmISe0tf98a2ixHNvR";
-let currentAppId; 
+var currentAppId; 
 
 // Function to fetch the CSRF token
 document.getElementById("scrapeButton").addEventListener("click", async () => {
@@ -31,7 +31,7 @@ function scrapePage() {
 
   // fecthing the variables
   const appId = document.querySelector('meta[name="apple:content_id"]')?.content;
-  currentAppId = appId
+  currentAppId = appId;
   const appName = document.querySelector('h1.product-header__title')?.textContent.trim();
   const appCategory = document.querySelector('.information-list__item__definition a.link')?.textContent.trim();
   const appData = [];
@@ -76,11 +76,12 @@ chrome.runtime.onMessage.addListener((message) => {
       if (furtherInfoButton) {
           furtherInfoButton.style.display = 'block';
           furtherInfoButton.addEventListener('click', () => {
-              const app_id = getCurrentAppId();
-              const appUrl = `http://localhost:8000/browse/${app_id}`;
+              const c_app_id = parseInt(results.appId, 10);
+              const appUrl = `http://localhost:8000/browse/`;
               chrome.tabs.create({ url: appUrl });
           });
       }
+
       // Update the displayed data
       const nameElement = document.getElementById('appName');
       const riskElement = document.getElementById('riskScore'); 
@@ -177,17 +178,17 @@ function getCsrfToken() {
 }
 
 
-function getCurrentAppId() {
-  const app_id = document.querySelector('meta[name="apple:content_id"]')?.content;
-  return app_id;
-}
+// function getCurrentAppId() {
+//   const app_id = document.querySelector('meta[name="apple:content_id"]')?.content;
+//   return JSON.parse(app_id);
+// }
       
 
 async function addToProfile() {
   // getting the CSRF token
     const csrfToken = getCsrfToken();
 
-    const curr_app_id = getCurrentAppId();
+    const curr_app_id = currentAppId;
     if (!curr_app_id) {
       alert("App ID is missing or invalid. Please check the meta tag.");
       return;

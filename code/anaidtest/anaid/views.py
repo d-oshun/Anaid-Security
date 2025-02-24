@@ -178,8 +178,8 @@ def extension_handler(request):
         try:
             
             data = json.loads(request.body)
-            app_id = data.get("appId")
-            app_name = data.get("appName")
+            app_id = data.get("appId").strip()
+            app_name = data.get("appName").strip()
             app_category = data.get("appCategory")
             app_data = data.get("appData")
 
