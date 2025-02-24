@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anaid Security</title>
 
-
+<!-- the styling for the page -->
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -20,7 +20,7 @@
             padding: 0;
         }
 
-        .hero-section {
+        .index-section {
             background-color: #fbe7a1;
             color:black;
             padding: 0px;
@@ -29,23 +29,24 @@
             align-items: center;
             justify-content: space-between;
         }
-        .hero-image {
+
+        .index-image {
         flex: 1;
         display: flex;
-        justify-content: flex-start; /* Ensures image is fully left-aligned */
+        justify-content: flex-start; 
         }
 
-        .hero-content h1 {
+        .index-content h1 {
             font-size: 40px;
             font-weight: bold;
         }
 
-        .hero-content p {
+        .index-content p {
             font-size: 40px;
             margin-bottom: 20px;
         }
 
-        .cta-button {
+        .button {
             background-color: black;
             color: white;
             padding: 10px 20px;
@@ -66,6 +67,7 @@
             max-width: 800px;
             margin: auto;
         }
+
         .about-section {
         display: flex;
         align-items: left;
@@ -76,20 +78,19 @@
         margin: auto;
         }
 
-    .about-title {
-        flex: 1;
-        text-align: left;
-        font-size: 35px;
-        font-weight: bold;
-    }
+        .about-title {
+            flex: 1;
+            text-align: left;
+            font-size: 35px;
+            font-weight: bold;
+        }
 
-    .about-content {
-        flex: 2;
-        text-align: left;
-        font-size: 18px;
-        max-width: 800px;
-    }
-
+        .about-content {
+            flex: 2;
+            text-align: left;
+            font-size: 18px;
+            max-width: 800px;
+        }
 
         .promotion-section {
             display: flex;
@@ -108,89 +109,94 @@
             width: 100px;
             height: auto;
         }
+
         .app-title{
         flex: 1;
         text-align: left;
         font-size: 20px;
         font-weight: bold;
         }
+
         .search-app-section {
-      max-width: 1500px;
-      margin: 40px auto;
-      padding: 20px 80px;
-      border-radius: 8px;
-      text-align: left;
-    }
-    
-    .search-app-section h2 {
-      font-size: 28px;
-      margin-bottom: 10px;
-    }
-    
-    .search-app-section p {
-      font-size: 18px;
-      margin-bottom: 20px;
-    }
-    
-    .search-app-section form {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-    
-    .search-app-section form input[type="text"] {
-      flex: 1;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      font-size: 16px;
-    }
-    
-    .search-app-section form input[type="submit"] {
-      padding: 10px 20px;
-      background-color: black;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      font-size: 16px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
-    
-    .search-app-section form input[type="submit"]:hover {
-      background-color: #333;
-    }
-    
-    .app-detail-container {
-        max-width: 800px;
-        margin: 50px auto;
-        padding: 30px;
-        background-color: white;
+        max-width: 1500px;
+        margin: 40px auto;
+        padding: 20px 80px;
         border-radius: 8px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
-    .detail-item {
-        margin: 20px 0;
-        padding: 15px;
-        background-color: #f8f9fa;
-        border-radius: 5px;
-    }
-    .app-detail h1 {
-        color: black;
-        border-bottom: 2px solid #d4c2ef;
-        padding-bottom: 10px;
-        padding-left: 0px;
-    }
+        text-align: left;
+        }
+        
+        .search-app-section h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+        }
+        
+        .search-app-section p {
+        font-size: 18px;
+        margin-bottom: 20px;
+        }
+        
+        .search-app-section form {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        }
+        
+        .search-app-section form input[type="text"] {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+        }
+        
+        .search-app-section form input[type="submit"] {
+        padding: 10px 20px;
+        background-color: black;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        }
+        
+        .search-app-section form input[type="submit"]:hover {
+        background-color: #333;
+        }
+        
+        .app-detail-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-item {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .app-detail h1 {
+            color: black;
+            border-bottom: 2px solid #d4c2ef;
+            padding-bottom: 10px;
+            padding-left: 0px;
+        }
+
     </style>
 </head>
 
 <di>
-    <!-- Hero Section -->
-    <div class="hero-section">
-        <div class="hero-image">
+    <!-- the welcome section for the home page -->
+    <div class="index-section">
+        <div class="index-image">
             <img src="{% static 'images/hp-main-lady.png' %}" alt="Main Lady"  style="width: 650px; height: auto;">
         </div>
-        <div class="hero-content">
+        <div class="index-content">
             <p style="font-size: 20px;">
             <img src="{% static 'images/hp-security-logo.png' %}" alt="Main Lady"  style="width: 50px; height: auto;">
             Cyber Security Foundations
@@ -202,12 +208,12 @@
             <p>Security Awareness and Data Collection Transparency</p>
             <br>
             <br>
-            <a href="/signup/" class="cta-button">Sign Up</a>
-            <a href="/login/" class="cta-button">Log In</a>
+            <!-- links to sign up and login -->
+            <a href="/signup/" class="button">Sign Up</a>
+            <a href="/login/" class="button">Log In</a>
         </div>
     </div>
-
-    <!-- About Section -->
+<!-- short about us for the what Anaid Security -->
     <div class="about-section">
         <div class="about-title">
             <br>
@@ -217,7 +223,11 @@
             <br>
             <br>
             <p>
-                At Anaid Security, we believe in transparency and empowering users with the knowledge they need to make informed decisions about the apps they use. Our platform analyzes iOS App Store apps to reveal what kind of data they collect and how they handle your privacy. Using our risk assessment system, we calculate how risky an app is compared to others in its category, helping you understand potential privacy concerns at a glance. Our goal is to make data privacy clear, accessible, and trustworthy—so you can take control of your digital security with confidence.  
+                At Anaid Security, we believe in transparency and empowering users with the knowledge they need to make informed decisions about 
+                the apps they use. Our platform analyzes iOS App Store apps to reveal what kind of data they collect and how they handle your 
+                privacy. Using our risk assessment system, we calculate how risky an app is compared to others in its category, helping you 
+                understand potential privacy concerns at a glance. Our goal is to make data privacy clear, accessible, and trustworthy—so you can 
+                take control of your digital security with confidence.  
             </p> 
             <br>
             
@@ -226,8 +236,7 @@
             <p>__________________________________________________________________________________</p>
         </div>
     </div>
-
-    <!-- Promotion Section -->
+<!-- the values we promote -->
     <div class="promotion-section">
         <div class="promo-item">
             <img src="{% static 'images/hp-shield.png' %}" alt="Shield Icon" style="width: 200px; height: auto;">
@@ -251,7 +260,7 @@
         <br>
         <br>
     </div>
-
+<!-- this is a section for the user to input the url of an app they want to analyse -->
     <div class="search-app-section">
         <h2>Want to Analyze an App?</h2>
         <p>Paste the URL of the app you want to analyze into the box below. Make sure the URL is from the iOS App Store.</p>
@@ -262,7 +271,7 @@
         </form>
       </div>
     </div>
-   
+   <!-- if the data is successfully scrapped it will show the app name, category and data that it collects -->
     {% if scraped_data %}
     
 <div class="app-detail-container">
@@ -284,12 +293,13 @@
             {% endif %}
         </div>
         <div class="detail-item">
-            <a href="{% url 'app' app_id %}" class="cta-button">Further Info</a>
+            <!-- the option to see more info about the app -->
+            <a href="{% url 'app' app_id %}" class="button">Further Info</a>
         </div>
     </div>
     </div>
 
- {% endif %}
+{% endif %}
 
 </body>
 

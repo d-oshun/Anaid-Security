@@ -1,24 +1,24 @@
+<!-- this is the base file so the styling here is applied to each page to reuse the code -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anaid Security</title>
+    <!-- the styling for the website -->
     <style>
-        /* General Reset */
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        /* Color Palette */
         :root {
             --black: #000000;
             --white: #ffffff;
         }
 
-        /* Body Styling */
         body {
             font-family: Arial, sans-serif;
             background-color: var(--white);
@@ -26,7 +26,6 @@
             overflow-x: hidden;
         }
 
-        /* Navigation Bar */
         ul {
             list-style-type: none;
             margin: 0;
@@ -63,7 +62,6 @@
             transform: translateY(-5px);
         }
 
-        /* Logo Styling */
         .logo {
             font-size: 24px;
             font-weight: bold;
@@ -71,18 +69,15 @@
             text-decoration: none;
         }
 
-        /* Tabs Container */
         .tabs {
             display: flex;
             gap: 10px;
         }
 
-        /* Content Section */
         .content {
             padding-top: 80px;
         }
 
-        /* Footer */
         footer {
             background-color: var(--black);
             color: var(--white);
@@ -104,9 +99,9 @@
 </head>
 <body>
     <ul>
-        <!-- Logo on the left -->
+        <!-- our logo for the navigation bar -->
         <li><a href="/" class="logo">Anaid Security</a></li>
-
+<!-- the tabs for our navigation bar -->
         <div class="tabs">
             {% if user.is_authenticated %}
                 <li><a href="{% url 'logout' %}">Log Out</a></li>
@@ -125,7 +120,7 @@
         {% block content %}
         {% endblock %}
     </div>
-
+<!-- the footer for the website -->
     <footer>
         <p>&copy; 2025 Anaid Security. All rights reserved.</p>
     </footer>

@@ -2,6 +2,7 @@
 
 {% block content %}
 {% load static %}
+<!-- styling for the page -->
 <style>
     body {
         font-family: Arial, sans-serif;
@@ -10,6 +11,7 @@
         margin: 0;
         padding: 0;
     }
+
     .profile-section {
         color: black;
         padding: 20px;
@@ -17,40 +19,44 @@
         align-items: center;
         justify-content: left;
     }
+
     .profile-details {
         display: flex;
         align-items: center;
         gap: 20px;
     }
+
     .profile-icon {
         width: 80px;
         height: 80px;
         border-radius: 50%;
     }
+
     .profile-info h1, .profile-info h2 {
         margin: 0;
         padding: 0;
     }
+
     select {
         padding: 8px;
         border: 1px solid #ccc;
     }
-        .profile-apps-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 20px;
-        font-family: 'Arial', sans-serif;
-        }
-        /* App List */
-        .app-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        justify-content: center;
+
+    .profile-apps-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
     }
 
-    /* App Card */
-    .app-card {
+    .app-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    }
+
+    .app-box {
         border: 1px solid #ddd;
         border-radius: 8px;
         padding: 20px;
@@ -60,54 +66,43 @@
         background-color: #ffffff;
     }
 
-    .app-card:hover {
+    .app-box:hover {
         transform: translateY(-5px);
     }
 
-    .app-card h2 {
+    .app-box h2 {
         font-size: 1.5rem;
         color: black;
         margin-top: 0;
     }
 
-    .app-card p {
+    .app-box p {
         margin: 5px 0;
         font-size: 1rem;
         color: #333;
     }
 
-    /* Style for app links */
-.app-link {
-    color: #fbe7a1; /* Set default text color */
-    border-bottom: 2px solid #fbe7a1; /* Add an #fbe7a1 underline */
-}
-
-/* Change color when link is visited */
-.app-link:visited {
-    color: #fbe7a1;
-    border-bottom: 2px solid #fbe7a1;
-}
-
-/* Change color when link is hovered */
-.app-link:hover {
-    color: black;
-    border-bottom: 2px solid black;
-}
-
-/* Change color when link is active (clicked) */
-.app-link:active {
-    color: #fbe7a1;
-    border-bottom: 2px solid #fbe7a1;
-}
-    .not-logged-in {
-        text-align: center;
-        margin: 50px auto;
+    .app-link {
+        color: #fbe7a1; 
+        border-bottom: 2px solid #fbe7a1; 
     }
-    .not-logged-in img {
-        width: 300px;
-        margin-bottom: 20px;
+
+    .app-link:visited {
+        color: #fbe7a1;
+        border-bottom: 2px solid #fbe7a1;
     }
-    .login-btn {
+
+    .app-link:hover {
+        color: black;
+        border-bottom: 2px solid black;
+    }
+
+    .app-link:active {
+        color: #fbe7a1;
+        border-bottom: 2px solid #fbe7a1;
+    }
+
+    .login-button {
         display: inline-block;
         padding: 10px 20px;
         background-color: black;
@@ -116,14 +111,17 @@
         font-size: 18px;
         transition: 0.3s;
     }
-    .login-btn:hover {
+
+    .login-button:hover {
         background-color: white;
         color: black;
         border: 2px solid black;
     }
+
     .filter-section {
         padding-left: 45px;
     }
+
     .filter-section label {
         font-weight: bold;
         color: white;
@@ -131,24 +129,27 @@
         margin-right: 10px;
         padding: 7px;
     }
+
     .filter-section select {
         padding: 8px;
         border-radius: 0px;
         border: 1px solid #ccc;
     }
+
     .filter-section input[type="text"] {
         padding: 8px;
         border-radius: 0px;
         border: 1px solid #ccc;
         margin-right: 10px;
     }
-</style>
 
+</style>
+<!-- title of the page -->
 <h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Profile</h1>
 <br>
-{% if user.is_authenticated %}
 <div class="profile-section">
     <div class="profile-details">
+        <!-- displays a profile picture along with the users name and email -->
         <img src="{% static 'images/profile-icon.png' %}" alt="Icon" style="width: 250px; height: auto" class="profile-icon">
         <div class="profile-info">
             <h1>{{ user.first_name }} {{ user.last_name }}</h1>
@@ -158,6 +159,7 @@
 </div>
 
 <br>
+<!-- allows the user to filter through their apps, by name or category -->
 <div class="filter-section">
     <div class="filter-section">
         <label for="search-input">Search Apps:</label>
@@ -173,10 +175,11 @@
 </div>
 
 <br>
-<div class="profile-apps-container">
+<!-- shows all the apps attached to the users profile in boxes and has links to their further info pages -->
+<div class="profile-apps-section">
 <div class="app-list">
     {% for app in user_apps %}
-        <div class="app-card" data-category="{{ app.category.id }}">
+        <div class="app-box" data-category="{{ app.category.id }}">
             <a href="{% url 'app' app.id %}" class="app-link">
                 <h2>{{ app.name }}</h2>
             </a>
@@ -194,6 +197,7 @@
             </b></p>
         </div>
     {% empty %}
+    <!-- displays this if the user hasntlinked any apps yet -->
         <p>No apps linked to your profile yet.</p>
     {% endfor %}
 </div>
@@ -201,33 +205,26 @@
 <br>
 </div>
 
+<!-- this function allows us to filter through teh apps by only showing apps that have the same category
+ as the category the user has selected and allows us to search the name of apps and apps with the same letters 
+ in that order will be filtered our immediately -->
 <script>
     function filterApps() {
         const selectedCategory = document.getElementById('category-toggle').value;
         const searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
-        const appCards = document.querySelectorAll('.app-card');
+        const appboxs = document.querySelectorAll('.app-box');
 
-        appCards.forEach(card => {
-            const categoryMatch = selectedCategory === 'all' || card.getAttribute('data-category') === selectedCategory;
-            const appName = card.querySelector('h2').textContent.trim().toLowerCase();
+        appboxs.forEach(box => {
+            const categoryMatch = selectedCategory === 'all' || box.getAttribute('data-category') === selectedCategory;
+            const appName = box.querySelector('h2').textContent.trim().toLowerCase();
             const searchMatch = appName.includes(searchTerm);
 
-            card.style.display = (categoryMatch && searchMatch) ? 'block' : 'none';
+            box.style.display = (categoryMatch && searchMatch) ? 'block' : 'none';
         });
     }
 
-    // Event Listeners
     document.getElementById('category-toggle').addEventListener('change', filterApps);
     document.getElementById('search-input').addEventListener('input', filterApps);
 </script>
-
-{% else %}
-<div class="not-logged-in">
-    <img src="https://via.placeholder.com/300" alt="Not Logged In">
-    <h2>You're not logged in</h2>
-    <p>Please log in to view your profile.</p>
-    <a href="{% url 'login' %}" class="login-btn">Log In</a>
-</div>
-{% endif %}
 
 {% endblock %}

@@ -1,14 +1,16 @@
 {% extends 'base.html' %}
 
 {% block content %}
+<!-- styling for the page  -->
 <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #d4c2ef;
-            color: black;
-            margin: 0;
-            padding: 0;
-        }
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #d4c2ef;
+        color: black;
+        margin: 0;
+        padding: 0;
+    }
+
     h1 {
         font-size: 2rem;
         color: black;
@@ -16,7 +18,7 @@
         padding-left: 50px;
     }
 
-    .app-detail-container {
+    .app-section {
         max-width: 800px;
         margin: 50px auto;
         padding: 30px;
@@ -25,63 +27,65 @@
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     }
 
-    .app-detail h1 {
+    .app-details h1 {
         color: black;
         border-bottom: 2px solid #d4c2ef;
         padding-bottom: 10px;
         padding-left: 0px;
     }
 
-    .detail-item {
+    .info {
         margin: 20px 0;
         padding: 15px;
         background-color: #f8f9fa;
         border-radius: 5px;
     }
 
-    .navigation {
+    .back {
     margin-top: 20px;
     text-align: center;
     margin-bottom: 20px;
-}
+    }
 
-.navigation a {
-    display: inline-block;
-    background-color: black;
-    color: white;
-    padding: 10px 20px;
-    text-decoration: none;
-    border: 2px solid black;
-    transition: all 0.3s ease;
-}
+    .back a {
+        display: inline-block;
+        background-color: black;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border: 2px solid black;
+        transition: all 0.3s ease;
+    }
 
-.navigation a:hover {
-    background-color: white;
-    color: black;
-    border: 2px solid black;
-}
+    .back a:hover {
+        background-color: white;
+        color: black;
+        border: 2px solid black;
+    }
 
 
-.app-button button {
-    background-color:#d4c2ef; 
-    color: black;
-    font-weight: bold;
-    border: none;
-    padding: 10px 20px; 
-    border-radius: 5px; 
-    cursor: pointer; 
-    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transition */
-}
+    .app-button button {
+        background-color:#d4c2ef; 
+        color: black;
+        font-weight: bold;
+        border: none;
+        padding: 10px 20px; 
+        border-radius: 5px; 
+        cursor: pointer; 
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
 
-.app-button button:hover {
-    background-color: black; 
-    color: white;
-    transform: scale(1.05); 
-}
-.chart-container {
+    .app-button button:hover {
+        background-color: black; 
+        color: white;
+        transform: scale(1.05); 
+    }
+
+    .chart-section {
         max-width: 500px;
         margin: 20px auto;
     }
+
     .risk-tip {
         padding: 15px;
         border-radius: 5px;
@@ -97,32 +101,34 @@
     ul li {
         margin: 8px 0;
     }
-    
+        
 
 </style>
 
 <h1>Further App Info</h1>
 
-<div class="app-detail-container">
-    <div class="app-detail">
+<!-- the box for all the further info about the app -->
+<div class="app-section">
+    <!-- shows app name as a big title -->
+    <div class="app-details">
         <h1>{{ app.name }}</h1>
-        
-        <div class="detail-item">
+        <!-- shows the info as small sections -->
+        <div class="info">
             <h3>Category</h3>
             <p>{{ app.category.name }}</p>
         </div>
 
-        <div class="detail-item">
+        <div class="info">
             <h3>Risk Score</h3>
             <p>{{ app.risk_score }}</p>
         </div>
 
-        <div class="detail-item">
+        <div class="info">
             <h3>Risk Temperature</h3>
             <p>{{ app.rel_risk_score }}</p>
         </div>
-
-        <div class="detail-item">
+<!-- this is based off the risk score, to show the reader high medium or low risk clearly -->
+        <div class="info">
             <p> <b><h3>Privacy Risk </h3>
                 {% if app.risk_score >= 18 %}
                 <span style="color: #e05e47;">high-risk</span>
@@ -133,8 +139,8 @@
                 {% endif %}
             </b></p>
         </div>
-
-        <div class="detail-item">
+<!-- list of the info collected but it also checks the db for the sensitivity of all the data -->
+        <div class="info">
             <h3>Data Collected</h3>
             
             {% if app.data.all %}
@@ -146,16 +152,19 @@
             {% endif %}
         </div>
     </div>
-    <div class="detail-item">
+    <!-- pie chart to dissplay the data collected -->
+    <div class="info">
         <h3>Data Sensitivity Distribution</h3>
         <br>
+        <!-- if statement for the case of no data collected -->
         {% if data_counts.uncategorized == 0 and data_counts.low == 0 and data_counts.medium == 0 and data_counts.high == 0 %}
             <p>This app does not collect any data, so no chart is available.</p>
         {% else %}
-            <div class="chart-container">
+            <div class="chart-section">
                 <canvas id="dataPieChart"></canvas>
             </div>
         <p>
+            <!-- description of the data categories to help the user -->
             <b>To help you better understand this pie chart you can read a short description of each data category below:<br></b>
             <br>
             <u>Uncategorised Data</u> refers to information that doesn’t fall into predefined sensitivity categories or 
@@ -175,7 +184,8 @@
         {% endif %}
     </div>
 
-<div class="detail-item">
+<div class="info">
+    <!-- static fill in the blanks type of risk explaination -->
     <h3>Risk Explanation</h3>
     <p style="margin-top: 15px; font-size: 0.9em;">
         Just to know, the risk of {{ app.name }} is calculated based on the following criteria:<br><br>
@@ -185,9 +195,10 @@
     </p>
     <br>
     <p>
+        <!-- into into the risk explaination -->
         In the case of {{ app.name }}, it has a <b>base risk score of {{ app.risk_score }}</b> and 
         <b>risk temperature of {{ app.rel_risk_score }}</b>. 
-        
+        <!-- checks how high or low the risk score is to tell the user how to interpret the score -->
         {# Risk Score Evaluation #}
         {% if app.risk_score >= 18 %}
         This means it's a <span style="color: #e05e47;">high-risk application</span> that collects significant amounts of sensitive data.
@@ -199,35 +210,39 @@
     </p>
 <br>
 <p>
+    <!-- uses the risk temperature to assees what explaination to give out depending on how high or low it is a different output is given -->
     {{ app.name }}'s Risk Temperature of <b>{{ app.rel_risk_score }}</b> represents its relative risk position within the {{ app.category.name }} category. This score shows it has a
     {% if app.rel_risk_score >= 70 %}
 
-    <b>High Risk Temperature</b> (Top 30% of category).
+    <b>High Risk Temperature</b>.
     {{ app.name }}'s  risk profile is significantly higher than the category average.
-    More risky than approximately {{ app.rel_risk_score|floatformat:0 }}% of {{ app.category.name }} apps.
+    More risky than approximately {{ app.rel_risk_score|floatformat:0 }}% of apps in the {{ app.category.name }} category.
     Users should exercise extreme caution and carefully review all permissions
 
     {% elif app.rel_risk_score >= 50 %}
 
-    <b>Medium Risk Temperature</b> (Middle 50% of category).
+    <b>Medium Risk Temperature</b>.
     {{ app.name }}'s risk profile is close to or above the category average.
-    More risky than approximately {{ app.rel_risk_score|floatformat:0 }}% of {{ app.category.name }} apps.
+    More risky than approximately {{ app.rel_risk_score|floatformat:0 }}% of apps in the {{ app.category.name }} category.
     Users should still review permissions and privacy practices thoroughly
 
     {% else %}
 
-    <b>Low Risk Temperature</b> (Bottom 50% of category).
+    <b>Low Risk Temperature</b>.
     {{ app.name }}'s risk profile is lower than most in its category.
-    More risky than approximately {{ app.rel_risk_score|floatformat:0 }}% of {{ app.category.name }} apps.
+    More risky than approximately {{ app.rel_risk_score|floatformat:0 }}% of apps in the {{ app.category.name }} category.
     While lower risk, users should still verify permissions are appropriate
     {% endif %}
     <br><br>
+    <!-- small explaination of risk temperature for the user -->
    <i> <small>(Risk Temperature explanation: Scores (0-100) show where this app's risk score falls relative to others in 
     its category. Calculated using standard deviations from category mean, normalized to a 0-100 scale where 50 = category average.)</small>
 </i>
 </p>
 <br>
 <p>
+    <!-- this section goes through all the types of data that was collected what they actually mean, only the data collected for the app will actually be 
+     output to the user -->
     From the risk assessment we can gather that {{ app.name }} collects:<br><br>
     
     {% if data_counts.high > 0 %}
@@ -238,7 +253,8 @@
                 {% if data.name == "Health & Fitness" %}
                     <span style="font-size: 0.9em;"> is both data collected about your health and fitness like medical data, clinical health records, movement disorders,exercise data or any other user provided health or medical data. </span>
                 {% elif data.name == "Sensitive Info" %}
-                    <span style="font-size: 0.9em;"> can be a range of different data collected about you such as racial or ethnic data, sexual orientation, pregnancy or childbirth information, disability, religious or philosophical beliefs and many more.</span>
+                    <span style="font-size: 0.9em;"> can be a range of different data collected about you such as racial or ethnic data, sexual 
+                        orientation, pregnancy or childbirth information, disability, religious or philosophical beliefs and many more.</span>
                 {% endif %}<br>
             {% endif %}
         {% endfor %}
@@ -253,19 +269,25 @@
                 {% if data.name == "Purchases" %}
                     <span style="font-size: 0.9em;"> include an account’s or your individual’s purchases or purchase tendencies</span>
                 {% elif data.name == "Location" %}
-                    <span style="font-size: 0.9em;"> comes in two forms a precise and coarse version. If precise data is collected it'll involve the exact location of the user or device using a latitude and longitude with three or more decimal places. If coarse data is collected only the approximate location is recorded. This is why you have to be sure on what location data you're giving out</span>
+                    <span style="font-size: 0.9em;"> comes in two forms a precise and coarse version. If precise data is collected it'll involve the 
+                        exact location of the user or device using a latitude and longitude with three or more decimal places. If coarse data is 
+                        collected only the approximate location is recorded. This is why you have to be sure on what location data you're giving out</span>
                 {% elif data.name == "Financial Info" %}
-                    <span style="font-size: 0.9em;"> records your payment info like the form of payment, payment card number, or bank account number as well as other info such as your salary, income, assets, debts, or any other financial information </span>
+                    <span style="font-size: 0.9em;"> records your payment info like the form of payment, payment card number, or bank account number 
+                        as well as other info such as your salary, income, assets, debts, or any other financial information </span>
                     {% elif data.name == "Search History" %}
                     <span style="font-size: 0.9em;"> only records information about searches performed in the app</span>
                     {% elif data.name == "Contacts" %}
                     <span style="font-size: 0.9em;"> is a list of contacts in the user’s phone, address book, or social graph</span>
                 {% elif data.name == "User Content" %}
-                    <span style="font-size: 0.9em;"> collects quite a lot of data like subject line, sender, recipients, and contents of the email or message, the user’s photos, videos, voice or sound recordings and any other user-generated content</span>
+                    <span style="font-size: 0.9em;"> collects quite a lot of data like subject line, sender, recipients, and contents of the email 
+                        or message, the user’s photos, videos, voice or sound recordings and any other user-generated content</span>
                 {% elif data.name == "Browsing History" %}
                     <span style="font-size: 0.9em;"> collects information about content the user has viewed that is not part of the app, such as websites</span>
                 {% elif data.name == "Usage Data" %}
-                    <span style="font-size: 0.9em;"> is usually data collected to help improve the apps performance such as app launches, taps, clicks, scrolling information, music listening data, video views, saved place in a game, video, or song, or other information about how the user interacts with the app</span>
+                    <span style="font-size: 0.9em;"> is usually data collected to help improve the apps performance such as app launches, taps, 
+                        clicks, scrolling information, music listening data, video views, saved place in a game, video, or song, or other information 
+                        about how the user interacts with the app</span>
                 {% endif %}<br>
             {% endif %}
         {% endfor %}
@@ -278,16 +300,20 @@
             {% if data.sensitivity == 'low' %}
                 • <u>{{ data.name }}</u>
                 {% if data.name == "Diagnostics" %}
-                    <span style="font-size: 0.9em; "> are data like crash logs, launch time, hang rate, or energy use as well as any other data collected for the purposes of measuring technical diagnostics related to the app</span>
+                    <span style="font-size: 0.9em; "> are data like crash logs, launch time, hang rate, or energy use as well as any other data collected
+                         for the purposes of measuring technical diagnostics related to the app</span>
                 {% elif data.name == "Contact Info" %}
-                    <span style="font-size: 0.9em;"> can be anything from you first or last name, email address, phone number,home address, physical address, or mailing address or any other information that can be used to contact the user outside the app </span>
+                    <span style="font-size: 0.9em;"> can be anything from you first or last name, email address, phone number,home address, physical 
+                        address, or mailing address or any other information that can be used to contact the user outside the app </span>
                 {% elif data.name == "Identifiers" %}
-                    <span style="font-size: 0.9em; "> is data like your screen name, handle, account ID, assigned user ID, customer number, or other user- or account-level ID that can be used to identify a particular user or account</span>
+                    <span style="font-size: 0.9em; "> is data like your screen name, handle, account ID, assigned user ID, customer number, or other 
+                        user- or account-level ID that can be used to identify a particular user or account</span>
                 {% endif %}<br>
             {% endif %}
         {% endfor %}
     {% endif %}
     </p>
+    <!-- reminder wornings at the bottom of the page before the user can add the app to their profile  -->
     <div class="risk-tip">
         {% if data_counts.high > 0 %}
         <b>Important Note:</b> This app collects <b>Special Category Data</b> including 
@@ -303,20 +329,22 @@
     </div>
 </div>
 
-
+<!-- adds an app to the users profile -->
     <div class="app-button">
         <button onclick="addToProfile('{{ app.id }}')">Add to Profile</button>
     </div>
 </div>
 
-<div class="navigation">
+<!-- back button to go to browse all apps -->
+<div class="back">
     <a href="{% url 'browse' %}" class="back-link">Back to All Apps</a>
 </div>
 
 
+<!-- the javascript function to add the appid to the users profile -->
 <script>
     function addToProfile(appId) {
-        fetch(`/add_app/${appId}/`, {  // Ensure this matches the URL pattern
+        fetch(`/add_app/${appId}/`, { 
             method: 'POST',
             headers: {
                 'X-CSRFToken': '{{ csrf_token }}',
@@ -335,10 +363,11 @@
     }
 </script>
 
+<!-- the script used to display the pie chart -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+<!-- organises the data collected into their sections and gives the colours to the pie chart -->
 <script>
-    // Render the pie chart
     document.addEventListener('DOMContentLoaded', function() {
         const ctx = document.getElementById('dataPieChart').getContext('2d');
         new Chart(ctx, {

@@ -1,138 +1,130 @@
 {% extends 'base.html' %}
 
 {% block content %}
-
+<!-- styling for the page -->
 <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #d4c2ef;
-            color: black;
-            margin: 0;
-            padding: 0;
-        }
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #d4c2ef;
+    color: black;
+    margin: 0;
+    padding: 0;
+    }
 
     .browse-apps-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 20px;
-        font-family: 'Arial', sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
     }
 
     h1 {
-        font-size: 2rem;
-        color: black;
-        margin-bottom: 20px;
+    font-size: 2rem;
+    color: black;
+    margin-bottom: 20px;
     }
 
-    /* Filter Section */
     .filter-section {
-        margin-bottom: 20px;
+    margin-bottom: 20px;
     }
 
     .filter-section label {
-        font-weight: bold;
-        color: white;
-        background-color: black;
-        margin-right: 10px;
-        padding: 7px;
+    font-weight: bold;
+    color: white;
+    background-color: black;
+    margin-right: 10px;
+    padding: 7px;
     }
 
     .filter-section select {
-        padding: 8px;
-        border-radius: 0px;
-        border: 1px solid #ccc;
+    padding: 8px;
+    border-radius: 0px;
+    border: 1px solid #ccc;
     }
 
-    /* App List */
     .app-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
     }
 
-    /* App Card */
-    .app-card {
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        padding: 20px;
-        padding-right: 50px;
-        width: calc(33.333% - 40px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        transition: transform 0.2s;
-        background-color: #ffffff;
+    .app-box {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    padding-right: 50px;
+    width: calc(33.333% - 40px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+    background-color: #ffffff;
     }
 
-    .app-card:hover {
-        transform: translateY(-5px);
+    .app-box:hover {
+    transform: translateY(-5px);
     }
 
-    .app-card h2 {
-        font-size: 1.5rem;
-        color: black;
-        margin-top: 0;
+    .app-box h2 {
+    font-size: 1.5rem;
+    color: black;
+    margin-top: 0;
     }
 
-    .app-card p {
-        margin: 5px 0;
-        font-size: 1rem;
-        color: #333;
+    .app-box p {
+    margin: 5px 0;
+    font-size: 1rem;
+    color: #333;
     }
 
-    /* Style for app links */
-.app-link {
-    color: #fbe7a1; /* Set default text color */
-    border-bottom: 2px solid #fbe7a1; /* Add an #fbe7a1 underline */
-}
+    .app-link {
+    color: #fbe7a1; 
+    border-bottom: 2px solid #fbe7a1;
+    }
 
-/* Change color when link is visited */
-.app-link:visited {
+    .app-link:visited {
     color: #fbe7a1;
     border-bottom: 2px solid #fbe7a1;
-}
+    }
 
-/* Change color when link is hovered */
-.app-link:hover {
+    .app-link:hover {
     color: black;
     border-bottom: 2px solid black;
-}
+    }
 
-/* Change color when link is active (clicked) */
-.app-link:active {
+    .app-link:active {
     color: #fbe7a1;
     border-bottom: 2px solid #fbe7a1;
-}
+    }
 
-.app-button button {
-    background-color:#fbe7a1 ; /* Orange background */
-    color: black; /* Black text */
-    font-weight: bold; /* Make text bold */
-    border: none; /* Remove default border */
-    padding: 10px 20px; /* Add padding for better spacing */
-    border-radius: 5px; /* Rounded corners */
-    cursor: pointer; /* Show pointer on hover */
-    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transition */
-}
+    .app-button button {
+    background-color:#fbe7a1 ; 
+    color: black; 
+    font-weight: bold; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease; 
+    }
 
-.app-button button:hover {
+    .app-button button:hover {
     background-color: black; 
     color: white;
     transform: scale(1.05); 
-}
-.filter-section input[type="text"] {
-        padding: 8px;
-        border-radius: 0px;
-        border: 1px solid #ccc;
-        margin-right: 10px;
+    }
+    .filter-section input[type="text"] {
+    padding: 8px;
+    border-radius: 0px;
+    border: 1px solid #ccc;
+    margin-right: 10px;
     }
 
 </style>
-
+<!-- title for the page -->
 <div class="browse-apps-container">
     <h1>Browse Apps</h1>
     <br>
-
-    <!-- Filter Section -->
+<!-- allows the user to filter the apps by category and by name, when searching by name will filter immediately -->
     <div class="filter-section">
         <label for="search-input">Search Apps:</label>
     <input type="text" id="search-input" placeholder="Enter app name...">
@@ -145,11 +137,11 @@
             {% endfor %}
         </select>
     </div>
-
-    <!-- App List -->
+<!-- all the apps are displayed in boxes with the name, risk, temperature, and a caution
+ and if the name if cliked the users are brought to the further info page.  -->
     <div class="app-list">
         {% for app in apps %}
-    <div class="app-card" data-category="{{ app.category.id }}">
+    <div class="app-box" data-category="{{ app.category.id }}">
 
         <a href="{% url 'app' app.id %}" class="app-link">
             <h2>{{ app.name }}</h2>
@@ -166,6 +158,7 @@
         <span style="color: #89df64;">lower-risk</span>
         {% endif %}
     </b></p>
+    <!-- theres also the option to add the app to the users profile however this is only possible when the user is logged in -->
         <div class="app-button">
         <button onclick="addToProfile('{{ app.id }}')">Add to Profile</button>
     </div>
@@ -175,9 +168,10 @@
     </div>
 </div>
 
+<!-- this allows us to add the app id to the users profile so that this info can be displayed on the profile -->
 <script>
     function addToProfile(appId) {
-        fetch(`/add_app/${appId}/`, {  // Ensure this matches the URL pattern
+        fetch(`/add_app/${appId}/`, { 
             method: 'POST',
             headers: {
                 'X-CSRFToken': '{{ csrf_token }}',
@@ -196,24 +190,27 @@
     }
 </script>
 
+<!-- this function allows us to filter through teh apps by only showing apps that have the same category
+ as the category the user has selected and allows us to search the name of apps and apps with the same letters 
+ in that order will be filtered our immediately  -->
 <script>
-    // Combined Filter Function
     function filterApps() {
         const selectedCategory = document.getElementById('category-toggle').value;
         const searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
-        const appCards = document.querySelectorAll('.app-card');
+        const appboxs = document.querySelectorAll('.app-box');
 
-        appCards.forEach(card => {
-            const categoryMatch = selectedCategory === 'all' || card.getAttribute('data-category') === selectedCategory;
-            const appName = card.querySelector('h2').textContent.trim().toLowerCase();
+        appboxs.forEach(box => {
+            const categoryMatch = selectedCategory === 'all' || box.getAttribute('data-category') === selectedCategory;
+            const appName = box.querySelector('h2').textContent.trim().toLowerCase();
             const searchMatch = appName.includes(searchTerm);
 
-            card.style.display = (categoryMatch && searchMatch) ? 'block' : 'none';
+            box.style.display = (categoryMatch && searchMatch) ? 'block' : 'none';
         });
     }
 
-    // Event Listeners
     document.getElementById('category-toggle').addEventListener('change', filterApps);
     document.getElementById('search-input').addEventListener('input', filterApps);
 </script>
+
+
 {% endblock %}

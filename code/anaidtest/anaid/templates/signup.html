@@ -3,8 +3,8 @@
 {% block content %}
 {% load static %}
 
+<!-- styling for the page -->
 <style>
-    /* General Styles */
     body {
         font-family: 'Arial', sans-serif;
         background-color: white;
@@ -12,6 +12,7 @@
         margin: 0;
         padding: 0;
     }
+
     .signup-section {
         color: black;
         padding-left: 100px;
@@ -20,11 +21,13 @@
         align-items: center;
         justify-content: space-between;
     }
+
     .signup-image {
         flex: 1;
         display: flex;
         justify-content: flex-end;
     }
+
     .signup-container {
         max-width: 400px;
         margin: 50px auto;
@@ -33,6 +36,7 @@
         border-radius: 8px;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     }
+
     h1 {
         font-size: 2rem;
         color: black;
@@ -40,6 +44,7 @@
         text-align: left;
         margin-bottom: 10px;
     }
+
     h2 {
         font-size: 1.5rem;
         color: black;
@@ -47,22 +52,26 @@
         text-align: center;
         margin-bottom: 20px;
     }
-    .form-group {
+
+    .form-box {
         margin-bottom: 15px;
     }
-    .form-group input {
+
+    .form-box input {
         width: 100%;
         padding: 10px;
         border: 1px solid #ccc;
         border-radius: 5px;
         font-size: 1rem;
     }
+
     .error-message {
         color: #8862c0;
         font-size: 0.9rem;
         margin-top: 5px;
     }
-    .btn-signup {
+
+    .signup-button {
         width: 100%;
         padding: 10px;
         background-color: black;
@@ -72,7 +81,7 @@
         font-size: 1rem;
         cursor: pointer;
     }
-    .btn-signup:hover {
+    .signup-button:hover {
         background-color: white;
         color: black;
     }
@@ -88,7 +97,7 @@
         text-decoration: underline;
     }
 </style>
-
+<!-- title of the page -->
 <h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sign Up</h1>
 <div class="signup-section">
     <div class="signup-container">
@@ -98,53 +107,53 @@
             {% csrf_token %}
             {{ form.non_field_errors }}
 
-            <!-- First Name -->
-            <div class="form-group">
+            <!-- their first name -->
+            <div class="form-box">
                 {{ form.first_name }}
                 {% if form.first_name.errors %}
                     <div class="error-message">{{ form.first_name.errors.0 }}</div>
                 {% endif %}
             </div>
 
-            <!-- Last Name -->
-            <div class="form-group">
+            <!-- their last name -->
+            <div class="form-box">
                 {{ form.last_name }}
                 {% if form.last_name.errors %}
                     <div class="error-message">{{ form.last_name.errors.0 }}</div>
                 {% endif %}
             </div>
 
-            <!-- Email -->
-            <div class="form-group">
+            <!-- enter the email for their account-->
+            <div class="form-box">
                 {{ form.email }}
                 {% if form.email.errors %}
                     <div class="error-message">{{ form.email.errors.0 }}</div>
                 {% endif %}
             </div>
 
-            <!-- Password -->
-            <div class="form-group">
+            <!-- enters their password that has to be at least 8 digits long -->
+            <div class="form-box">
                 {{ form.password1 }}
                 {% if form.password1.errors %}
                     <div class="error-message">{{ form.password1.errors.0 }}</div>
                 {% endif %}
             </div>
 
-            <!-- Confirm Password -->
-            <div class="form-group">
+            <!-- comfirms their password -->
+            <div class="form-box">
                 {{ form.password2 }}
                 {% if form.password2.errors %}
                     <div class="error-message">{{ form.password2.errors.0 }}</div>
                 {% endif %}
             </div>
 
-            <!-- Sign Up Button -->
-            <button type="submit" class="btn-signup">Sign Up</button>
+            <!-- sign up button to complete the form -->
+            <button type="submit" class="signup-button">Sign Up</button>
         </form>
-
+<!-- link to login incase user already has an account -->
         <p>Already have an account? <a href="{% url 'login' %}">Log in here</a>.</p>
     </div>
-
+<!-- image for the signup page -->
     <div class="signup-image">
         <img src="{% static 'images/s-main-lady.png' %}" alt="Main Lady" style="width: 650px; height: auto;">
     </div>

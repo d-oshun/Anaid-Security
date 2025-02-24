@@ -13,7 +13,7 @@
         text-align: center;
     }
 
-    .hero-section {
+    .work-section {
         display: flex;
         flex-direction: column;
         align-items: left;
@@ -22,7 +22,7 @@
         margin: auto;
     }
 
-    .hero-title {
+    .work-title {
         font-size: 2rem;
         font-weight: bold;
         text-align: left;
@@ -30,7 +30,7 @@
         padding-bottom: 20px;
     }
 
-    .hero-content {
+    .work-content {
         text-align: left;
         font-size: 18px;
         max-width: 8000px;
@@ -65,7 +65,7 @@
         background-color: white;
         text-align: left;
         display: flex;
-        gap: 20px; /* Space between rectangles */
+        gap: 20px; 
     }
 
     .q2-title {
@@ -78,42 +78,42 @@
     }
 
     .risk-rectangle1 {
-        background-color: #e05e47; /* White background for rectangles */
-        border: 1px solid #ccc; /* Light border */
-        border-radius: 10px; /* Rounded corners */
+        background-color: #e05e47; 
+        border: 1px solid #ccc; 
+        border-radius: 10px; 
         padding: 20px;
-        flex: 1; /* Equal width for all rectangles */
+        flex: 1; 
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
     }
 
     .risk-rectangle2 {
-        background-color: #ffbd59; /* White background for rectangles */
-        border: 1px solid #ccc; /* Light border */
-        border-radius: 10px; /* Rounded corners */
+        background-color: #ffbd59; 
+        border: 1px solid #ccc; 
+        border-radius: 10px; 
         padding: 20px;
-        flex: 1; /* Equal width for all rectangles */
+        flex: 1; 
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
     }
 
     .risk-rectangle3 {
-        background-color: #89df64; /* White background for rectangles */
-        border: 1px solid #ccc; /* Light border */
-        border-radius: 10px; /* Rounded corners */
+        background-color: #89df64; 
+        border: 1px solid #ccc; 
+        border-radius: 10px; 
         padding: 20px;
-        flex: 1; /* Equal width for all rectangles */
+        flex: 1; 
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
     }
 
     .risk-title {
@@ -125,7 +125,7 @@
     .risk-description {
         padding: 20px;
         font-size: 1rem;
-        color: black; /* Slightly muted text color */
+        color: black; 
     }
 
     .q3-title {
@@ -157,16 +157,19 @@
     }
 </style>
 
-<!-- Title Above Content -->
-<div class="hero-title">
+<!-- title for the page -->
+<div class="work-title">
     How it Works
 </div>
-
-<div class="hero-section">
-    <div class="hero-content">
-        <p>We want you to fully understand how to interpret the results of our risk assessments. Our goal is to be as transparent as possible so you can trust the information we provide. By breaking down risk levels in a clear and meaningful way, we help you make informed decisions about the apps you use.
+<!-- small intro to why wwe have this page -->
+<div class="work-section">
+    <div class="work-content">
+        <p>We want you to fully understand how to interpret the results of our risk assessments. Our goal is to be as transparent as possible so you
+             can trust the information we provide. By breaking down risk levels in a clear and meaningful way, we help you make informed decisions 
+             about the apps you use.
             </p> 
     </div>
+    <!-- we explain our risk scores and how we calculate them -->
     <div class="q1-title">
         What are Risk Scores?
     </div>
@@ -191,17 +194,18 @@
             keep its data safe. 
         </p>
     </div>
+    <!-- an image to accompany the explaination -->
     <div class="q1-image">
         <img src="{% static 'images/w-lady1.png' %}" alt="Lady 1" style="width: 600px; height: auto;">
     </div>
 </div>
 
-<!-- New Risk Scores Section -->
+<!-- this is just explaining the high low and meduum risk and what they actually mean -->
 <div class="q2-title">
     Our Risk Scores
 </div>
 <div class="risk-scores-section">
-    <!-- High Risk Rectangle -->
+
     <div class="risk-rectangle1">
         <div class="risk-title">HIGH RISK</div>
         <div class="risk-description">
@@ -213,7 +217,7 @@
         </div>
     </div>
 
-    <!-- Medium Risk Rectangle -->
+
     <div class="risk-rectangle2">
         <div class="risk-title">MEDIUM RISK</div>
         <div class="risk-description">
@@ -225,7 +229,7 @@
         </div>
     </div>
 
-    <!-- Low Risk Rectangle -->
+
     <div class="risk-rectangle3">
         <div class="risk-title">LOW RISK</div>
         <div class="risk-description">
@@ -242,25 +246,31 @@
 <br>
 </div>
 
+<!-- explaining our term risk temperature so the user better understands the info we show them -->
 <div class="q3-title">
     What is the Risk Temperature?
 </div>
 
 <div class="q3-section">
+    <!-- image to accomany the temp  -->
     <div class="q3-image">
         <img src="{% static 'images/w-lady2.png' %}" alt="Lady 2" style="width: 600px; height: auto;">
     </div>
+    
     <div class="q3-content">
-    <p>Think of <strong>Risk Temperature</strong> like a weather forecast, but instead of telling you how hot or cold it is outside, it shows how "risky" an app is compared to others in its category (like Finance, Health, Social Media, etc.). Here’s how it works:</p>
+    <p>Think of <strong>Risk Temperature</strong> like a weather forecast, but instead of telling you how hot or cold it is outside, it shows how 
+        "risky" an app is compared to others in its category (like Finance, Health, Social Media, etc.). Here’s how it works:</p>
     <br>
     <div class="risk-step">
         <h4>The "Average Weather" in the Category</h4>
-        <p>First, we calculate the <strong>average risk level</strong> of all apps in a category. This is like finding the typical temperature for a season.</p>
+        <p>First, we calculate the <strong>average risk level</strong> of all apps in a category. This is like finding the typical temperature for 
+            a season.</p>
     </div>
 <br>
     <div class="risk-step">
         <h4>How "Unusual" Is This App?</h4>
-        <p>Next, we check if an app’s risk level is much <strong>higher or lower</strong> than that average. If most apps in a category have similar risks, even a small difference stands out. If risks vary widely, a bigger difference is needed to notice.</p>
+        <p>Next, we check if an app’s risk level is much <strong>higher or lower</strong> than that average. If most apps in a category have similar 
+            risks, even a small difference stands out. If risks vary widely, a bigger difference is needed to notice.</p>
     </div>
 <br>
     <div class="risk-step">
