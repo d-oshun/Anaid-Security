@@ -101,45 +101,45 @@ document.getElementById("login-button").addEventListener("click", async () => {
       statusElement.className = "status-message warning";
       return;
   }
-try {
-  const csrfToken = await getCsrfToken();
-  console.log("CSRF Token:", csrfToken);
+  try{
+    const csrfToken = await getCsrfToken();
+    console.log("CSRF Token:", csrfToken);
 
-  const formData = new FormData();
-  formData.append("username", email);
-  formData.append("password", password);
-  
+    const formData = new FormData();
+    formData.append("username", email);
+    formData.append("password", password);
+    
 
-  const response = await fetch("http://localhost:8000/login/", {
-    method: "POST",
-    headers: {
-      "X-CSRFToken": csrfToken,
-    },
-    body: formData,
-    credentials: 'include'
-  });
-
-  if (response.ok || response.redirected) {
-    const data = await response.json();
-    const token = data.token; // Assuming the backend returns a JWT
-    chrome.storage.local.set({ token }, () => {
-      statusElement.textContent = "Login successful!";
-      statusElement.className = "status-message success";
-      document.getElementById("login-status").textContent = "Login successful!";
-      document.getElementById("login-section").style.display = "none";
-      document.getElementById("scrape-section").style.display = "block";
+    const response = await fetch("http://localhost:8000/login/", {
+      method: "POST",
+      headers: {
+        "X-CSRFToken": csrfToken,
+      },
+      body: formData,
+      credentials: 'include'
     });
-
-
-  } else {
-    const error = await response.text();
-    statusElement.textContent = "Invalid email or password";
+    
+    const data = await response.json();
+    if (response.ok || status === 200) {
+      const token = data.token; // Assuming the backend returns a JWT
+      chrome.storage.local.set({ token }, () => {
+        statusElement.textContent = "Login successful!";
+        statusElement.className = "status-message success";
+        document.getElementById("login-status").textContent = "Login successful!";
+        document.getElementById("login-section").style.display = "clear";
+      });
+    }
+  } catch (error) {
+    console.error("Error:", error);
+    statusElement.textContent = "Login failed. Please try again.";
     statusElement.className = "status-message error";
   }
-} catch (error) {
-  statusElement.textContent = "Network error - please check your connection";
-  statusElement.className = "status-message error";
-}
+  // setTimeout(() => {  
+  //   document.getElementById("login-section").style.display = "clear";
+  // }, 5000);
+  // setTimeout(() => {
+  //   document.getElementById("login-status").style.display = "please try again";
+  // }, 5000);
 });
 
 // function getCsrfToken(){
@@ -192,10 +192,13 @@ function getCsrfToken() {
       
 
 function addToProfile(appId) {
+
+  // Fetch the CSRF token
+    const csrfToken = getCsrfToken();
     fetch(`/add_app/${appId}/`, {  // Ensure this matches the URL pattern
         method: 'POST',
         headers: {
-            'X-CSRFToken': '{{ csrf_token }}',
+            'X-CSRFToken': csrfToken,
             'Content-Type': 'application/json',
         },
         credentials: 'same-origin'
@@ -214,13 +217,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const addToProfileButton = document.getElementById('addToProfileButton');
   if (addToProfileButton) {
       addToProfileButton.addEventListener('click', () => {
-          const appId = results.app_id;
+          const app_id = document.getElementById('appId').value()=
           addToProfile(appId);
+          console.log("App ID:", appId ,"added to profile");
       });
   }
 });
 
-async function verifyAuthState() {
+async function verifyAuthState(){
   try {
       const result = await chrome.storage.local.get('token');
       return {
@@ -251,7 +255,7 @@ async function addToProfile(appId) {
       credentials: 'same-origin'
   })
   .then(response => response.json())
-  .then(data => notifyUser(data.message))
+  .then(data => notifyUser("App successfully added to your profile!"))
   .catch(error => notifyUser('An error occurred'));
 }
 

@@ -22,6 +22,8 @@ import json
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
 from django.middleware.csrf import get_token
+from rest_framework_simplejwt.tokens import RefreshToken
+
 
 class UserLoginView(LoginView):
     template_name = 'login.html'
@@ -32,23 +34,30 @@ class UserLoginView(LoginView):
     def form_valid(self, form):
         # Check if the request is from an API (e.g., Chrome extension)
         if self.request.headers.get("Content-Type") == "application/json":
+
+            # Extract the email and password from the request data
+            data = json.loads(self.request.body)
+            email = data.get("email")
+            password = data.get("password")
             # Authenticate the user
-            username = form.cleaned_data.get("username")
-            password = form.cleaned_data.get("password")
-            user = form.get_user()
+            user = authenticate(self.request, email=email, password=password)
+
+            #user = form.get_user()
 
             if user is not None:
                 # Return a success response with a token
+
+                token = RefreshToken.for_user(user)
+                # Return the token in the response
                 return JsonResponse({
-                    "token": "your-jwt-token-here",  # Replace with actual token generation logic
+                    "token": str(token.access_token),  # Replace with actual token generation logic
                     "message": "Login successful"
                 })
             else:
                 # Return an error response for invalid credentials
                 return JsonResponse({"error": "Invalid email or password"}, status=400)
-        else:
-            # Handle regular HTML form submission
-            return super().form_valid(form)
+        return super().form_valid(form)
+
 
     def form_invalid(self, form):
         # Check if the request is from an API (e.g., Chrome extension)
@@ -179,8 +188,7 @@ def extension_handler(request):
             
             data = json.loads(request.body)
             app_id = data.get("appId")
-            app_name = data.get("appName", "").strip()
-            app_name = " ".join(app_name.split())
+            app_name = data.get("appName")
             app_category = data.get("appCategory")
             app_data = data.get("appData")
 
@@ -200,6 +208,7 @@ def extension_handler(request):
                     print(f"Category object: {the_cat}")
                 else:
                     the_cat = cat_created
+
                 app, created = APP.objects.get_or_create(APP_id=app_id, defaults={'name': app_name, 'category': the_cat})
                 if created:
                     for data_item in app_data:
@@ -208,25 +217,23 @@ def extension_handler(request):
                         created.save()
 
                     risk_score = calculate_risk_scores(created)
-                    rel_risk_score = calculate_rel_risk(app.name)
+                    rel_risk_score = calculate_rel_risk(app_name)
                     calculate_category_risk(the_cat)
 
                     response_data = {
-                        "id": app.id,
                         "app_id": app_id,
                         "app_name": app_name,
                         "app_category": app_category,
                         "app_data": app_data,
                         "risk_score": risk_score,
-                        "rel_risk_score": rel_risk_score,
+                        "rel_risk_score": rel_risk_score
                     }
                 elif app:
 
-                    rel_risk = calculate_rel_risk(app.name)
+                    rel_risk = calculate_rel_risk(app_name)
                     risk_score = calculate_risk_scores(app)
 
                     response_data = {
-                        "id": app.id,
                         "app_id": app_id,
                         "app_name": app_name,
                         "app_category": app_category,
@@ -234,14 +241,9 @@ def extension_handler(request):
                         "risk_score": risk_score,
                         "rel_risk_score": rel_risk,
                     }   
-            try:
-                user = request.user
-                user.apps.add(app)
-            except:
-                print("user not found")
+
             print("sending response")
             return JsonResponse(response_data, status=200)
-
         except Exception as e:
             return JsonResponse({"status": "error", "message": str(e)}, status=500)
     return JsonResponse({"status": "error", "message": "Invalid request method"}, status=400)
