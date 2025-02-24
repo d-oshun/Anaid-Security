@@ -59,15 +59,6 @@ class UserLoginView(LoginView):
         return super().form_valid(form)
 
 
-    def form_invalid(self, form):
-        # Check if the request is from an API (e.g., Chrome extension)
-        if self.request.headers.get("Content-Type") == "application/json":
-            # Return an error response for invalid form data
-            return JsonResponse({"error": "Invalid form data"}, status=400)
-        else:
-            # Handle regular HTML form submission
-            return super().form_invalid(form)
-
 def get_csrf_token(request):
     token = get_token(request)
     response = JsonResponse({"csrftoken": token})

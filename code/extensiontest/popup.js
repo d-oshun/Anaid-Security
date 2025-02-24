@@ -1,18 +1,22 @@
 //const csrf_token = "HOhy5F96yVj5dAzmISe0tf98a2ixHNvR";
+let currentAppId; 
 
+// Function to fetch the CSRF token
 document.getElementById("scrapeButton").addEventListener("click", async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
+  // Check if the URL is an App Store URL
   if (!tab.url || !tab.url.includes("apps.apple.com")) {
       document.getElementById("status").textContent = "Error: Please navigate to an App Store page.";
       return;
   }
-
+  // collecting the data
   chrome.scripting.executeScript({
       target: { tabId: tab.id },
       function: scrapePage,
   }, (results) => {
       const scrapedData = results[0].result;
+      // Sending the scraped data to the background script
       if (scrapedData) {
           chrome.runtime.sendMessage({
               action: "sendDataToBackend",
@@ -22,13 +26,18 @@ document.getElementById("scrapeButton").addEventListener("click", async () => {
   });
 });
 
+// Function to scrape the appstore page
 function scrapePage() {
+
+  // fecthing the variables
   const appId = document.querySelector('meta[name="apple:content_id"]')?.content;
+  currentAppId = appId
   const appName = document.querySelector('h1.product-header__title')?.textContent.trim();
   const appCategory = document.querySelector('.information-list__item__definition a.link')?.textContent.trim();
   const appData = [];
   const privacyCards = document.querySelector('.app-privacy__cards');
   console.log(privacyCards);
+
   if (privacyCards) {
     const privacyItems = privacyCards.querySelectorAll('.privacy-type__grid-content')
     privacyItems.forEach(item => {
@@ -39,10 +48,12 @@ function scrapePage() {
   }else {
     console.error('privacyCards element not found');
   }
-  console.log(appData);
+  // Returning the scraped data
   return { appId, appName, appCategory, appData };
 }
 
+
+// Function to display the results
 chrome.runtime.onMessage.addListener((message) => {
   console.log("Received message:", message.results);
   if (message.action === "displayResults") {
@@ -50,6 +61,8 @@ chrome.runtime.onMessage.addListener((message) => {
       console.log("Displaying results:", results);
       
       const resultsContainer = document.getElementById('results');
+
+      // make resultsContainer visible
       if (resultsContainer) {
           resultsContainer.style.display = 'block';
       }
@@ -57,17 +70,18 @@ chrome.runtime.onMessage.addListener((message) => {
       if (furtherInfoContainer) {
           furtherInfoContainer.style.display = 'block';
       }
-
+    ``
+      // make futherInfoContainer button visible
       const furtherInfoButton = document.getElementById('furtherInfoButton');
       if (furtherInfoButton) {
           furtherInfoButton.style.display = 'block';
           furtherInfoButton.addEventListener('click', () => {
-              const appId = parseInt(results.appId);
-              const appUrl = `http://localhost:8000/browse/${appId}`;
+              const app_id = getCurrentAppId();
+              const appUrl = `http://localhost:8000/browse/${app_id}`;
               chrome.tabs.create({ url: appUrl });
           });
       }
-      
+      // Update the displayed data
       const nameElement = document.getElementById('appName');
       const riskElement = document.getElementById('riskScore'); 
       const relRiskElement = document.getElementById('relRiskScore');
@@ -90,6 +104,7 @@ chrome.runtime.onMessage.addListener((message) => {
 
 });
 
+// handle the login button
 document.getElementById("login-button").addEventListener("click", async () => {
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
@@ -102,60 +117,39 @@ document.getElementById("login-button").addEventListener("click", async () => {
       return;
   }
   try{
-    const csrfToken = await getCsrfToken();
-    console.log("CSRF Token:", csrfToken);
-
-    const formData = new FormData();
-    formData.append("username", email);
-    formData.append("password", password);
+    // Check if the user is already logged in
+    const csrfToken = await getCsrfToken(); 
     
 
     const response = await fetch("http://localhost:8000/login/", {
       method: "POST",
       headers: {
+        "Content-Type": "application/json",
         "X-CSRFToken": csrfToken,
       },
-      body: formData,
-      credentials: 'include'
+      body: JSON.stringify({
+        email: email,
+        password: password,
+      }),
+      credentials: 'include',
     });
-    
     const data = await response.json();
-    if (response.ok || status === 200) {
-      const token = data.token; // Assuming the backend returns a JWT
-      chrome.storage.local.set({ token }, () => {
-        statusElement.textContent = "Login successful!";
-        statusElement.className = "status-message success";
-        document.getElementById("login-status").textContent = "Login successful!";
-        document.getElementById("login-section").style.display = "clear";
-      });
+    // Check if the login was successful
+    if (response.ok) {
+    
+      statusElement.textContent = "Login successful!";
+      statusElement.className = "status-message success";
+      document.getElementById("login-status").textContent = "Login successful!";
+      document.getElementById("login-section").style.display = "clear";
+      
+      
     }
   } catch (error) {
     console.error("Error:", error);
     statusElement.textContent = "Login failed. Please try again.";
     statusElement.className = "status-message error";
-  }
-  // setTimeout(() => {  
-  //   document.getElementById("login-section").style.display = "clear";
-  // }, 5000);
-  // setTimeout(() => {
-  //   document.getElementById("login-status").style.display = "please try again";
-  // }, 5000);
-});
-
-// function getCsrfToken(){
-//   return new Promise((resolve, reject) => {
-//     chrome.cookies.get({ url: "https://localhost:8000/get-csrf-token/", name: "csrftoken" }, (cookie) => {
-//       if (cookie) {
-//         resolve(cookie.value);
-//         console.log("CSRF token found:", cookie.value);
-//       } else {
-//         console.log("CSRF token not found.");
-//         chrome.cookies.getAll({domain: "localhost"}, (cookies) => {
-//           console.log("All cookies:", cookies);
-//         });
-//       }
-//     });
-//   });}
+  }}
+);
 
 
 function getCsrfToken() {
@@ -165,37 +159,42 @@ function getCsrfToken() {
       { url: "https://localhost:8000/get-csrf-token", name: "csrftoken" },
       (cookie) => {
         if (chrome.runtime.lastError) {
-          // Handle Chrome API errors
+          // error handling
           console.error("Error fetching CSRF token:", chrome.runtime.lastError);
+
           reject(chrome.runtime.lastError);
+
         } else if (cookie) {
+
           // CSRF token found
           console.log("CSRF token found:", cookie.value);
           resolve(cookie.value);
-        } else {
-          // CSRF token not found
-          console.log("CSRF token not found. Listing all cookies for debugging:");
-
-          // Fetch all cookies for the domain to debug
-          chrome.cookies.getAll({ domain: "localhost" }, (cookies) => {
-            console.log("All cookies for localhost:", cookies);
-
-            // Reject with a meaningful error message
-            reject(new Error("CSRF token not found. Please ensure you are logged in and the cookie is set."));
-          });
-        }
+        } 
+        
       }
     );
   });
 }
 
+
+function getCurrentAppId() {
+  const app_id = document.querySelector('meta[name="apple:content_id"]')?.content;
+  return app_id;
+}
       
 
-function addToProfile(appId) {
-
-  // Fetch the CSRF token
+async function addToProfile() {
+  // getting the CSRF token
     const csrfToken = getCsrfToken();
-    fetch(`/add_app/${appId}/`, {  // Ensure this matches the URL pattern
+
+    const curr_app_id = getCurrentAppId();
+    if (!curr_app_id) {
+      alert("App ID is missing or invalid. Please check the meta tag.");
+      return;
+    }
+    const encodedAppId = encodeURIComponent(curr_app_id);
+
+    fetch(`http://localhost:8000/add_app/${encodedAppId}`, {
         method: 'POST',
         headers: {
             'X-CSRFToken': csrfToken,
@@ -217,9 +216,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const addToProfileButton = document.getElementById('addToProfileButton');
   if (addToProfileButton) {
       addToProfileButton.addEventListener('click', () => {
-          const app_id = document.getElementById('appId').value()=
-          addToProfile(appId);
-          console.log("App ID:", appId ,"added to profile");
+          addToProfile(currentAppId);
+          console.log("App ID:", currentAppId ,"added to profile");
       });
   }
 });
@@ -238,26 +236,7 @@ async function verifyAuthState(){
       };
   }
 }
-async function addToProfile(appId) {
-  const authState = await verifyAuthState();
-    
-  if (!authState.isAuthenticated) {
-      notifyUser("Please log in to add apps to your profile");
-      document.getElementById("login-section").style.display = "block";
-      document.getElementById("scrape-section").style.display = "none";
-      return;
-  }
-  fetch(`/add_app/${appId}/`, {
-      method: 'POST',
-      headers: {
-          'Content-Type': 'application/json',
-      },
-      credentials: 'same-origin'
-  })
-  .then(response => response.json())
-  .then(data => notifyUser("App successfully added to your profile!"))
-  .catch(error => notifyUser('An error occurred'));
-}
+
 
 function notifyUser(message) {
   const statusElement = document.getElementById('status');
@@ -271,7 +250,7 @@ function notifyUser(message) {
   statusElement.textContent = message;
   statusElement.style.display = 'block';
   
-  // Auto-hide after 3 seconds
+  // hide after 3 seconds
   setTimeout(() => {
       statusElement.style.display = 'none';
   }, 3000);

@@ -25,6 +25,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         chrome.runtime.sendMessage({
             action: "displayResults",
             results: {
+                appId: data.app_id,
                 appName: data.app_name,
                 appData: data.app_data,
                 riskScore: data.risk_score,
